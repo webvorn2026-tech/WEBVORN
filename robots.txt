@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://webvorn.vercel.app/sitemap.xml
+

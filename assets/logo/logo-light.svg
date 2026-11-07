@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 90" width="340" height="90">
+  <g transform="translate(5, 5)">
+    <!-- Icon -->
+    <path d="M 18 18 L 33 64 C 37 73 47 73 52 63 L 59 44" 
+          fill="none" 
+          stroke="#1f242e" 
+          stroke-width="13" 
+          stroke-linecap="round" 
+          stroke-linejoin="round" />
+    <path d="M 40 18 L 52 63 C 56 73 66 73 72 63 L 86 14" 
+          fill="none" 
+          stroke="#f95700" 
+          stroke-width="13" 
+          stroke-linecap="round" 
+          stroke-linejoin="round" />
+    <!-- Text -->
+    <text x="105" y="58" font-family="'Space Grotesk', 'Inter', system-ui, -apple-system, sans-serif" font-weight="700" font-size="46" letter-spacing="-1.5px">
+      <tspan fill="#1f242e">web</tspan><tspan fill="#f95700">vorn</tspan>
+    </text>
+  </g>
+</svg>

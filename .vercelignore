@@ -1,0 +1,9 @@
+.git
+.impeccable
+.gemini
+.cursor
+.codex
+.vscode
+*.bak
+_generate_pages.py
+PRODUCT.md

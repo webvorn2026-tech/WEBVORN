@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <!-- Left Dark Stroke -->
+  <path d="M 20 22 L 35 68 C 39 77 49 77 54 67 L 61 48" 
+        fill="none" 
+        stroke="#1f242e" 
+        stroke-width="13" 
+        stroke-linecap="round" 
+        stroke-linejoin="round" />
+  <!-- Right Orange Stroke -->
+  <path d="M 42 22 L 54 67 C 58 77 68 77 74 67 L 88 18" 
+        fill="none" 
+        stroke="#f95700" 
+        stroke-width="13" 
+        stroke-linecap="round" 
+        stroke-linejoin="round" />
+</svg>

@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Frequently Asked Questions (FAQ) about Webvorn's services, pricing, timelines, and design process.">
+    <title>Frequently Asked Questions — Webvorn Digital Agency</title>
+    <link rel="icon" type="image/svg+xml" href="logo-icon.svg">
+    <link rel="stylesheet" href="_shared.css">
+</head>
+<body>
+
+
+<style>
+/* ── FAQ PAGE CUSTOM STYLES ── */
+@keyframes faqFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-16px)} }
+@keyframes faqPulse { 0%,100%{opacity:.45;transform:scale(1)} 50%{opacity:.8;transform:scale(1.08)} }
+@keyframes faqOrbit { 0%{transform:rotate(0deg)} 100%{transform:rotate(360deg)} }
+@keyframes particleDrift { 0%{transform:translateY(0) translateX(0);opacity:0} 10%{opacity:1} 90%{opacity:1} 100%{transform:translateY(-100vh) translateX(30px);opacity:0} }
+
+.faq-page-bg {
+    position: fixed; inset:0; z-index:0; overflow:hidden; pointer-events:none;
+}
+.faq-particle {
+    position:absolute; width:3px; height:3px; border-radius:50%;
+    background:var(--teal); opacity:0;
+    animation: particleDrift linear infinite;
+}
+.faq-particle:nth-child(odd) { background:var(--gold2); width:2px; height:2px; }
+.faq-particle:nth-child(1){left:8%;bottom:-10px;animation-duration:12s;animation-delay:0s}
+.faq-particle:nth-child(2){left:22%;bottom:-10px;animation-duration:16s;animation-delay:2s}
+.faq-particle:nth-child(3){left:38%;bottom:-10px;animation-duration:10s;animation-delay:4s}
+.faq-particle:nth-child(4){left:55%;bottom:-10px;animation-duration:14s;animation-delay:1s}
+.faq-particle:nth-child(5){left:70%;bottom:-10px;animation-duration:11s;animation-delay:3s}
+.faq-particle:nth-child(6){left:85%;bottom:-10px;animation-duration:15s;animation-delay:5s}
+.faq-particle:nth-child(7){left:15%;bottom:-10px;animation-duration:18s;animation-delay:6s}
+.faq-particle:nth-child(8){left:92%;bottom:-10px;animation-duration:13s;animation-delay:0.5s}
+
+.faq-hero {
+    padding: 120px 0 80px; position:relative; z-index:1; overflow:hidden;
+}
+.faq-hero::before {
+    content:''; position:absolute; top:-120px; right:-120px; width:500px; height:500px;
+    background:radial-gradient(circle,rgba(0,201,167,.12) 0%,transparent 70%);
+    border-radius:50%; pointer-events:none; animation:faqPulse 6s ease-in-out infinite;
+}
+.faq-hero::after {
+    content:''; position:absolute; bottom:-80px; left:-80px; width:400px; height:400px;
+    background:radial-gradient(circle,rgba(201,168,76,.1) 0%,transparent 70%);
+    border-radius:50%; pointer-events:none; animation:faqPulse 8s ease-in-out infinite 2s;
+}
+.faq-hero-grid {
+    max-width:1200px; margin:0 auto; padding:0 24px;
+    display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center;
+}
+.faq-hero-text { position:relative; z-index:2; }
+.faq-hero-tag {
+    display:inline-flex; align-items:center; gap:8px;
+    padding:6px 16px; border-radius:999px;
+    background:rgba(0,201,167,.1); border:1px solid rgba(0,201,167,.25);
+    font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:2px;
+    color:var(--teal); margin-bottom:20px;
+}
+.faq-hero-tag::before {
+    content:''; width:7px; height:7px; border-radius:50%;
+    background:var(--teal); animation:faqPulse 2s infinite;
+}
+.faq-hero-text h1 {
+    font-size:clamp(2.2rem,5vw,3.6rem); font-weight:900; line-height:1.1;
+    margin-bottom:20px; color:var(--white);
+}
+.faq-hero-text h1 span { color:var(--teal); }
+.faq-hero-text p {
+    font-size:16px; line-height:1.8; color:var(--gray-light); max-width:480px; margin-bottom:28px;
+}
+.faq-hero-stats {
+    display:flex; gap:32px; margin-top:12px;
+}
+.faq-stat {
+    text-align:center; padding:16px 20px; border-radius:14px;
+    background:var(--bg-glass); border:1px solid var(--border-glass);
+    backdrop-filter:blur(10px); min-width:100px;
+    transition: transform .3s, box-shadow .3s;
+}
+.faq-stat:hover { transform:translateY(-5px); box-shadow:0 12px 30px rgba(0,201,167,.15); }
+.faq-stat-num {
+    font-size:28px; font-weight:900; color:var(--teal); display:block; line-height:1.2;
+}
+.faq-stat-label {
+    font-size:11px; text-transform:uppercase; letter-spacing:1.5px; color:var(--gray-light);
+    margin-top:4px; display:block;
+}
+
+.faq-img-frame {
+    position:relative; display:flex; justify-content:center; align-items:center; z-index:2;
+}
+.faq-img-card {
+    position:relative; width:420px; height:480px; border-radius:24px; overflow:hidden;
+    border:2px solid rgba(0,201,167,.25);
+    box-shadow: 0 25px 60px rgba(0,0,0,.5), 0 0 40px rgba(0,201,167,.12);
+    transition: transform .5s cubic-bezier(.4,0,.2,1), box-shadow .5s;
+    animation: faqFloat 6s ease-in-out infinite;
+}
+.faq-img-card:hover {
+    transform:translateY(-10px) scale(1.02);
+    box-shadow: 0 35px 70px rgba(0,0,0,.6), 0 0 60px rgba(0,201,167,.2);
+}
+.faq-img-card img {
+    width:100%; height:100%; object-fit:cover; display:block;
+    transition: transform .6s;
+}
+.faq-img-card:hover img { transform:scale(1.06); }
+.faq-img-card::after {
+    content:''; position:absolute; inset:0;
+    background:linear-gradient(180deg, transparent 50%, rgba(10,10,22,.7) 100%);
+    pointer-events:none;
+}
+.faq-img-badge {
+    position:absolute; bottom:20px; left:20px; z-index:3;
+    padding:10px 18px; border-radius:12px;
+    background:rgba(10,10,22,.75); border:1px solid var(--border-glass);
+    backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+    display:flex; align-items:center; gap:10px;
+}
+.faq-img-badge-dot {
+    width:9px; height:9px; border-radius:50%; background:var(--teal);
+    animation:faqPulse 2s infinite;
+}
+.faq-img-badge span {
+    font-size:12px; font-weight:700; color:var(--white); letter-spacing:1px; text-transform:uppercase;
+}
+
+.faq-orbit {
+    position:absolute; border-radius:50%; border:1px dashed rgba(0,201,167,.15);
+    pointer-events:none; animation:faqOrbit 30s linear infinite;
+}
+.faq-orbit-1 { width:520px; height:520px; top:50%; left:50%; transform:translate(-50%,-50%); }
+.faq-orbit-2 { width:580px; height:580px; top:50%; left:50%; transform:translate(-50%,-50%); animation-duration:45s; animation-direction:reverse; border-color:rgba(201,168,76,.1); }
+.faq-orbit-dot {
+    position:absolute; width:8px; height:8px; border-radius:50%;
+    background:var(--teal); box-shadow:0 0 12px var(--teal);
+}
+.faq-orbit-1 .faq-orbit-dot { top:0; left:50%; transform:translate(-50%,-50%); }
+.faq-orbit-2 .faq-orbit-dot { bottom:0; right:10%; background:var(--gold2); box-shadow:0 0 12px var(--gold2); }
+
+.faq-section-head {
+    text-align:center; padding:80px 24px 40px; position:relative; z-index:1;
+}
+.faq-section-head .eyebrow {
+    display:inline-block; padding:6px 18px; border-radius:999px;
+    background:rgba(201,168,76,.1); border:1px solid rgba(201,168,76,.2);
+    font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:2px;
+    color:var(--gold2); margin-bottom:16px;
+}
+.faq-section-head h2 {
+    font-size:clamp(1.8rem,4vw,2.8rem); font-weight:900; color:var(--white); line-height:1.15;
+}
+.faq-section-head h2 span { color:var(--teal); }
+.faq-section-head p {
+    max-width:560px; margin:16px auto 0; font-size:15px; color:var(--gray-light); line-height:1.8;
+}
+
+.faq-page-grid {
+    max-width:900px; margin:0 auto; padding:0 24px 100px; position:relative; z-index:1;
+}
+
+.faq-reveal { opacity:0; transform:translateY(40px); transition: opacity .7s cubic-bezier(.4,0,.2,1), transform .7s cubic-bezier(.4,0,.2,1); }
+.faq-reveal.active { opacity:1; transform:translateY(0); }
+.faq-reveal-left { opacity:0; transform:translateX(-50px); transition: opacity .7s ease, transform .7s ease; }
+.faq-reveal-left.active { opacity:1; transform:translateX(0); }
+.faq-reveal-right { opacity:0; transform:translateX(50px); transition: opacity .7s ease, transform .7s ease; }
+.faq-reveal-right.active { opacity:1; transform:translateX(0); }
+
+.faq-page-grid .faq-item {
+    transition: all .35s cubic-bezier(.4,0,.2,1), transform .35s;
+}
+.faq-page-grid .faq-item:hover {
+    transform:translateX(6px);
+    border-color:rgba(0,201,167,.4);
+    box-shadow:0 8px 25px rgba(0,201,167,.08);
+}
+.faq-page-grid .faq-q { font-size:15.5px; padding:1.2rem 1.5rem; }
+.faq-page-grid .faq-a p { padding:0 1.5rem 1.3rem; font-size:14px; }
+
+.faq-cta {
+    max-width:900px; margin:0 auto 100px; padding:50px 40px;
+    border-radius:24px; text-align:center; position:relative; z-index:1;
+    background:linear-gradient(135deg, rgba(0,201,167,.08) 0%, rgba(201,168,76,.06) 100%);
+    border:1px solid rgba(0,201,167,.2);
+    overflow:hidden;
+}
+.faq-cta::before {
+    content:''; position:absolute; top:-60px; right:-60px; width:200px; height:200px;
+    background:radial-gradient(circle,rgba(0,201,167,.15),transparent 70%);
+    border-radius:50%; pointer-events:none;
+}
+.faq-cta h3 {
+    font-size:clamp(1.4rem,3vw,2rem); font-weight:800; color:var(--white); margin-bottom:12px;
+}
+.faq-cta p { font-size:15px; color:var(--gray-light); margin-bottom:28px; line-height:1.7; }
+.faq-cta .btn {
+    display:inline-flex; align-items:center; gap:8px;
+    padding:14px 32px; border-radius:12px; font-weight:700; font-size:14px;
+    color:var(--dark); background:linear-gradient(135deg,var(--teal),#2dd4a8);
+    text-decoration:none; transition:all .35s; border:none; cursor:pointer;
+}
+.faq-cta .btn:hover { transform:translateY(-3px); box-shadow:0 12px 30px rgba(0,201,167,.3); }
+
+@media(max-width:768px){
+    .faq-hero-grid { grid-template-columns:1fr; gap:40px; text-align:center; }
+    .faq-hero-text p { margin-left:auto; margin-right:auto; }
+    .faq-hero-stats { justify-content:center; }
+    .faq-img-card { width:320px; height:380px; margin:0 auto; }
+    .faq-orbit { display:none; }
+    .faq-cta { margin:0 16px 80px; padding:36px 24px; }
+}
+</style>
+
+<!-- Floating Particles Background -->
+<div class="faq-page-bg">
+    <div class="faq-particle"></div><div class="faq-particle"></div><div class="faq-particle"></div>
+    <div class="faq-particle"></div><div class="faq-particle"></div><div class="faq-particle"></div>
+    <div class="faq-particle"></div><div class="faq-particle"></div>
+</div>
+
+<!-- ══ HERO ══ -->
+<section class="faq-hero">
+    <div class="faq-hero-grid">
+        <div class="faq-hero-text faq-reveal-left">
+            <div class="faq-hero-tag">FAQ &bull; Support Center</div>
+            <h1>Got <span>Questions?</span><br>We've Got Answers.</h1>
+            <p>Everything you need to know about Webvorn's premium digital services — from project timelines and pricing to ongoing support and technology integrations.</p>
+            <div class="faq-hero-stats">
+                <div class="faq-stat faq-reveal" style="transition-delay:.2s">
+                    <span class="faq-stat-num" data-count="50">0</span>
+                    <span class="faq-stat-label">Projects</span>
+                </div>
+                <div class="faq-stat faq-reveal" style="transition-delay:.35s">
+                    <span class="faq-stat-num" data-count="98">0</span>
+                    <span class="faq-stat-label">Satisfaction %</span>
+                </div>
+                <div class="faq-stat faq-reveal" style="transition-delay:.5s">
+                    <span class="faq-stat-num" data-count="24">0</span>
+                    <span class="faq-stat-label">7 Support</span>
+                </div>
+            </div>
+        </div>
+        <div class="faq-img-frame faq-reveal-right">
+            <div class="faq-img-card">
+                <img src="img-faq.jpg" alt="Webvorn developer thinking through FAQ solutions">
+                <div class="faq-img-badge">
+                    <div class="faq-img-badge-dot"></div>
+                    <span>Ask Us Anything</span>
+                </div>
+            </div>
+            <div class="faq-orbit faq-orbit-1"><div class="faq-orbit-dot"></div></div>
+            <div class="faq-orbit faq-orbit-2"><div class="faq-orbit-dot"></div></div>
+        </div>
+    </div>
+</section>
+
+<!-- ══ FAQ SECTION ══ -->
+<div class="faq-section-head faq-reveal">
+    <div class="eyebrow">Frequently Asked Questions</div>
+    <h2>Quick Answers to<br><span>Common Questions</span></h2>
+    <p>From our design and development process to pricing, timelines, and post-launch support — find everything below.</p>
+</div>
+
+<div class="faq-page-grid">
+    <div class="faq-list">
+      <div class="faq-item open faq-reveal" style="transition-delay:.05s">
+        <div class="faq-q" onclick="toggleFaq(this)">What services does Webvorn offer?<span class="faq-toggle">+</span></div>
+        <div class="faq-a"><p>We provide full-service digital design and development, including custom website design, web applications, full-stack software development, e-commerce stores, telemedicine portals, travel platforms, UI/UX prototyping, brand identity design, logo design, brochure and presentation design, and technical SEO/growth marketing.</p></div>
+      </div>
+      <div class="faq-item faq-reveal" style="transition-delay:.1s">
+        <div class="faq-q" onclick="toggleFaq(this)">How long does a typical project take?<span class="faq-toggle">+</span></div>
+        <div class="faq-a"><p>Project timelines depend on complexity. A premium landing page or brand identity system typically takes 1–2 weeks. A custom web application, software system, or e-commerce portal takes 4–8 weeks. We provide detailed milestones and weekly progress updates for every engagement.</p></div>
+      </div>
+      <div class="faq-item faq-reveal" style="transition-delay:.15s">
+        <div class="faq-q" onclick="toggleFaq(this)">What is your pricing model?<span class="faq-toggle">+</span></div>
+        <div class="faq-a"><p>We operate on custom project-based pricing or standard retainer models. Before kicking off, we outline a transparent proposal defining scope and cost. Typically, projects require a 50% advance and 50% upon successful delivery and deployment.</p></div>
+      </div>
+      <div class="faq-item faq-reveal" style="transition-delay:.2s">
+        <div class="faq-q" onclick="toggleFaq(this)">Do you build mobile-responsive and SEO-friendly sites?<span class="faq-toggle">+</span></div>
+        <div class="faq-a"><p>Yes. Every website and application we design is mobile-first and fully responsive across all viewports. We build technical SEO best practices into the core code — ensuring high-speed page loads, semantic markup, and optimal structure for search engine indexing.</p></div>
+      </div>
+      <div class="faq-item faq-reveal" style="transition-delay:.25s">
+        <div class="faq-q" onclick="toggleFaq(this)">Do you offer ongoing support and updates?<span class="faq-toggle">+</span></div>
+        <div class="faq-a"><p>Absolutely. We offer tailored monthly maintenance and support retainers to handle software updates, security audits, content additions, and feature expansions, keeping your platform secure, fast, and up-to-date.</p></div>
+      </div>
+      <div class="faq-item faq-reveal" style="transition-delay:.3s">
+        <div class="faq-q" onclick="toggleFaq(this)">Can we integrate third-party APIs and payment processors?<span class="faq-toggle">+</span></div>
+        <div class="faq-a"><p>Yes, we have deep experience integrating global payment gateways (like Razorpay, Stripe, and PayPal), CRM systems, telemedicine EHRs, hotel/flight booking APIs, email marketing, and custom AI/LLM integrations into user workflows.</p></div>
+      </div>
+      <div class="faq-item faq-reveal" style="transition-delay:.35s">
+        <div class="faq-q" onclick="toggleFaq(this)">What technologies do you work with?<span class="faq-toggle">+</span></div>
+        <div class="faq-a"><p>Our core stack includes HTML5, CSS3, JavaScript, React, Next.js, Node.js, Python, and PHP. For databases, we use MongoDB, PostgreSQL, and Firebase. We also work with WordPress, Shopify, and custom CMS solutions depending on project needs.</p></div>
+      </div>
+      <div class="faq-item faq-reveal" style="transition-delay:.4s">
+        <div class="faq-q" onclick="toggleFaq(this)">Where is Webvorn based and when did it start?<span class="faq-toggle">+</span></div>
+        <div class="faq-a"><p>Webvorn is a premium digital agency founded in 2025 by Abhishek Kumar. We are based in India and serve clients locally and globally, delivering high-fidelity designs and robust engineering for businesses of all scales.</p></div>
+      </div>
+    </div>
+</div>
+
+<!-- ══ CTA BANNER ══ -->
+<div class="faq-cta faq-reveal">
+    <h3>Still Have Questions?</h3>
+    <p>Our team is ready to help. Reach out for a free consultation and let us guide you through every step of your digital journey.</p>
+    <a href="contact.html" class="btn">Let's Talk <span class="arr">→</span></a>
+</div>
+
+<script>
+function toggleFaq(el) {
+    const item = el.parentElement;
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+}
+
+const faqObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('active'); faqObserver.unobserve(e.target); } });
+}, { threshold: 0.15 });
+document.querySelectorAll('.faq-reveal, .faq-reveal-left, .faq-reveal-right').forEach(el => faqObserver.observe(el));
+
+function animateCounters() {
+    document.querySelectorAll('.faq-stat-num[data-count]').forEach(el => {
+        const target = +el.dataset.count;
+        let current = 0;
+        const step = Math.max(1, Math.ceil(target / 50));
+        const interval = setInterval(() => {
+            current += step;
+            if (current >= target) { current = target; clearInterval(interval); }
+            el.textContent = current;
+        }, 30);
+    });
+}
+const statsObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { animateCounters(); statsObs.unobserve(e.target); } });
+}, { threshold: 0.5 });
+document.querySelectorAll('.faq-hero-stats').forEach(el => statsObs.observe(el));
+
+const faqCard = document.querySelector('.faq-img-card');
+if (faqCard) {
+    faqCard.addEventListener('mousemove', (e) => {
+        const rect = faqCard.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        faqCard.style.transform = 'perspective(800px) rotateY(' + (x * 12) + 'deg) rotateX(' + (-y * 12) + 'deg) translateY(-10px)';
+    });
+    faqCard.addEventListener('mouseleave', () => {
+        faqCard.style.transform = '';
+    });
+}
+</script>
+
+
+    <script src="_nav-footer.js"></script>
+</body>
+</html>

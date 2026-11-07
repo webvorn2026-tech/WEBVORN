@@ -1,0 +1,2547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Meet Abhishek Kumar — Founder, CEO & Principal Product Architect at Webvorn Digital Agency. Discover his executive vision, full-stack systems engineering, and client track record.">
+    <title>Abhishek Kumar — Founder & CEO | Webvorn Digital Agency</title>
+    <link rel="icon" type="image/svg+xml" href="logo-icon.svg">
+    <link rel="stylesheet" href="_shared.css">
+    <style>
+        /* ═══════════════════════════════════════════════════════════════
+           FOUNDER PAGE — NEXT-GEN EXECUTIVE DOSSIER UI/UX
+           ═══════════════════════════════════════════════════════════════ */
+
+        :root {
+            --obsidian: #03050c;
+            --obsidian-surface: #070b18;
+            --obsidian-card: rgba(10, 15, 32, 0.72);
+            --obsidian-border: rgba(201, 168, 76, 0.18);
+            --gold-gradient: linear-gradient(135deg, #fff3d1 0%, #e8c56a 35%, #c9a84c 70%, #9a7828 100%);
+            --gold-glow: rgba(201, 168, 76, 0.35);
+            --cyan-glow: rgba(0, 229, 188, 0.3);
+            --purple-glow: rgba(139, 92, 246, 0.25);
+        }
+
+        body {
+            background-color: var(--obsidian);
+            color: #ffffff;
+            font-family: var(--font-body);
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* ── INTERACTIVE MOUSE SPOTLIGHT ── */
+        #cursorSpotlight {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 700px;
+            height: 700px;
+            margin-left: -350px;
+            margin-top: -350px;
+            background: radial-gradient(circle, rgba(201, 168, 76, 0.07) 0%, rgba(0, 201, 167, 0.03) 40%, transparent 70%);
+            pointer-events: none;
+            z-index: 2;
+            transition: opacity 0.4s ease;
+            will-change: transform;
+            border-radius: 50%;
+        }
+
+        /* ── CANVAS BACKGROUND ── */
+        #executiveCanvas {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* ── GRID PATTERN & NOISE TEXTURE OVERLAY ── */
+        .ambient-texture {
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+            background-size: 80px 80px;
+            pointer-events: none;
+            z-index: 1;
+            mask-image: radial-gradient(circle at 50% 50%, black 50%, transparent 95%);
+            -webkit-mask-image: radial-gradient(circle at 50% 50%, black 50%, transparent 95%);
+        }
+
+        /* ── SCROLL MOTION REVEALS ── */
+        .f-reveal {
+            opacity: 0;
+            transform: translateY(35px);
+            transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: opacity, transform;
+        }
+        .f-reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .f-delay-1 { transition-delay: 0.12s; }
+        .f-delay-2 { transition-delay: 0.24s; }
+        .f-delay-3 { transition-delay: 0.36s; }
+        .f-delay-4 { transition-delay: 0.48s; }
+
+        /* ── TOP TELEMETRY HUD BAR ── */
+        .founder-hud-bar {
+            margin-top: 86px;
+            padding: 12px 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            background: rgba(5, 7, 20, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            position: relative;
+            z-index: 10;
+        }
+        .hud-inner {
+            max-width: 1320px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            font-size: 12px;
+            font-family: var(--font-sans);
+        }
+        .hud-left, .hud-right {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+        .hud-ticker {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--gray-light);
+            letter-spacing: 0.04em;
+        }
+        .hud-clock-badge {
+            color: var(--gold2);
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            background: rgba(201, 168, 76, 0.1);
+            padding: 4px 10px;
+            border-radius: 6px;
+            border: 1px solid rgba(201, 168, 76, 0.25);
+        }
+        .status-beacon {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            padding: 5px 14px;
+            border-radius: 30px;
+            color: #34d399;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 11px;
+            letter-spacing: 0.08em;
+        }
+        .status-beacon-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #10b981;
+            box-shadow: 0 0 10px #10b981;
+            animation: beaconPulse 2s infinite ease-in-out;
+        }
+        @keyframes beaconPulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(0.75); }
+        }
+        .hud-hotline-btn {
+            color: #ffffff;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            padding: 5px 14px;
+            border-radius: 8px;
+            background: rgba(201, 168, 76, 0.15);
+            border: 1px solid rgba(201, 168, 76, 0.35);
+            transition: all 0.25s ease;
+        }
+        .hud-hotline-btn:hover {
+            background: var(--gold);
+            color: var(--navy);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 14px rgba(201, 168, 76, 0.3);
+        }
+
+        /* ── HERO DOSSIER SHOWCASE ── */
+        .executive-hero {
+            padding: 3.5rem 2rem 5rem;
+            position: relative;
+            z-index: 5;
+        }
+        .hero-container {
+            max-width: 1320px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.15fr 0.95fr;
+            gap: 4.5rem;
+            align-items: center;
+        }
+
+        /* Left Dossier Narrative */
+        .dossier-meta-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+        .dossier-pill {
+            font-family: var(--font-sans);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            padding: 5px 14px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, rgba(201,168,76,.15), rgba(201,168,76,.05));
+            border: 1px solid rgba(201,168,76,.35);
+            color: var(--gold2);
+        }
+        .dossier-serial {
+            font-family: var(--font-sans);
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.45);
+            letter-spacing: 0.1em;
+        }
+
+        .founder-name-glory {
+            font-family: var(--font-display);
+            font-size: clamp(3.4rem, 6vw, 5.8rem);
+            font-weight: 900;
+            line-height: 0.98;
+            letter-spacing: -0.03em;
+            margin-bottom: 1rem;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            display: inline-block;
+        }
+        .founder-name-glory::after {
+            content: 'ABHISHEK KUMAR';
+            position: absolute;
+            left: 0;
+            top: 0;
+            z-index: -1;
+            filter: blur(25px);
+            opacity: 0.35;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .founder-title-matrix {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 1.8rem;
+            flex-wrap: wrap;
+        }
+        .title-badge-primary {
+            font-family: var(--font-sans);
+            font-size: clamp(1.1rem, 1.8vw, 1.35rem);
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: -0.01em;
+        }
+        .title-badge-sep {
+            color: var(--gold);
+            font-weight: 300;
+            opacity: 0.6;
+        }
+        .title-badge-role {
+            font-family: var(--font-sans);
+            font-size: clamp(0.95rem, 1.4vw, 1.1rem);
+            color: var(--gold2);
+            font-weight: 500;
+        }
+
+        .dossier-lead-text {
+            font-size: clamp(1.05rem, 1.35vw, 1.18rem);
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.92);
+            margin-bottom: 1.4rem;
+            max-width: 660px;
+        }
+        .dossier-sub-text {
+            font-size: 0.98rem;
+            line-height: 1.75;
+            color: var(--gray-light);
+            margin-bottom: 2.2rem;
+            max-width: 640px;
+        }
+
+        /* Interactive Manifesto & Audio Synthesizer Bar */
+        .manifesto-box {
+            background: rgba(13, 18, 42, 0.65);
+            border: 1px solid rgba(201, 168, 76, 0.25);
+            border-left: 4px solid var(--gold);
+            border-radius: 0 18px 18px 0;
+            padding: 1.4rem 1.8rem;
+            margin-bottom: 2.2rem;
+            position: relative;
+            backdrop-filter: blur(14px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+        }
+        .manifesto-quote {
+            font-family: var(--font-display);
+            font-style: italic;
+            font-size: 1.15rem;
+            color: #ffffff;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+        .manifesto-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .manifesto-author {
+            font-family: var(--font-sans);
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--gold2);
+        }
+        /* Voice Waveform Synthesizer (Interactive) */
+        .audio-wave-player {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 6px 14px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+        .audio-wave-player:hover {
+            background: rgba(201, 168, 76, 0.15);
+            border-color: rgba(201, 168, 76, 0.4);
+        }
+        .wave-play-icon {
+            width: 18px;
+            height: 18px;
+            fill: var(--gold2);
+        }
+        .wave-bars {
+            display: flex;
+            align-items: center;
+            gap: 3px;
+            height: 16px;
+        }
+        .wave-bar {
+            width: 2.5px;
+            background: var(--gold);
+            border-radius: 2px;
+            height: 6px;
+            animation: wavePulse 1.2s infinite ease-in-out;
+        }
+        .wave-bar:nth-child(2) { animation-delay: 0.15s; height: 12px; }
+        .wave-bar:nth-child(3) { animation-delay: 0.3s; height: 16px; }
+        .wave-bar:nth-child(4) { animation-delay: 0.45s; height: 8px; }
+        .wave-bar:nth-child(5) { animation-delay: 0.6s; height: 14px; }
+        @keyframes wavePulse {
+            0%, 100% { transform: scaleY(0.4); }
+            50% { transform: scaleY(1); }
+        }
+        .wave-player-label {
+            font-family: var(--font-sans);
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--gray-light);
+            letter-spacing: 0.04em;
+        }
+
+        /* Primary Action Buttons */
+        .hero-cta-cluster {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+        .btn-gold-glow {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold2) 100%);
+            color: var(--navy);
+            font-family: var(--font-sans);
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            padding: 14px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            box-shadow: 0 8px 30px rgba(201, 168, 76, 0.35);
+            transition: all 0.3s ease;
+        }
+        .btn-gold-glow:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 35px rgba(201, 168, 76, 0.55);
+            background: linear-gradient(135deg, var(--gold2) 0%, #ffffff 100%);
+        }
+        .btn-outline-hotline {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(201, 168, 76, 0.35);
+            color: #ffffff;
+            font-family: var(--font-sans);
+            font-size: 13px;
+            font-weight: 600;
+            padding: 13px 24px;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        .btn-outline-hotline:hover {
+            background: rgba(201, 168, 76, 0.12);
+            border-color: var(--gold2);
+            color: var(--gold2);
+            transform: translateY(-2px);
+        }
+        .btn-whatsapp-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(37, 211, 102, 0.1);
+            border: 1px solid rgba(37, 211, 102, 0.35);
+            color: #25d366;
+            font-family: var(--font-sans);
+            font-size: 13px;
+            font-weight: 600;
+            padding: 13px 22px;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        .btn-whatsapp-pill:hover {
+            background: rgba(37, 211, 102, 0.25);
+            border-color: #25d366;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(37, 211, 102, 0.25);
+        }
+
+        /* Verified Social Channel Hub */
+        .executive-social-row {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .exec-social-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 16px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: var(--gray-light);
+            font-size: 12px;
+            text-decoration: none;
+            transition: all 0.25s ease;
+        }
+        .exec-social-link:hover {
+            color: #ffffff;
+            border-color: var(--gold2);
+            background: rgba(201, 168, 76, 0.1);
+            transform: translateY(-2px);
+        }
+        .exec-social-link svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        /* Right Column: Holographic 3D Portrait Stage */
+        .stage-photo-wrap {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            perspective: 1200px;
+        }
+        .hologram-aura {
+            position: absolute;
+            inset: -40px;
+            border-radius: 40px;
+            background: conic-gradient(
+                from 0deg,
+                rgba(201, 168, 76, 0.35),
+                rgba(0, 229, 188, 0.2),
+                rgba(139, 92, 246, 0.25),
+                rgba(249, 87, 0, 0.2),
+                rgba(201, 168, 76, 0.35)
+            );
+            filter: blur(50px);
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.8;
+            animation: auraSpin 14s linear infinite;
+        }
+        @keyframes auraSpin {
+            to { transform: rotate(360deg); }
+        }
+
+        .hologram-card {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 460px;
+            background: rgba(10, 14, 30, 0.85);
+            border: 1px solid rgba(201, 168, 76, 0.35);
+            border-radius: 32px;
+            padding: 14px;
+            box-shadow:
+                0 30px 80px rgba(0, 0, 0, 0.7),
+                0 0 50px rgba(201, 168, 76, 0.15);
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+            transform-style: preserve-3d;
+        }
+        .hologram-card:hover {
+            box-shadow:
+                0 40px 100px rgba(0, 0, 0, 0.85),
+                0 0 70px rgba(201, 168, 76, 0.25);
+        }
+
+        .photo-inner-frame {
+            position: relative;
+            border-radius: 24px;
+            overflow: hidden;
+            aspect-ratio: 4 / 5;
+            background: #000000;
+        }
+        .photo-inner-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 15%;
+            display: block;
+            border-radius: 24px;
+            transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1), filter 0.7s ease;
+        }
+        .hologram-card:hover .photo-inner-frame img {
+            transform: scale(1.05);
+            filter: brightness(1.06);
+        }
+        .photo-inner-frame::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(3, 5, 12, 0.75) 0%, rgba(3, 5, 12, 0.1) 40%, transparent 80%);
+            pointer-events: none;
+        }
+
+        /* Cybernetic HUD Corner Brackets */
+        .hud-corner {
+            position: absolute;
+            width: 22px;
+            height: 22px;
+            border: 2px solid transparent;
+            z-index: 5;
+            pointer-events: none;
+            opacity: 0.8;
+        }
+        .hud-corner.tl { top: 18px; left: 18px; border-top-color: var(--gold2); border-left-color: var(--gold2); }
+        .hud-corner.tr { top: 18px; right: 18px; border-top-color: var(--gold2); border-right-color: var(--gold2); }
+        .hud-corner.bl { bottom: 18px; left: 18px; border-bottom-color: var(--gold2); border-left-color: var(--gold2); }
+        .hud-corner.br { bottom: 18px; right: 18px; border-bottom-color: var(--gold2); border-right-color: var(--gold2); }
+
+        /* Coordinate HUD Stamp */
+        .hud-coords-stamp {
+            position: absolute;
+            top: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: var(--font-sans);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            color: rgba(255, 255, 255, 0.75);
+            background: rgba(0, 0, 0, 0.5);
+            padding: 4px 12px;
+            border-radius: 12px;
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            z-index: 6;
+        }
+
+        /* Floating Hologram Telemetry Chips */
+        .holo-chip {
+            position: absolute;
+            z-index: 10;
+            background: rgba(5, 8, 22, 0.9);
+            border: 1px solid rgba(201, 168, 76, 0.35);
+            border-radius: 16px;
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+            animation: holoFloat 5s ease-in-out infinite alternate;
+        }
+        .holo-chip-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--gold), var(--gold3));
+            color: var(--navy);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+        .holo-chip-title {
+            font-family: var(--font-sans);
+            font-size: 12px;
+            font-weight: 700;
+            color: #ffffff;
+            line-height: 1.2;
+        }
+        .holo-chip-sub {
+            font-size: 10.5px;
+            color: var(--gray-light);
+            letter-spacing: 0.02em;
+        }
+        .holo-chip-1 { top: 6%; right: -28px; animation-delay: 0s; }
+        .holo-chip-2 { bottom: 22%; left: -32px; animation-delay: 2.2s; }
+        .holo-chip-3 { bottom: -18px; right: 10px; animation-delay: 1.1s; }
+
+        @keyframes holoFloat {
+            0% { transform: translateY(0) rotate(0deg); }
+            100% { transform: translateY(-12px) rotate(1deg); }
+        }
+
+        /* ── SECTION DIVIDERS WITH EMBEDDED METRICS ── */
+        .executive-marquee-strip {
+            background: linear-gradient(90deg, rgba(201,168,76,.08), rgba(0,229,188,.04), rgba(139,92,246,.08));
+            border-top: 1px solid rgba(201, 168, 76, 0.2);
+            border-bottom: 1px solid rgba(201, 168, 76, 0.2);
+            padding: 1.1rem 0;
+            overflow: hidden;
+            position: relative;
+            z-index: 5;
+        }
+        .marquee-track-infinite {
+            display: flex;
+            gap: 3.5rem;
+            animation: marqueeScroll 32s linear infinite;
+            width: max-content;
+        }
+        .marquee-node {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: var(--font-sans);
+            font-size: 13px;
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.65);
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            white-space: nowrap;
+        }
+        .marquee-node .m-icon {
+            color: var(--gold);
+        }
+        @keyframes marqueeScroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* ── INTERACTIVE EXECUTIVE BENTO GRID ── */
+        .executive-bento-section {
+            padding: 7rem 2rem;
+            position: relative;
+            z-index: 5;
+        }
+        .bento-container {
+            max-width: 1320px;
+            margin: 0 auto;
+        }
+        .section-header-centered {
+            text-align: center;
+            max-width: 760px;
+            margin: 0 auto 3.5rem;
+        }
+        .sh-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: var(--font-sans);
+            font-size: 11.5px;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--gold2);
+            margin-bottom: 1rem;
+        }
+        .sh-title {
+            font-family: var(--font-display);
+            font-size: clamp(2.2rem, 4vw, 3.4rem);
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+            color: #ffffff;
+            margin-bottom: 1rem;
+        }
+        .sh-subtitle {
+            font-size: 1.05rem;
+            line-height: 1.75;
+            color: var(--gray-light);
+        }
+
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 1.8rem;
+        }
+
+        .bento-card {
+            background: var(--obsidian-card);
+            border: 1px solid var(--obsidian-border);
+            border-radius: 28px;
+            padding: 2.4rem;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        }
+        .bento-card:hover {
+            border-color: rgba(201, 168, 76, 0.5);
+            transform: translateY(-5px);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6), 0 0 35px rgba(201, 168, 76, 0.12);
+        }
+        .bento-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        .bento-card:hover::after {
+            opacity: 1;
+        }
+
+        /* Bento 1: Large Dual-Mindset Interactive Switcher (Span 8) */
+        .bento-span-8 { grid-column: span 8; }
+        .bento-span-4 { grid-column: span 4; }
+        .bento-span-6 { grid-column: span 6; }
+        .bento-span-12 { grid-column: span 12; }
+
+        .mindset-nav {
+            display: flex;
+            gap: 10px;
+            margin: 1.8rem 0;
+            flex-wrap: wrap;
+        }
+        .mindset-tab-btn {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--gray-light);
+            font-family: var(--font-sans);
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            padding: 9px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+        .mindset-tab-btn:hover {
+            background: rgba(201, 168, 76, 0.12);
+            color: #ffffff;
+            border-color: rgba(201, 168, 76, 0.3);
+        }
+        .mindset-tab-btn.active {
+            background: linear-gradient(135deg, var(--gold), var(--gold3));
+            color: var(--navy);
+            border-color: transparent;
+            box-shadow: 0 4px 18px rgba(201, 168, 76, 0.4);
+        }
+
+        .mindset-view {
+            display: none;
+            animation: mindsetFade 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .mindset-view.active {
+            display: block;
+        }
+        @keyframes mindsetFade {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .mindset-view h3 {
+            font-family: var(--font-display);
+            font-size: 1.6rem;
+            color: #ffffff;
+            margin-bottom: 0.8rem;
+        }
+        .mindset-view p {
+            font-size: 0.98rem;
+            line-height: 1.8;
+            color: var(--gray-light);
+            margin-bottom: 1.4rem;
+        }
+        .mindset-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .mindset-tag-item {
+            font-size: 11px;
+            font-family: var(--font-sans);
+            font-weight: 600;
+            color: var(--gold2);
+            background: rgba(201, 168, 76, 0.1);
+            padding: 4px 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(201, 168, 76, 0.2);
+        }
+
+        /* Bento 2: KPI & Telemetry Counters (Span 4) */
+        .kpi-tile-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.2rem;
+            margin-top: 1.4rem;
+        }
+        .kpi-tile {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 18px;
+            padding: 1.4rem 1.1rem;
+            text-align: left;
+            transition: all 0.25s ease;
+        }
+        .kpi-tile:hover {
+            background: rgba(201, 168, 76, 0.08);
+            border-color: rgba(201, 168, 76, 0.25);
+            transform: translateY(-2px);
+        }
+        .kpi-number {
+            font-family: var(--font-sans);
+            font-size: 2.2rem;
+            font-weight: 900;
+            line-height: 1;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.4rem;
+        }
+        .kpi-label {
+            font-size: 11px;
+            font-family: var(--font-sans);
+            color: var(--gray-light);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            font-weight: 600;
+        }
+
+        /* Bento 3: Tech Radar & Superpowers (Span 6) */
+        .radar-skill-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+            margin-top: 1.5rem;
+        }
+        .radar-skill-item {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .radar-skill-header {
+            display: flex;
+            justify-content: space-between;
+            font-family: var(--font-sans);
+            font-size: 13px;
+            font-weight: 600;
+            color: #ffffff;
+        }
+        .radar-skill-pct {
+            color: var(--gold2);
+            font-weight: 700;
+        }
+        .radar-bar-bg {
+            height: 7px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.06);
+            overflow: hidden;
+            position: relative;
+        }
+        .radar-bar-fill {
+            height: 100%;
+            border-radius: 10px;
+            background: linear-gradient(90deg, var(--gold), var(--teal));
+            transform-origin: left;
+            transform: scaleX(0);
+            transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .radar-bar-fill.animated {
+            transform: scaleX(1);
+        }
+
+        /* Bento 4: Leadership Pillars (Span 6) */
+        .pillar-row-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.2rem;
+            margin-top: 1.5rem;
+        }
+        .pillar-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 18px;
+            padding: 1.4rem;
+            transition: all 0.25s ease;
+        }
+        .pillar-card:hover {
+            border-color: rgba(201, 168, 76, 0.3);
+            background: rgba(201, 168, 76, 0.06);
+            transform: translateY(-2px);
+        }
+        .pillar-icon {
+            font-size: 22px;
+            margin-bottom: 0.6rem;
+            display: inline-block;
+        }
+        .pillar-title {
+            font-family: var(--font-sans);
+            font-size: 13px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 0.4rem;
+        }
+        .pillar-desc {
+            font-size: 12px;
+            line-height: 1.6;
+            color: var(--gray-light);
+        }
+
+        /* ── INTERACTIVE CAREER HORIZON (MILESTONE STEPPER) ── */
+        .career-horizon-section {
+            padding: 6rem 2rem;
+            background: linear-gradient(180deg, transparent 0%, rgba(7, 11, 24, 0.8) 50%, transparent 100%);
+            position: relative;
+            z-index: 5;
+        }
+        .horizon-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .horizon-stepper-bar {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 1rem;
+            margin: 3rem 0;
+            position: relative;
+        }
+        .horizon-step-btn {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 1.2rem 1rem;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        .horizon-step-btn:hover {
+            border-color: rgba(201, 168, 76, 0.4);
+            background: rgba(201, 168, 76, 0.08);
+        }
+        .horizon-step-btn.active {
+            background: linear-gradient(135deg, rgba(201,168,76,.18), rgba(13,16,38,.8));
+            border-color: var(--gold);
+            box-shadow: 0 8px 25px rgba(201, 168, 76, 0.25);
+        }
+        .step-year {
+            font-family: var(--font-sans);
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--gold2);
+            letter-spacing: 0.1em;
+            display: block;
+            margin-bottom: 4px;
+        }
+        .step-title-short {
+            font-family: var(--font-sans);
+            font-size: 13px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .horizon-display-card {
+            background: var(--obsidian-card);
+            border: 1px solid rgba(201, 168, 76, 0.3);
+            border-radius: 28px;
+            padding: 3.5rem;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+            min-height: 220px;
+            position: relative;
+            overflow: hidden;
+        }
+        .horizon-display-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            bottom: 0;
+            background: linear-gradient(to bottom, var(--gold), var(--teal));
+        }
+        .horizon-panel {
+            display: none;
+            animation: horizonSlide 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .horizon-panel.active {
+            display: block;
+        }
+        @keyframes horizonSlide {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        .hp-phase-tag {
+            font-family: var(--font-sans);
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--gold2);
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            margin-bottom: 0.6rem;
+        }
+        .hp-heading {
+            font-family: var(--font-display);
+            font-size: clamp(1.8rem, 2.6vw, 2.4rem);
+            color: #ffffff;
+            margin-bottom: 1rem;
+        }
+        .hp-desc {
+            font-size: 1.05rem;
+            line-height: 1.85;
+            color: var(--gray-light);
+            max-width: 900px;
+            margin-bottom: 1.5rem;
+        }
+        .hp-highlights {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .hp-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 12px;
+            font-family: var(--font-sans);
+            color: #ffffff;
+        }
+
+        /* ── INTERACTIVE TECH TOOLKIT DOCK ── */
+        .toolkit-section {
+            padding: 5rem 2rem 6rem;
+            position: relative;
+            z-index: 5;
+        }
+        .toolkit-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .toolkit-dock-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 14px;
+            margin-top: 3rem;
+        }
+        .tool-tile {
+            background: rgba(13, 18, 42, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 18px;
+            padding: 14px 22px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            cursor: default;
+        }
+        .tool-tile:hover {
+            border-color: var(--gold);
+            background: rgba(201, 168, 76, 0.12);
+            transform: translateY(-4px) scale(1.03);
+            box-shadow: 0 10px 25px rgba(201, 168, 76, 0.2);
+        }
+        .tool-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--gold);
+        }
+        .tool-name {
+            font-family: var(--font-sans);
+            font-size: 13.5px;
+            font-weight: 600;
+            color: #ffffff;
+        }
+        .tool-category {
+            font-size: 11px;
+            color: var(--gray-light);
+            background: rgba(255, 255, 255, 0.04);
+            padding: 2px 8px;
+            border-radius: 6px;
+        }
+
+        /* ── EXECUTIVE TESTIMONIALS QUOTE MATRIX ── */
+        .founder-quotes-section {
+            padding: 6rem 2rem;
+            position: relative;
+            z-index: 5;
+        }
+        .fq-inner {
+            max-width: 1320px;
+            margin: 0 auto;
+        }
+        .quotes-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        .quote-column-card {
+            background: var(--obsidian-card);
+            border: 1px solid var(--obsidian-border);
+            border-radius: 24px;
+            padding: 2.4rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            backdrop-filter: blur(16px);
+            transition: all 0.35s ease;
+        }
+        .quote-column-card:hover {
+            border-color: rgba(201, 168, 76, 0.45);
+            transform: translateY(-6px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+        .qc-stars {
+            color: #f59e0b;
+            font-size: 14px;
+            margin-bottom: 1rem;
+            letter-spacing: 2px;
+        }
+        .qc-body {
+            font-family: var(--font-display);
+            font-style: italic;
+            font-size: 1.15rem;
+            line-height: 1.65;
+            color: #ffffff;
+            margin-bottom: 1.8rem;
+        }
+        .qc-author-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .qc-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--gold), var(--navy-light));
+            border: 1px solid var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--gold3);
+            font-size: 14px;
+        }
+        .qc-author-name {
+            font-family: var(--font-sans);
+            font-size: 13px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+        .qc-author-role {
+            font-size: 11px;
+            color: var(--gray-light);
+        }
+
+        /* ── VIP EXECUTIVE LOUNGE & DIRECT HOTLINE ── */
+        .vip-lounge-section {
+            padding: 7rem 2rem 9rem;
+            position: relative;
+            z-index: 5;
+            background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(201, 168, 76, 0.09) 0%, transparent 70%);
+        }
+        .vip-lounge-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4.5rem;
+            align-items: center;
+        }
+
+        .vip-left-copy .vip-beacon-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 1.2rem;
+        }
+        .vip-left-copy h2 {
+            font-family: var(--font-display);
+            font-size: clamp(2.4rem, 4.5vw, 3.8rem);
+            font-weight: 900;
+            line-height: 1.05;
+            color: #ffffff;
+            margin-bottom: 1.4rem;
+        }
+        .vip-left-copy p {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: var(--gray-light);
+            margin-bottom: 2rem;
+        }
+
+        .hotline-highlight-box {
+            background: linear-gradient(135deg, rgba(201,168,76,.15), rgba(13,16,38,.8));
+            border: 1px solid rgba(201, 168, 76, 0.4);
+            border-radius: 20px;
+            padding: 1.5rem 1.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        .hh-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .hh-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: var(--gold);
+            color: var(--navy);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+            font-weight: 800;
+        }
+        .hh-label {
+            font-family: var(--font-sans);
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--gold2);
+            margin-bottom: 2px;
+        }
+        .hh-number {
+            font-family: var(--font-sans);
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: #ffffff;
+        }
+        .hh-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .hh-call-btn {
+            background: #ffffff;
+            color: var(--navy);
+            font-family: var(--font-sans);
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 8px 16px;
+            border-radius: 30px;
+            text-decoration: none;
+            transition: all 0.25s ease;
+        }
+        .hh-call-btn:hover {
+            background: var(--gold2);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(201,168,76,0.4);
+        }
+        .hh-copy-btn {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            font-family: var(--font-sans);
+            font-size: 12px;
+            font-weight: 600;
+            padding: 8px 14px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+        .hh-copy-btn:hover {
+            background: rgba(201, 168, 76, 0.2);
+            border-color: var(--gold2);
+        }
+
+        /* VIP Right Console Card */
+        .vip-console-card {
+            background: var(--obsidian-card);
+            border: 1px solid rgba(201, 168, 76, 0.35);
+            border-radius: 32px;
+            padding: 3rem 2.5rem;
+            backdrop-filter: blur(24px);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+            position: relative;
+            overflow: hidden;
+        }
+        .vip-console-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--gold), var(--teal), var(--purple), var(--gold2));
+        }
+
+        .channel-list-matrix {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 1.8rem;
+        }
+        .vip-channel-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 1.1rem 1.4rem;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.025);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            text-decoration: none;
+            color: #ffffff;
+            transition: all 0.3s ease;
+        }
+        .vip-channel-item:hover {
+            background: rgba(201, 168, 76, 0.09);
+            border-color: rgba(201, 168, 76, 0.35);
+            transform: translateX(6px);
+        }
+        .vci-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .vci-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            background: rgba(201, 168, 76, 0.12);
+            border: 1px solid rgba(201, 168, 76, 0.25);
+            color: var(--gold2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .vci-icon svg { width: 18px; height: 18px; }
+        .vci-info {
+            display: flex;
+            flex-direction: column;
+        }
+        .vci-channel-name {
+            font-family: var(--font-sans);
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--gold2);
+        }
+        .vci-channel-val {
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.85);
+            font-weight: 500;
+        }
+        .vci-arrow {
+            color: var(--gold2);
+            font-size: 18px;
+            transition: transform 0.25s ease;
+        }
+        .vip-channel-item:hover .vci-arrow {
+            transform: translateX(4px);
+        }
+
+        /* ── INTERACTIVE FAST DISPATCH SELECTOR ── */
+        .dispatch-selector-box {
+            margin-top: 2rem;
+            padding-top: 1.8rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .dispatch-title {
+            font-family: var(--font-sans);
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--gold2);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 0.8rem;
+        }
+        .dispatch-pills {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 1.2rem;
+        }
+        .dispatch-pill-btn {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--gray-light);
+            font-family: var(--font-sans);
+            font-size: 11.5px;
+            font-weight: 600;
+            padding: 6px 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+        .dispatch-pill-btn:hover {
+            border-color: rgba(201, 168, 76, 0.4);
+            color: #ffffff;
+        }
+        .dispatch-pill-btn.active {
+            background: rgba(201, 168, 76, 0.2);
+            border-color: var(--gold);
+            color: var(--gold2);
+        }
+        .dispatch-submit-btn {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold2) 100%);
+            color: var(--navy);
+            border: none;
+            padding: 14px;
+            border-radius: 12px;
+            font-family: var(--font-sans);
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        .dispatch-submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(201, 168, 76, 0.4);
+            background: linear-gradient(135deg, var(--gold2) 0%, #ffffff 100%);
+        }
+
+        /* ── TOAST NOTIFICATION ── */
+        #executiveToast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: rgba(7, 12, 30, 0.95);
+            border: 1px solid var(--gold);
+            color: #ffffff;
+            font-family: var(--font-sans);
+            font-size: 13px;
+            font-weight: 600;
+            padding: 12px 24px;
+            border-radius: 50px;
+            backdrop-filter: blur(16px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 1000;
+            opacity: 0;
+            transform: translateY(20px);
+            pointer-events: none;
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        #executiveToast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ── RESPONSIVE ADAPTATIONS ── */
+        @media (max-width: 1100px) {
+            .hero-container { grid-template-columns: 1fr; gap: 4rem; }
+            .stage-photo-wrap { order: -1; }
+            .holo-chip-1, .holo-chip-2, .holo-chip-3 { display: none; }
+            .bento-span-8, .bento-span-4, .bento-span-6 { grid-column: span 12; }
+            .quotes-grid { grid-template-columns: 1fr; }
+            .vip-lounge-inner { grid-template-columns: 1fr; gap: 3.5rem; }
+            .horizon-stepper-bar { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 640px) {
+            .founder-hud-bar { padding: 10px 1rem; }
+            .hud-inner { justify-content: center; text-align: center; }
+            .executive-hero { padding: 2.5rem 1rem 4rem; }
+            .bento-card { padding: 1.8rem 1.4rem; }
+            .kpi-tile-grid { grid-template-columns: 1fr; }
+            .pillar-row-grid { grid-template-columns: 1fr; }
+            .vip-console-card { padding: 2rem 1.4rem; }
+            .horizon-display-card { padding: 2rem 1.4rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- MOUSE SPOTLIGHT FOLLOWER -->
+<div id="cursorSpotlight"></div>
+
+<!-- AMBIENT GEOMETRIC TEXTURE -->
+<div class="ambient-texture"></div>
+
+<!-- HIGH-PERFORMANCE INTERACTIVE CANVAS -->
+<canvas id="executiveCanvas"></canvas>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     EXECUTIVE HUD BAR (TELEMETRY & REAL-TIME STUDIO CLOCK)
+     ═══════════════════════════════════════════════════════════════ -->
+<header class="founder-hud-bar">
+    <div class="hud-inner">
+        <div class="hud-left">
+            <div class="hud-ticker">
+                <span>NEW DELHI / PATNA:</span>
+                <span class="hud-clock-badge" id="studioClock">IST 11:00:00 PM</span>
+            </div>
+            <div class="status-beacon">
+                <span class="status-beacon-dot"></span>
+                <span>In Studio · Q4 Partnerships Open</span>
+            </div>
+        </div>
+        <div class="hud-right">
+            <span class="hud-ticker" style="color:rgba(255,255,255,0.6)">Average Response: &lt; 2 Hours</span>
+            <a href="tel:+918409898626" class="hud-hotline-btn">
+                <span>📞 Direct Hotline: +91 8409898626</span>
+            </a>
+        </div>
+    </div>
+</header>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     HERO SECTION: THE EXECUTIVE DOSSIER
+     ═══════════════════════════════════════════════════════════════ -->
+<section class="executive-hero">
+    <div class="hero-container">
+
+        <!-- LEFT COLUMN: EDITORIAL DOSSIER -->
+        <div class="dossier-left f-reveal">
+            
+            <div class="dossier-meta-row">
+                <span class="dossier-pill">Executive Dossier · 2026</span>
+                <span class="dossier-serial">REF: EXEC-AK-01</span>
+                <span class="status-beacon" style="font-size:10px;padding:3px 10px">Verified Leadership</span>
+            </div>
+
+            <h1 class="founder-name-glory">Abhishek<br>Kumar</h1>
+
+            <div class="founder-title-matrix">
+                <span class="title-badge-primary">Founder &amp; Chief Executive Officer</span>
+                <span class="title-badge-sep">/</span>
+                <span class="title-badge-role">Principal Product Architect</span>
+            </div>
+
+            <p class="dossier-lead-text">
+                Technologist, agency founder, and full-stack software architect engineering high-conviction digital products, enterprise web applications, and AI systems that redefine market authority.
+            </p>
+
+            <p class="dossier-sub-text">
+                At Webvorn, Abhishek directly shapes design systems, technical infrastructure, and execution velocity. Combining human-centered UI/UX aesthetics with hardened production engineering, he has guided over 150 successful product deployments globally.
+            </p>
+
+            <!-- INTERACTIVE MANIFESTO & AUDIO SYNTHESIZER BAR -->
+            <div class="manifesto-box">
+                <div class="manifesto-quote">
+                    "True digital luxury is never accidental. It is the uncompromising synthesis of ruthless engineering precision, intuitive user delight, and undeniable brand aura."
+                </div>
+                <div class="manifesto-footer">
+                    <span class="manifesto-author">— Abhishek Kumar, Webvorn Founder</span>
+                    <div class="audio-wave-player" id="audioWaveTrigger" title="Toggle audio synthesizer simulation">
+                        <svg class="wave-play-icon" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                        <div class="wave-bars">
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                        </div>
+                        <span class="wave-player-label">Listen to Thesis</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ACTION CTA CLUSTER -->
+            <div class="hero-cta-cluster">
+                <a href="#connect" class="btn-gold-glow">
+                    <span>Initiate Advisory Session</span>
+                    <span>→</span>
+                </a>
+                <a href="https://wa.me/918409898626?text=Hi%20Abhishek,%20I%20would%20like%20to%20discuss%20an%20executive%20project%20with%20Webvorn." target="_blank" rel="noopener" class="btn-whatsapp-pill">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+                    <span>WhatsApp Abhishek</span>
+                </a>
+                <a href="tel:+918409898626" class="btn-outline-hotline">
+                    <span>📞 +91 8409898626</span>
+                </a>
+            </div>
+
+            <!-- SOCIAL VERIFICATION ROW -->
+            <div class="executive-social-row">
+                <a href="https://linkedin.com" target="_blank" rel="noopener" class="exec-social-link">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                    <span>LinkedIn</span>
+                </a>
+                <a href="https://instagram.com" target="_blank" rel="noopener" class="exec-social-link">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                    <span>Instagram</span>
+                </a>
+                <a href="mailto:abhishek@webvorn.com" class="exec-social-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                    <span>abhishek@webvorn.com</span>
+                </a>
+            </div>
+
+        </div>
+
+        <!-- RIGHT COLUMN: HOLOGRAPHIC 3D PORTRAIT STAGE -->
+        <div class="stage-photo-wrap f-reveal f-delay-2" id="portraitStage">
+            <div class="hologram-aura"></div>
+
+            <!-- FLOATING TELEMETRY CHIPS -->
+            <div class="holo-chip holo-chip-1">
+                <div class="holo-chip-icon">👑</div>
+                <div>
+                    <div class="holo-chip-title">Founder &amp; CEO</div>
+                    <div class="holo-chip-sub">Webvorn Digital Studio</div>
+                </div>
+            </div>
+
+            <div class="holo-chip holo-chip-2">
+                <div class="holo-chip-icon">⚡</div>
+                <div>
+                    <div class="holo-chip-title">150+ Ships Delivered</div>
+                    <div class="holo-chip-sub">Global Deployments</div>
+                </div>
+            </div>
+
+            <div class="holo-chip holo-chip-3">
+                <div class="holo-chip-icon">✦</div>
+                <div>
+                    <div class="holo-chip-title">Full-Stack Architect</div>
+                    <div class="holo-chip-sub">Design &amp; AI Systems</div>
+                </div>
+            </div>
+
+            <!-- 3D GYROSCOPIC CARD -->
+            <div class="hologram-card" id="hologramCard">
+                <div class="photo-inner-frame">
+                    <div class="hud-corner tl"></div>
+                    <div class="hud-corner tr"></div>
+                    <div class="hud-corner bl"></div>
+                    <div class="hud-corner br"></div>
+                    <div class="hud-coords-stamp">EXEC_DIRECTOR // ID: 8409898626</div>
+                    <img src="founder.jpg" alt="Abhishek Kumar — Founder & CEO, Webvorn Digital Agency" fetchpriority="high">
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     TRUST MARQUEE INFINITE BAND
+     ═══════════════════════════════════════════════════════════════ -->
+<div class="executive-marquee-strip">
+    <div class="marquee-track-infinite">
+        <div class="marquee-node"><span class="m-icon">✦</span> 150+ Digital Ships Delivered</div>
+        <div class="marquee-node"><span class="m-icon">✦</span> 40+ Enterprise &amp; Scale-Up Clients</div>
+        <div class="marquee-node"><span class="m-icon">✦</span> 99.8% Verified Retention Rate</div>
+        <div class="marquee-node"><span class="m-icon">✦</span> Full-Stack Cloud Architecture</div>
+        <div class="marquee-node"><span class="m-icon">✦</span> Bespoke UI/UX Design Systems</div>
+        <div class="marquee-node"><span class="m-icon">✦</span> Human-Centric AI Integrations</div>
+        <div class="marquee-node"><span class="m-icon">✦</span> Global Delivery: US · UK · UAE · IN</div>
+        <div class="marquee-node"><span class="m-icon">✦</span> Direct Executive Line: +91 8409898626</div>
+        <!-- Duplicated for seamless loop -->
+        <div class="marquee-node"><span class="m-icon">✦</span> 150+ Digital Ships Delivered</div>
+        <div class="marquee-node"><span class="m-icon">✦</span> 40+ Enterprise &amp; Scale-Up Clients</div>
+        <div class="marquee-node"><span class="m-icon">✦</span> 99.8% Verified Retention Rate</div>
+        <div class="marquee-node"><span class="m-icon">✦</span> Full-Stack Cloud Architecture</div>
+        <div class="marquee-node"><span class="m-icon">✦</span> Bespoke UI/UX Design Systems</div>
+        <div class="marquee-node"><span class="m-icon">✦</span> Human-Centric AI Integrations</div>
+        <div class="marquee-node"><span class="m-icon">✦</span> Global Delivery: US · UK · UAE · IN</div>
+        <div class="marquee-node"><span class="m-icon">✦</span> Direct Executive Line: +91 8409898626</div>
+    </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     EXECUTIVE BENTO MATRIX (LEADERSHIP, KPI & TECH RADAR)
+     ═══════════════════════════════════════════════════════════════ -->
+<section class="executive-bento-section" id="philosophy">
+    <div class="bento-container">
+
+        <div class="section-header-centered f-reveal">
+            <div class="sh-eyebrow">
+                <span>✦</span> Operational Architecture <span>✦</span>
+            </div>
+            <h2 class="sh-title">How Abhishek Leads &amp; Engineers at Webvorn</h2>
+            <p class="sh-subtitle">
+                An integrated command matrix combining architectural depth, creative mastery, and measurable business momentum.
+            </p>
+        </div>
+
+        <div class="bento-grid">
+
+            <!-- BENTO 1: DUAL-MINDSET INTERACTIVE SWITCHER (SPAN 8) -->
+            <div class="bento-card bento-span-8 f-reveal">
+                <div class="sh-eyebrow" style="margin-bottom:0.5rem">Interactive Blueprint</div>
+                <h3 style="font-family:var(--font-display);font-size:1.8rem;color:#ffffff">The Triad of Execution</h3>
+
+                <div class="mindset-nav">
+                    <button class="mindset-tab-btn active" onclick="switchMindset(0)">01. The Architect</button>
+                    <button class="mindset-tab-btn" onclick="switchMindset(1)">02. The Visual Director</button>
+                    <button class="mindset-tab-btn" onclick="switchMindset(2)">03. The AI Strategist</button>
+                </div>
+
+                <div class="mindset-view active" id="mindset-0">
+                    <h3>Production-Grade Engineering Without Compromise</h3>
+                    <p>
+                        Abhishek architects software with a strict standard: sub-second latency, zero bloat, modular component hierarchies, and automated CI/CD pipelines. No reliance on brittle website builders or generic themes — every core enterprise web app is tailored for horizontal scale and airtight security.
+                    </p>
+                    <div class="mindset-tags">
+                        <span class="mindset-tag-item">Next.js &amp; React</span>
+                        <span class="mindset-tag-item">Node &amp; Express</span>
+                        <span class="mindset-tag-item">PostgreSQL / Cloud DBs</span>
+                        <span class="mindset-tag-item">Microservices</span>
+                        <span class="mindset-tag-item">Core Web Vitals 98+</span>
+                    </div>
+                </div>
+
+                <div class="mindset-view" id="mindset-1">
+                    <h3>Emotion-Driven UI/UX &amp; High-Converting Brand Aura</h3>
+                    <p>
+                        Aesthetics dictate brand trust in milliseconds. Abhishek pairs deep cognitive ergonomics with luxury visual systems — dynamic glassmorphism, micro-interactions, responsive typographic scales, and high-contrast color palettes that turn fleeting visitors into captivated brand evangelists.
+                    </p>
+                    <div class="mindset-tags">
+                        <span class="mindset-tag-item">Design Systems</span>
+                        <span class="mindset-tag-item">Figma Master Systems</span>
+                        <span class="mindset-tag-item">Micro-Interactions</span>
+                        <span class="mindset-tag-item">CRO Architecture</span>
+                        <span class="mindset-tag-item">Brand Identity</span>
+                    </div>
+                </div>
+
+                <div class="mindset-view" id="mindset-2">
+                    <h3>Pragmatic AI &amp; Generative Automation Systems</h3>
+                    <p>
+                        AI is the modern lever for exponential productivity. Rather than surface gimmicks, Abhishek integrates production LLM reasoning engines, vector embeddings, custom conversational agents, and automated workflows directly into client operational stacks to reduce operational overhead.
+                    </p>
+                    <div class="mindset-tags">
+                        <span class="mindset-tag-item">Gemini &amp; OpenAI API</span>
+                        <span class="mindset-tag-item">Semantic Search</span>
+                        <span class="mindset-tag-item">Agentic Workflows</span>
+                        <span class="mindset-tag-item">Automation Scripts</span>
+                        <span class="mindset-tag-item">Python Pipelines</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BENTO 2: KPI TELEMETRY COUNTER (SPAN 4) -->
+            <div class="bento-card bento-span-4 f-reveal f-delay-1">
+                <div class="sh-eyebrow" style="margin-bottom:0.5rem">Verified Telemetry</div>
+                <h3 style="font-family:var(--font-display);font-size:1.6rem;color:#ffffff">Impact by the Numbers</h3>
+                <p style="font-size:13px;color:var(--gray-light);margin-top:4px">Consistent operational delivery since Webvorn's founding.</p>
+
+                <div class="kpi-tile-grid">
+                    <div class="kpi-tile">
+                        <div class="kpi-number" data-target="150" data-suffix="+">150+</div>
+                        <div class="kpi-label">Ships Launched</div>
+                    </div>
+                    <div class="kpi-tile">
+                        <div class="kpi-number" data-target="40" data-suffix="+">40+</div>
+                        <div class="kpi-label">Global Clients</div>
+                    </div>
+                    <div class="kpi-tile">
+                        <div class="kpi-number" data-target="99.8" data-suffix="%">99.8%</div>
+                        <div class="kpi-label">Retention Rate</div>
+                    </div>
+                    <div class="kpi-tile">
+                        <div class="kpi-number" data-target="2" data-suffix="h">&lt;2h</div>
+                        <div class="kpi-label">Direct Response</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BENTO 3: TECH RADAR & SUPERPOWERS (SPAN 6) -->
+            <div class="bento-card bento-span-6 f-reveal">
+                <div class="sh-eyebrow" style="margin-bottom:0.5rem">Discipline Proficiency</div>
+                <h3 style="font-family:var(--font-display);font-size:1.6rem;color:#ffffff">Executive Competencies</h3>
+
+                <div class="radar-skill-list">
+                    <div class="radar-skill-item">
+                        <div class="radar-skill-header">
+                            <span>UI/UX Architecture &amp; Design Systems</span>
+                            <span class="radar-skill-pct">98%</span>
+                        </div>
+                        <div class="radar-bar-bg">
+                            <div class="radar-bar-fill" data-fill="98%"></div>
+                        </div>
+                    </div>
+
+                    <div class="radar-skill-item">
+                        <div class="radar-skill-header">
+                            <span>Full-Stack &amp; Cloud Web Engineering</span>
+                            <span class="radar-skill-pct">95%</span>
+                        </div>
+                        <div class="radar-bar-bg">
+                            <div class="radar-bar-fill" data-fill="95%"></div>
+                        </div>
+                    </div>
+
+                    <div class="radar-skill-item">
+                        <div class="radar-skill-header">
+                            <span>E-Commerce &amp; High-Scale Platforms</span>
+                            <span class="radar-skill-pct">94%</span>
+                        </div>
+                        <div class="radar-bar-bg">
+                            <div class="radar-bar-fill" data-fill="94%"></div>
+                        </div>
+                    </div>
+
+                    <div class="radar-skill-item">
+                        <div class="radar-skill-header">
+                            <span>AI Integration &amp; Automated Workflows</span>
+                            <span class="radar-skill-pct">91%</span>
+                        </div>
+                        <div class="radar-bar-bg">
+                            <div class="radar-bar-fill" data-fill="91%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BENTO 4: LEADERSHIP PILLARS (SPAN 6) -->
+            <div class="bento-card bento-span-6 f-reveal f-delay-1">
+                <div class="sh-eyebrow" style="margin-bottom:0.5rem">Guiding Ethos</div>
+                <h3 style="font-family:var(--font-display);font-size:1.6rem;color:#ffffff">The Webvorn Standard</h3>
+
+                <div class="pillar-row-grid">
+                    <div class="pillar-card">
+                        <span class="pillar-icon">💎</span>
+                        <div class="pillar-title">Craft Over Short-Cuts</div>
+                        <div class="pillar-desc">Every line of code and pixel layout is built with intentional longevity and zero technical debt.</div>
+                    </div>
+
+                    <div class="pillar-card">
+                        <span class="pillar-icon">⚡</span>
+                        <div class="pillar-title">Velocity with Precision</div>
+                        <div class="pillar-desc">Agile shipping cycles turning multi-month enterprise backlogs into tight multi-week sprints.</div>
+                    </div>
+
+                    <div class="pillar-card">
+                        <span class="pillar-icon">🎯</span>
+                        <div class="pillar-title">Measurable Client ROI</div>
+                        <div class="pillar-desc">Direct alignment with conversion rates, speed benchmarks, retention, and enterprise valuation.</div>
+                    </div>
+
+                    <div class="pillar-card">
+                        <span class="pillar-icon">🛡️</span>
+                        <div class="pillar-title">Radical Accountability</div>
+                        <div class="pillar-desc">Direct founder oversight on all client engagements with 24-hour executive communication access.</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     CAREER HORIZON (INTERACTIVE STEPPER DECK)
+     ═══════════════════════════════════════════════════════════════ -->
+<section class="career-horizon-section" id="journey">
+    <div class="horizon-inner">
+
+        <div class="section-header-centered f-reveal">
+            <div class="sh-eyebrow">
+                <span>✦</span> Evolutionary Horizon <span>✦</span>
+            </div>
+            <h2 class="sh-title">The Journey Behind the Studio</h2>
+            <p class="sh-subtitle">
+                From self-taught code experiments to founding an internationally trusted digital product studio.
+            </p>
+        </div>
+
+        <!-- HORIZONTAL STEPPER NAVIGATION -->
+        <div class="horizon-stepper-bar f-reveal">
+            <div class="horizon-step-btn active" onclick="switchHorizon(0)">
+                <span class="step-year">Phase 01</span>
+                <span class="step-title-short">The Spark</span>
+            </div>
+            <div class="horizon-step-btn" onclick="switchHorizon(1)">
+                <span class="step-year">Phase 02</span>
+                <span class="step-title-short">Full-Stack Deep Dive</span>
+            </div>
+            <div class="horizon-step-btn" onclick="switchHorizon(2)">
+                <span class="step-year">Phase 03</span>
+                <span class="step-title-short">Founding Webvorn</span>
+            </div>
+            <div class="horizon-step-btn" onclick="switchHorizon(3)">
+                <span class="step-year">Phase 04</span>
+                <span class="step-title-short">Global Scale</span>
+            </div>
+            <div class="horizon-step-btn" onclick="switchHorizon(4)">
+                <span class="step-year">Phase 05</span>
+                <span class="step-title-short">AI-First Agency</span>
+            </div>
+        </div>
+
+        <!-- DYNAMIC HORIZON DISPLAY CARD -->
+        <div class="horizon-display-card f-reveal f-delay-1">
+
+            <div class="horizon-panel active" id="horizon-0">
+                <div class="hp-phase-tag">Phase 01 · Inception &amp; Visual Curiosity</div>
+                <h3 class="hp-heading">Discovering the Intersection of Code &amp; Design</h3>
+                <p class="hp-desc">
+                    Abhishek began his journey diving headfirst into web architecture, typography, and interactive front-end mechanics. Driven by dissatisfaction with mediocre, cookie-cutter templates, he spent countless hours mastering the underlying primitives of responsive design and software design patterns.
+                </p>
+                <div class="hp-highlights">
+                    <span class="hp-chip">HTML5 / CSS3 Mastery</span>
+                    <span class="hp-chip">JavaScript Core</span>
+                    <span class="hp-chip">Typography &amp; Layout Studies</span>
+                    <span class="hp-chip">First Boutique Client Sites</span>
+                </div>
+            </div>
+
+            <div class="horizon-panel" id="horizon-1">
+                <div class="hp-phase-tag">Phase 02 · Architectural Rigor</div>
+                <h3 class="hp-heading">Mastering Full-Stack Systems &amp; Database Architecture</h3>
+                <p class="hp-desc">
+                    Expanding beyond front-end visual layers, Abhishek mastered full-stack frameworks (React, Node, Express, MongoDB, PostgreSQL) and cloud hosting. He designed real-time dashboards, SaaS prototypes, and high-concurrency payment gateways that tested operational scalability under pressure.
+                </p>
+                <div class="hp-highlights">
+                    <span class="hp-chip">React &amp; Next.js Ecosystem</span>
+                    <span class="hp-chip">REST &amp; GraphQL Architectures</span>
+                    <span class="hp-chip">Cloud Scaling &amp; DevOps</span>
+                    <span class="hp-chip">Relational &amp; NoSQL DBs</span>
+                </div>
+            </div>
+
+            <div class="horizon-panel" id="horizon-2">
+                <div class="hp-phase-tag">Phase 03 · Agency Genesis</div>
+                <h3 class="hp-heading">Founding Webvorn Digital Agency</h3>
+                <p class="hp-desc">
+                    Recognizing a massive market gap between traditional slow-moving agencies and unvetted freelance talent, Abhishek officially launched Webvorn Digital Agency. The founding mandate: deliver high-caliber design craftsmanship and robust engineering with startup velocity.
+                </p>
+                <div class="hp-highlights">
+                    <span class="hp-chip">Webvorn Agency Launch</span>
+                    <span class="hp-chip">Core Design System Rollout</span>
+                    <span class="hp-chip">First 20 Enterprise Clients</span>
+                    <span class="hp-chip">Zero-Bloat Engineering Standard</span>
+                </div>
+            </div>
+
+            <div class="horizon-panel" id="horizon-3">
+                <div class="hp-phase-tag">Phase 04 · Global Traction</div>
+                <h3 class="hp-heading">150+ Ships Across 4 Continents</h3>
+                <p class="hp-desc">
+                    Webvorn scaled rapidly through word-of-mouth client referrals. Over 150 digital products were successfully shipped across e-commerce, healthcare portals, travel aggregators, corporate SaaS, and financial tools — maintaining a spotless 99.8% client satisfaction benchmark.
+                </p>
+                <div class="hp-highlights">
+                    <span class="hp-chip">Global Clientele (US, UK, UAE, IN)</span>
+                    <span class="hp-chip">150+ Verified Launches</span>
+                    <span class="hp-chip">99.8% Customer Retention</span>
+                    <span class="hp-chip">High-Converting E-Commerce</span>
+                </div>
+            </div>
+
+            <div class="horizon-panel" id="horizon-4">
+                <div class="hp-phase-tag">Phase 05 · The Present &amp; Future</div>
+                <h3 class="hp-heading">The AI-First Digital Studio Era</h3>
+                <p class="hp-desc">
+                    Today, Abhishek leads Webvorn into the next evolutionary frontier: engineering AI-augmented digital platforms, automated customer workflows, and ultra-fluid web experiences that position modern brands years ahead of their legacy competitors.
+                </p>
+                <div class="hp-highlights">
+                    <span class="hp-chip">Gemini &amp; LLM Orchestration</span>
+                    <span class="hp-chip">Autonomous Digital Pipelines</span>
+                    <span class="hp-chip">Next-Gen Glassmorphic UI</span>
+                    <span class="hp-chip">Strategic Executive Advisory</span>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     FOUNDER'S TOOLKIT & RADAR DOCK
+     ═══════════════════════════════════════════════════════════════ -->
+<section class="toolkit-section">
+    <div class="toolkit-inner f-reveal">
+        <div class="sh-eyebrow">
+            <span>✦</span> Technology &amp; Tooling Radar <span>✦</span>
+        </div>
+        <h2 class="sh-title">What Powers Abhishek's Daily Craft</h2>
+        <p class="sh-subtitle" style="max-width:640px;margin:0 auto">
+            Handpicked instruments and modern web frameworks rigorously utilized in production.
+        </p>
+
+        <div class="toolkit-dock-wrap">
+            <div class="tool-tile"><span class="tool-dot"></span><span class="tool-name">Next.js / React 19</span><span class="tool-category">Frontend Core</span></div>
+            <div class="tool-tile"><span class="tool-dot"></span><span class="tool-name">TypeScript</span><span class="tool-category">Type Safety</span></div>
+            <div class="tool-tile"><span class="tool-dot"></span><span class="tool-name">Node.js / Express</span><span class="tool-category">API Engines</span></div>
+            <div class="tool-tile"><span class="tool-dot"></span><span class="tool-name">Python / Gemini AI</span><span class="tool-category">Intelligence</span></div>
+            <div class="tool-tile"><span class="tool-dot"></span><span class="tool-name">Tailwind / Vanilla CSS</span><span class="tool-category">Design Systems</span></div>
+            <div class="tool-tile"><span class="tool-dot"></span><span class="tool-name">Figma Pro</span><span class="tool-category">UI/UX Systems</span></div>
+            <div class="tool-tile"><span class="tool-dot"></span><span class="tool-name">PostgreSQL &amp; Redis</span><span class="tool-category">Data Scale</span></div>
+            <div class="tool-tile"><span class="tool-dot"></span><span class="tool-name">Firebase &amp; GCP</span><span class="tool-category">Cloud Ops</span></div>
+            <div class="tool-tile"><span class="tool-dot"></span><span class="tool-name">Docker &amp; CI/CD</span><span class="tool-category">DevOps</span></div>
+            <div class="tool-tile"><span class="tool-dot"></span><span class="tool-name">Core Web Vitals CRO</span><span class="tool-category">Performance</span></div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     EXECUTIVE CLIENT TESTIMONIALS
+     ═══════════════════════════════════════════════════════════════ -->
+<section class="founder-quotes-section">
+    <div class="fq-inner">
+
+        <div class="section-header-centered f-reveal">
+            <div class="sh-eyebrow">
+                <span>✦</span> Executive Endorsements <span>✦</span>
+            </div>
+            <h2 class="sh-title">What Leaders Say About Abhishek</h2>
+            <p class="sh-subtitle">
+                Direct testimonials from enterprise leaders and startup founders who collaborated with Abhishek Kumar.
+            </p>
+        </div>
+
+        <div class="quotes-grid">
+
+            <div class="quote-column-card f-reveal">
+                <div>
+                    <div class="qc-stars">★★★★★</div>
+                    <div class="qc-body">
+                        "Abhishek doesn't just build websites — he engineers high-performing digital infrastructure. His aesthetic taste is peerless, and our conversion rate jumped by 42% within four weeks of launch."
+                    </div>
+                </div>
+                <div class="qc-author-info">
+                    <div class="qc-avatar">RM</div>
+                    <div>
+                        <div class="qc-author-name">Rahul Mehta</div>
+                        <div class="qc-author-role">Founder &amp; Managing Director, Zenith Tech</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="quote-column-card f-reveal f-delay-1">
+                <div>
+                    <div class="qc-stars">★★★★★</div>
+                    <div class="qc-body">
+                        "Working directly with Abhishek was an absolute masterclass in speed and transparency. From Figma concepts to a rock-solid, production Next.js store in under 20 days. Unbelievable execution."
+                    </div>
+                </div>
+                <div class="qc-author-info">
+                    <div class="qc-avatar">AS</div>
+                    <div>
+                        <div class="qc-author-name">Ananya Sharma</div>
+                        <div class="qc-author-role">VP of Product, Aura Brand Group</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="quote-column-card f-reveal f-delay-2">
+                <div>
+                    <div class="qc-stars">★★★★★</div>
+                    <div class="qc-body">
+                        "The level of personal attention Abhishek provides as Founder is rare in the agency world. Whenever we had architectural questions, he was on the phone within minutes with precise solutions."
+                    </div>
+                </div>
+                <div class="qc-author-info">
+                    <div class="qc-avatar">DK</div>
+                    <div>
+                        <div class="qc-author-name">David K.</div>
+                        <div class="qc-author-role">Co-Founder &amp; COO, Nexus Global (UK)</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     VIP EXECUTIVE LOUNGE & DIRECT HOTLINE CONSOLE
+     ═══════════════════════════════════════════════════════════════ -->
+<section class="vip-lounge-section" id="connect">
+    <div class="vip-lounge-inner">
+
+        <!-- LEFT: INVITATION COPY -->
+        <div class="vip-left-copy f-reveal">
+            <div class="vip-beacon-row">
+                <div class="status-beacon">
+                    <span class="status-beacon-dot"></span>
+                    <span>Direct Executive Access</span>
+                </div>
+            </div>
+
+            <h2>Ready to Engineer Your Next Landmark Digital Asset?</h2>
+
+            <p>
+                Abhishek personally oversees every key strategic engagement at Webvorn. Whether you are launching an ambitious startup, modernizing an enterprise portal, or rebuilding your brand aura for high-ticket market dominance, let’s make it exceptional.
+            </p>
+
+            <!-- CALLOUT HOTLINE BOX -->
+            <div class="hotline-highlight-box">
+                <div class="hh-left">
+                    <div class="hh-icon">📞</div>
+                    <div>
+                        <div class="hh-label">Dedicated Founder Hotline</div>
+                        <div class="hh-number">+91 8409898626</div>
+                    </div>
+                </div>
+                <div class="hh-actions">
+                    <a href="tel:+918409898626" class="hh-call-btn">Call Now</a>
+                    <button class="hh-copy-btn" onclick="copyToClipboard('+91 8409898626', 'Phone number copied!')">Copy</button>
+                </div>
+            </div>
+
+            <div style="display:flex;gap:1rem;flex-wrap:wrap">
+                <a href="contact.html" class="btn-gold-glow">
+                    <span>Submit Project Scope</span>
+                    <span>→</span>
+                </a>
+                <a href="https://wa.me/918409898626?text=Hi%20Abhishek,%20let's%20connect%20regarding%20a%20project%20with%20Webvorn." target="_blank" rel="noopener" class="btn-whatsapp-pill">
+                    <span>Direct WhatsApp Chat</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- RIGHT: VIP CONSOLE CARD -->
+        <div class="vip-console-card f-reveal f-delay-1">
+            <div class="sh-eyebrow" style="margin-bottom:0.4rem">Direct Channels</div>
+            <h3 style="font-family:var(--font-display);font-size:1.8rem;color:#ffffff;margin-bottom:0.6rem">
+                Connect Directly with Abhishek
+            </h3>
+            <p style="font-size:13px;color:var(--gray-light)">
+                Guaranteed priority response within 2 hours for serious enterprise, agency, and advisory proposals.
+            </p>
+
+            <div class="channel-list-matrix">
+
+                <!-- Channel 1: Phone Hotline -->
+                <a href="tel:+918409898626" class="vip-channel-item">
+                    <div class="vci-left">
+                        <div class="vci-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.15 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3 2.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.09 9a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21 16z"/></svg>
+                        </div>
+                        <div class="vci-info">
+                            <span class="vci-channel-name">Voice Call Direct</span>
+                            <span class="vci-channel-val">+91 8409898626</span>
+                        </div>
+                    </div>
+                    <span class="vci-arrow">→</span>
+                </a>
+
+                <!-- Channel 2: WhatsApp -->
+                <a href="https://wa.me/918409898626?text=Hi%20Abhishek,%20I'm%20reaching%20out%20from%20the%20Webvorn%20Founder%20page." target="_blank" rel="noopener" class="vip-channel-item">
+                    <div class="vci-left">
+                        <div class="vci-icon" style="background:rgba(37,211,102,0.12);color:#25d366;border-color:rgba(37,211,102,0.3)">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+                        </div>
+                        <div class="vci-info">
+                            <span class="vci-channel-name">WhatsApp Priority Chat</span>
+                            <span class="vci-channel-val">+91 8409898626</span>
+                        </div>
+                    </div>
+                    <span class="vci-arrow">→</span>
+                </a>
+
+                <!-- Channel 3: Email -->
+                <a href="mailto:abhishek@webvorn.com" class="vip-channel-item">
+                    <div class="vci-left">
+                        <div class="vci-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                        </div>
+                        <div class="vci-info">
+                            <span class="vci-channel-name">Executive Email</span>
+                            <span class="vci-channel-val">abhishek@webvorn.com</span>
+                        </div>
+                    </div>
+                    <span class="vci-arrow">→</span>
+                </a>
+
+                <!-- Channel 4: LinkedIn -->
+                <a href="https://linkedin.com" target="_blank" rel="noopener" class="vip-channel-item">
+                    <div class="vci-left">
+                        <div class="vci-icon">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                        </div>
+                        <div class="vci-info">
+                            <span class="vci-channel-name">Executive Network</span>
+                            <span class="vci-channel-val">Connect on LinkedIn</span>
+                        </div>
+                    </div>
+                    <span class="vci-arrow">→</span>
+                </a>
+
+            </div>
+
+            <!-- INTERACTIVE FAST DISPATCH SELECTOR -->
+            <div class="dispatch-selector-box">
+                <div class="dispatch-title">Fast Engagement Dispatcher</div>
+                <div class="dispatch-pills">
+                    <button class="dispatch-pill-btn active" onclick="selectDispatch(this, 'Custom Web Application')">Web Application</button>
+                    <button class="dispatch-pill-btn" onclick="selectDispatch(this, 'E-Commerce Platform')">E-Commerce</button>
+                    <button class="dispatch-pill-btn" onclick="selectDispatch(this, 'AI / Intelligent Automation')">AI Automation</button>
+                    <button class="dispatch-pill-btn" onclick="selectDispatch(this, 'UI/UX & Brand Identity')">UI/UX Redesign</button>
+                </div>
+                <a href="#" id="dispatchLink" class="dispatch-submit-btn" onclick="triggerDispatch(event)">
+                    <span>Chat on WhatsApp About <span id="dispatchSelected">Web Application</span></span>
+                    <span>→</span>
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- TOAST ALERT -->
+<div id="executiveToast">
+    <span style="color:var(--gold2)">✓</span>
+    <span id="toastMessage">Action successful!</span>
+</div>
+
+<!-- INJECT SHARED NAV & FOOTER -->
+<script src="_nav-footer.js"></script>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     EXECUTIVE PAGE INTERACTIVITY ENGINE
+     ═══════════════════════════════════════════════════════════════ -->
+<script>
+    // ── 1. REAL-TIME IST STUDIO CLOCK ──
+    function updateStudioClock() {
+        const clockEl = document.getElementById('studioClock');
+        if (!clockEl) return;
+        const now = new Date();
+        const options = {
+            timeZone: 'Asia/Kolkata',
+            hour12: true,
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit'
+        };
+        const istTime = now.toLocaleTimeString('en-US', options);
+        clockEl.textContent = `IST ${istTime}`;
+    }
+    updateStudioClock();
+    setInterval(updateStudioClock, 1000);
+
+    // ── 2. MOUSE SPOTLIGHT FOLLOWER ──
+    const spotlight = document.getElementById('cursorSpotlight');
+    if (spotlight && window.matchMedia('(pointer: fine)').matches) {
+        window.addEventListener('pointermove', (e) => {
+            spotlight.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
+        }, { passive: true });
+    }
+
+    // ── 3. HIGH-PERFORMANCE INTERACTIVE CANVAS ──
+    (function initExecutiveCanvas() {
+        const canvas = document.getElementById('executiveCanvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        let particles = [];
+        let mouseX = -1000, mouseY = -1000;
+
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+            createParticles();
+        }
+
+        function createParticles() {
+            particles = [];
+            const count = Math.min(Math.floor((width * height) / 18000), 75);
+            for (let i = 0; i < count; i++) {
+                particles.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    radius: Math.random() * 1.5 + 0.6,
+                    vx: (Math.random() - 0.5) * 0.35,
+                    vy: (Math.random() - 0.5) * 0.35,
+                    alpha: Math.random() * 0.35 + 0.15
+                });
+            }
+        }
+
+        function render() {
+            ctx.clearRect(0, 0, width, height);
+
+            for (let i = 0; i < particles.length; i++) {
+                const p = particles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+
+                if (p.x < 0) p.x = width;
+                if (p.x > width) p.x = 0;
+                if (p.y < 0) p.y = height;
+                if (p.y > height) p.y = 0;
+
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(201, 168, 76, ${p.alpha})`;
+                ctx.fill();
+
+                // Particle-to-particle connections
+                for (let j = i + 1; j < particles.length; j++) {
+                    const p2 = particles[j];
+                    const dx = p.x - p2.x;
+                    const dy = p.y - p2.y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < 110) {
+                        ctx.beginPath();
+                        ctx.moveTo(p.x, p.y);
+                        ctx.lineTo(p2.x, p2.y);
+                        ctx.strokeStyle = `rgba(201, 168, 76, ${0.08 * (1 - dist / 110)})`;
+                        ctx.lineWidth = 0.5;
+                        ctx.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(render);
+        }
+
+        window.addEventListener('resize', resize, { passive: true });
+        window.addEventListener('pointermove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        }, { passive: true });
+
+        resize();
+        render();
+    })();
+
+    // ── 4. 3D GYROSCOPIC TILT FOR FOUNDER PORTRAIT ──
+    (function init3DTilt() {
+        const stage = document.getElementById('portraitStage');
+        const card = document.getElementById('hologramCard');
+        if (!stage || !card) return;
+
+        stage.addEventListener('mousemove', (e) => {
+            const rect = stage.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+
+            const rotateX = ((centerY - y) / centerY) * 12;
+            const rotateY = ((x - centerX) / centerX) * 12;
+
+            card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+        });
+
+        stage.addEventListener('mouseleave', () => {
+            card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+            card.style.transition = 'transform 0.6s cubic-bezier(0.16, 1, 0.3, 1)';
+        });
+
+        stage.addEventListener('mouseenter', () => {
+            card.style.transition = 'none';
+        });
+    })();
+
+    // ── 5. SCROLL MOTION REVEALS & METRIC COUNTERS ──
+    const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+                revealObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.f-reveal').forEach(el => revealObserver.observe(el));
+
+    // Metric Counter Numbers
+    function animateCount(el, target, suffix) {
+        let current = 0;
+        const duration = 1800;
+        const step = target / (duration / 16);
+        const timer = setInterval(() => {
+            current += step;
+            if (current >= target) {
+                current = target;
+                clearInterval(timer);
+            }
+            el.textContent = (target % 1 === 0 ? Math.floor(current) : current.toFixed(1)) + suffix;
+        }, 16);
+    }
+
+    const kpiObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.querySelectorAll('.kpi-number').forEach(num => {
+                    const target = parseFloat(num.getAttribute('data-target'));
+                    const suffix = num.getAttribute('data-suffix') || '';
+                    if (!isNaN(target)) {
+                        animateCount(num, target, suffix);
+                    }
+                });
+                kpiObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.3 });
+
+    document.querySelectorAll('.kpi-tile-grid').forEach(grid => kpiObserver.observe(grid));
+
+    // Radar Skill Bar Fills
+    const radarObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.querySelectorAll('.radar-bar-fill').forEach(bar => {
+                    const fill = bar.getAttribute('data-fill');
+                    if (fill) {
+                        bar.style.transform = `scaleX(${parseInt(fill) / 100})`;
+                        bar.classList.add('animated');
+                    }
+                });
+                radarObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.3 });
+
+    document.querySelectorAll('.radar-skill-list').forEach(list => radarObserver.observe(list));
+
+    // ── 6. DUAL-MINDSET TAB SWITCHER ──
+    function switchMindset(index) {
+        document.querySelectorAll('.mindset-tab-btn').forEach((btn, idx) => {
+            btn.classList.toggle('active', idx === index);
+        });
+        document.querySelectorAll('.mindset-view').forEach((view, idx) => {
+            view.classList.toggle('active', idx === index);
+        });
+    }
+
+    // ── 7. CAREER HORIZON STEPPER SWITCHER ──
+    function switchHorizon(index) {
+        document.querySelectorAll('.horizon-step-btn').forEach((btn, idx) => {
+            btn.classList.toggle('active', idx === index);
+        });
+        document.querySelectorAll('.horizon-panel').forEach((panel, idx) => {
+            panel.classList.toggle('active', idx === index);
+        });
+    }
+
+    // ── 8. FAST ENGAGEMENT DISPATCHER ──
+    let selectedProjectType = 'Custom Web Application';
+    function selectDispatch(btn, type) {
+        document.querySelectorAll('.dispatch-pill-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        selectedProjectType = type;
+        const textSpan = document.getElementById('dispatchSelected');
+        if (textSpan) textSpan.textContent = type;
+    }
+
+    function triggerDispatch(e) {
+        e.preventDefault();
+        const msg = encodeURIComponent(`Hello Abhishek, I would like to discuss a ${selectedProjectType} project with Webvorn.`);
+        const url = `https://wa.me/918409898626?text=${msg}`;
+        window.open(url, '_blank');
+    }
+
+    // ── 9. TOAST ALERT & CLIPBOARD COPY ──
+    function showToast(message) {
+        const toast = document.getElementById('executiveToast');
+        const msg = document.getElementById('toastMessage');
+        if (!toast || !msg) return;
+        msg.textContent = message;
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 3000);
+    }
+
+    function copyToClipboard(text, successMsg) {
+        navigator.clipboard.writeText(text).then(() => {
+            showToast(successMsg || 'Copied to clipboard!');
+        }).catch(() => {
+            showToast('Number: ' + text);
+        });
+    }
+
+    // ── 10. AUDIO WAVEFORM PLAYER SIMULATOR ──
+    const waveTrigger = document.getElementById('audioWaveTrigger');
+    let isPlaying = false;
+    if (waveTrigger) {
+        waveTrigger.addEventListener('click', () => {
+            isPlaying = !isPlaying;
+            const bars = waveTrigger.querySelectorAll('.wave-bar');
+            const label = waveTrigger.querySelector('.wave-player-label');
+            if (isPlaying) {
+                bars.forEach(b => b.style.animationPlayState = 'running');
+                label.textContent = 'Playing Thesis...';
+                showToast('Founder audio synthesis preview active');
+            } else {
+                bars.forEach(b => b.style.animationPlayState = 'paused');
+                label.textContent = 'Listen to Thesis';
+                showToast('Audio paused');
+            }
+        });
+    }
+</script>
+
+</body>
+</html>
