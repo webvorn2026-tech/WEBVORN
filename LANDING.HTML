@@ -116,10 +116,10 @@
             inset: -14px;
             border-radius: 50%;
             border: 3px solid transparent;
-            border-top-color: #f95700;
-            border-right-color: rgba(249, 87, 0, 0.3);
+            border-top-color: #F86707;
+            border-right-color: rgba(248, 103, 7, 0.3);
             animation: loaderSpin 1.4s linear infinite;
-            filter: drop-shadow(0 0 12px rgba(249, 87, 0, 0.5));
+            filter: drop-shadow(0 0 12px rgba(248, 103, 7, 0.5));
         }
         .loader-ring::after {
             content: '';
@@ -127,8 +127,8 @@
             inset: -6px;
             border-radius: 50%;
             border: 2px solid transparent;
-            border-bottom-color: rgba(249, 87, 0, 0.15);
-            border-left-color: rgba(249, 87, 0, 0.08);
+            border-bottom-color: rgba(248, 103, 7, 0.15);
+            border-left-color: rgba(248, 103, 7, 0.08);
             animation: loaderSpin 2.2s linear reverse infinite;
         }
         /* Glow pulse behind logo */
@@ -136,7 +136,7 @@
             position: absolute;
             inset: 0;
             border-radius: 50%;
-            background: radial-gradient(circle, rgba(249, 87, 0, 0.2) 0%, transparent 70%);
+            background: radial-gradient(circle, rgba(248, 103, 7, 0.2) 0%, transparent 70%);
             animation: loaderGlow 2s ease-in-out infinite;
         }
         /* Shimmer sweep */
@@ -175,7 +175,7 @@
             position: fixed;
             pointer-events: none;
             z-index: 9999;
-            box-shadow: 0 0 12px var(--gold), 0 0 24px rgba(201,168,76,.3);
+            box-shadow: 0 0 12px var(--gold), 0 0 24px rgba(248, 103, 7,.3);
             transition: transform 0.08s ease-out;
             mix-blend-mode: screen;
             top: 0; left: 0;
@@ -183,7 +183,7 @@
         .cursor-ring {
             width: 40px;
             height: 40px;
-            border: 1.5px solid rgba(201,168,76,.35);
+            border: 1.5px solid rgba(248, 103, 7,.35);
             border-radius: 50%;
             position: fixed;
             pointer-events: none;
@@ -211,14 +211,14 @@
             width: 56px;
             height: 56px;
             border-color: var(--gold2);
-            background: rgba(201,168,76,.06);
+            background: rgba(248, 103, 7,.06);
         }
         .cursor-ring.view {
             width: 74px;
             height: 74px;
             border-color: var(--gold2);
             background: var(--gold2);
-            box-shadow: 0 0 25px rgba(232, 197, 106, 0.45);
+            box-shadow: 0 0 25px rgba(255, 133, 51, 0.45);
         }
         .cursor-ring.view .cursor-ring-text {
             opacity: 1;
@@ -247,7 +247,7 @@
             position: absolute;
             inset: -1px;
             border-radius: inherit;
-            background: radial-gradient(400px circle at var(--mouse-x, -999px) var(--mouse-y, -999px), rgba(201, 168, 76, 0.45), transparent 45%);
+            background: radial-gradient(400px circle at var(--mouse-x, -999px) var(--mouse-y, -999px), rgba(248, 103, 7, 0.45), transparent 45%);
             pointer-events: none;
             opacity: 0;
             transition: opacity 0.3s ease;
@@ -267,8 +267,8 @@
             align-items: center;
             gap: 10px;
             padding: 7px 16px 7px 12px;
-            background: rgba(13, 16, 38, 0.82);
-            border: 1px solid rgba(201, 168, 76, 0.3);
+            background: rgba(20, 24, 33, 0.82);
+            border: 1px solid rgba(248, 103, 7, 0.3);
             border-radius: 999px;
             font-family: var(--font-sans);
             font-size: 12px;
@@ -277,7 +277,7 @@
             color: #f1f5f9;
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35), 0 0 30px rgba(201, 168, 76, 0.1);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35), 0 0 30px rgba(248, 103, 7, 0.1);
             margin-bottom: 1.5rem;
             cursor: pointer;
             text-decoration: none;
@@ -288,7 +288,7 @@
         .hero-avail-badge:hover {
             border-color: var(--gold2);
             transform: translateY(-2px);
-            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5), 0 0 40px rgba(201, 168, 76, 0.25);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5), 0 0 40px rgba(248, 103, 7, 0.25);
             color: var(--white);
         }
         .avail-beacon {
@@ -355,8 +355,8 @@
             gap: 5px;
             padding: 4px 9px;
             border-radius: 6px;
-            background: rgba(201, 168, 76, 0.08);
-            border: 1px solid rgba(201, 168, 76, 0.2);
+            background: rgba(248, 103, 7, 0.08);
+            border: 1px solid rgba(248, 103, 7, 0.2);
             color: var(--gold3);
             font-family: var(--font-sans);
             font-size: 11px;
@@ -366,7 +366,7 @@
 
         /* ── INTERACTIVE PROJECT ESTIMATOR ── */
         .estimator-sec {
-            background: radial-gradient(circle at 50% 0%, rgba(201, 168, 76, 0.06), transparent 70%);
+            background: radial-gradient(circle at 50% 0%, rgba(248, 103, 7, 0.06), transparent 70%);
             border-top: 1px solid rgba(255, 255, 255, 0.05);
             border-bottom: 1px solid rgba(255, 255, 255, 0.05);
         }
@@ -423,14 +423,14 @@
             gap: 4px;
         }
         .est-chip:hover {
-            border-color: rgba(201, 168, 76, 0.4);
+            border-color: rgba(248, 103, 7, 0.4);
             transform: translateY(-2px);
-            background: rgba(201, 168, 76, 0.04);
+            background: rgba(248, 103, 7, 0.04);
         }
         .est-chip.active {
             border-color: var(--gold2);
-            background: rgba(201, 168, 76, 0.1);
-            box-shadow: 0 0 25px rgba(201, 168, 76, 0.15);
+            background: rgba(248, 103, 7, 0.1);
+            box-shadow: 0 0 25px rgba(248, 103, 7, 0.15);
         }
         .est-chip-icon {
             font-size: 20px;
@@ -559,10 +559,10 @@
         /* Estimator Card Result Box */
         .est-card {
             background: var(--bg-glass-heavy);
-            border: 1px solid rgba(201, 168, 76, 0.3);
+            border: 1px solid rgba(248, 103, 7, 0.3);
             border-radius: 20px;
             padding: 2rem;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4), 0 0 60px rgba(201, 168, 76, 0.08);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4), 0 0 60px rgba(248, 103, 7, 0.08);
             position: sticky;
             top: 100px;
         }
@@ -674,11 +674,11 @@
             align-items: center;
             gap: 12px;
             background: rgba(10, 14, 30, 0.92);
-            border: 1px solid rgba(201, 168, 76, 0.35);
+            border: 1px solid rgba(248, 103, 7, 0.35);
             border-radius: 999px;
             padding: 7px 16px 7px 8px;
             z-index: 9990;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 40px rgba(201, 168, 76, 0.15);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 40px rgba(248, 103, 7, 0.15);
             text-decoration: none;
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
@@ -687,7 +687,7 @@
         .floating-founder-pill:hover {
             transform: translateY(-4px) scale(1.03);
             border-color: var(--gold2);
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6), 0 0 50px rgba(201, 168, 76, 0.3);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6), 0 0 50px rgba(248, 103, 7, 0.3);
         }
         .ffp-avatar-wrap {
             position: relative;
@@ -701,7 +701,17 @@
             height: 100%;
             border-radius: 50%;
             object-fit: cover;
-            border: 1.5px solid var(--gold2);
+            object-position: 49% 53%;
+            transform: scale(2.05);
+            border: 1.5px solid #F86707;
+            background: #141821;
+        }
+        .ffp-avatar-clip {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 1.5px solid #F86707;
         }
         .ffp-beacon {
             position: absolute;
@@ -770,7 +780,7 @@
                 radial-gradient(ellipse 80% 50% at 20% 40%, rgba(59,130,246,.08), transparent),
                 radial-gradient(ellipse 60% 80% at 80% 20%, rgba(139,92,246,.07), transparent),
                 radial-gradient(ellipse 70% 60% at 50% 80%, rgba(0,201,167,.06), transparent),
-                radial-gradient(ellipse 50% 70% at 10% 90%, rgba(201,168,76,.05), transparent);
+                radial-gradient(ellipse 50% 70% at 10% 90%, rgba(248, 103, 7,.05), transparent);
             animation: auroraDrift 25s ease-in-out infinite alternate;
             z-index: -1;
             pointer-events: none;
@@ -810,22 +820,22 @@
         }
 
         :root {
-            --navy: #050714;
-            --navy-light: #0d1026;
-            --gold: #c9a84c;
-            --gold2: #e8c56a;
-            --gold3: #f5dfa0;
+            --navy: #0D1016;
+            --navy-light: #141821;
+            --gold: #F86707;
+            --gold2: #FF8533;
+            --gold3: #FFB380;
             --teal: #00c9a7;
             --blue: #3b82f6;
             --purple: #8b5cf6;
             --red: #f43f5e;
             --green: #10b981;
             --white: #ffffff;
-            --gray-light: #94a3b8;
+            --gray-light: #A8B0BE;
             --gray-dark: #1e293b;
             --border-glass: rgba(255, 255, 255, 0.08);
-            --bg-glass: rgba(13, 16, 38, 0.7);
-            --bg-glass-heavy: rgba(7, 9, 26, 0.85);
+            --bg-glass: rgba(20, 24, 33, 0.7);
+            --bg-glass-heavy: rgba(13, 16, 22, 0.85);
             --font-display: 'Playfair Display', serif;
             --font-sans: 'Space Grotesk', sans-serif;
             --font-body: 'Inter', sans-serif;
@@ -983,7 +993,7 @@
             width: 0;
             height: 3px;
             margin-top: 12px;
-            background: linear-gradient(90deg, #f95700, rgba(201,168,76,0.6));
+            background: linear-gradient(90deg, #F86707, rgba(248, 103, 7,0.6));
             border-radius: 2px;
             transition: width 0.8s cubic-bezier(0.16, 1, 0.3, 1);
         }
@@ -997,7 +1007,7 @@
         }
         .btn:hover {
             transform: translateY(-3px) scale(1.05);
-            box-shadow: 0 10px 30px rgba(249, 87, 0, 0.25);
+            box-shadow: 0 10px 30px rgba(248, 103, 7, 0.25);
         }
         .btn:active {
             transform: translateY(-1px) scale(0.98);
@@ -1082,7 +1092,7 @@
             background: var(--navy);
         }
         ::-webkit-scrollbar-thumb {
-            background: rgba(201, 168, 76, 0.3);
+            background: rgba(248, 103, 7, 0.3);
             border-radius: 4px;
         }
         ::-webkit-scrollbar-thumb:hover {
@@ -1201,16 +1211,16 @@
             background: linear-gradient(135deg, var(--gold3) 0%, var(--gold2) 45%, var(--gold) 100%);
             color: var(--navy);
             border-color: rgba(255, 255, 255, 0.45);
-            box-shadow: 0 4px 18px rgba(201, 168, 76, 0.35), 0 1px 2px rgba(0, 0, 0, 0.2);
+            box-shadow: 0 4px 18px rgba(248, 103, 7, 0.35), 0 1px 2px rgba(0, 0, 0, 0.2);
             &:hover {
                 transform: translateY(-2px);
-                box-shadow: 0 8px 30px rgba(201, 168, 76, 0.55), 0 3px 8px rgba(0, 0, 0, 0.25);
+                box-shadow: 0 8px 30px rgba(248, 103, 7, 0.55), 0 3px 8px rgba(0, 0, 0, 0.25);
                 border-color: rgba(255, 255, 255, 0.85);
                 letter-spacing: .11em;
             }
             &:active {
                 transform: translateY(0);
-                box-shadow: 0 2px 10px rgba(201, 168, 76, 0.3);
+                box-shadow: 0 2px 10px rgba(248, 103, 7, 0.3);
             }
         }
 
@@ -1219,27 +1229,27 @@
             padding: 16px 36px;
             font-size: 13.5px;
             letter-spacing: .11em;
-            box-shadow: 0 6px 26px rgba(201, 168, 76, 0.42), 0 2px 4px rgba(0, 0, 0, 0.25);
+            box-shadow: 0 6px 26px rgba(248, 103, 7, 0.42), 0 2px 4px rgba(0, 0, 0, 0.25);
             &:hover {
                 transform: translateY(-3px) scale(1.02);
-                box-shadow: 0 12px 38px rgba(201, 168, 76, 0.65), 0 4px 12px rgba(0, 0, 0, 0.35);
+                box-shadow: 0 12px 38px rgba(248, 103, 7, 0.65), 0 4px 12px rgba(0, 0, 0, 0.35);
             }
         }
 
         /* Secondary Button (Ghost/Outline for informational actions) */
         .btn-secondary {
-            background: rgba(13, 16, 38, 0.65);
+            background: rgba(20, 24, 33, 0.65);
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
             color: var(--gold2);
-            border: 1.5px solid rgba(201, 168, 76, 0.4);
+            border: 1.5px solid rgba(248, 103, 7, 0.4);
             box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
             &:hover {
-                background: rgba(201, 168, 76, 0.12);
+                background: rgba(248, 103, 7, 0.12);
                 color: var(--white);
                 border-color: var(--gold2);
                 transform: translateY(-2px);
-                box-shadow: 0 6px 20px rgba(201, 168, 76, 0.25);
+                box-shadow: 0 6px 20px rgba(248, 103, 7, 0.25);
             }
             &:active {
                 transform: translateY(0);
@@ -1250,7 +1260,7 @@
             width: 26px;
             height: 26px;
             border-radius: 50%;
-            background: rgba(7, 9, 26, .18);
+            background: rgba(13, 16, 22, .18);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -1261,7 +1271,7 @@
         }
 
         .btn-secondary .arr {
-            background: rgba(201, 168, 76, 0.15);
+            background: rgba(248, 103, 7, 0.15);
             color: var(--gold2);
         }
 
@@ -1313,7 +1323,7 @@
             width: 100%;
             display: flex;
             align-items: center;
-            background: rgba(5, 7, 20, 0.45);
+            background: rgba(13, 16, 22, 0.45);
             backdrop-filter: blur(40px) saturate(180%);
             -webkit-backdrop-filter: blur(40px) saturate(180%);
             border: 1px solid rgba(255,255,255,0.1);
@@ -1341,13 +1351,13 @@
             flex-shrink: 0;
             object-fit: cover;
             border-radius: 50%;
-            border: 2px solid rgba(249, 87, 0, 0.3);
+            border: 2px solid rgba(248, 103, 7, 0.3);
             transition: transform 0.35s cubic-bezier(.25,.46,.45,.94), border-color 0.35s ease;
         }
 
         .nav-logo:hover .nav-logo-icon {
             transform: scale(1.08);
-            border-color: rgba(249, 87, 0, 0.7);
+            border-color: rgba(248, 103, 7, 0.7);
         }
 
         .nav-logo-text {
@@ -1360,7 +1370,7 @@
             line-height: 1;
         }
         .nav-logo-text span {
-            color: #f95700;
+            color: #F86707;
         }
 
         .footer-logo-img {
@@ -1368,13 +1378,13 @@
             width: auto;
             object-fit: contain;
             mix-blend-mode: lighten;
-            filter: drop-shadow(0 0 10px rgba(249, 87, 0, 0.25));
+            filter: drop-shadow(0 0 10px rgba(248, 103, 7, 0.25));
             transition: transform 0.35s cubic-bezier(.25,.46,.45,.94), filter 0.35s ease;
         }
 
         .footer-logo-row:hover .footer-logo-img {
             transform: scale(1.04);
-            filter: drop-shadow(0 0 18px rgba(249, 87, 0, 0.45));
+            filter: drop-shadow(0 0 18px rgba(248, 103, 7, 0.45));
         }
 
         .nav-links {
@@ -1384,16 +1394,46 @@
             margin-left: auto;
             list-style: none;
             a {
-                color: rgba(255, 255, 255, .75);
+                color: rgba(255, 255, 255, .78);
                 font-size: 13.5px;
                 font-weight: 500;
                 text-decoration: none;
                 transition: color .2s;
                 letter-spacing: .01em;
-                &:hover {
-                    color: var(--gold2);
+                position: relative;
+                &:hover, &.nav-active {
+                    color: #F86707;
+                }
+                &.nav-active::after {
+                    content: '';
+                    position: absolute;
+                    left: 0; right: 0; bottom: -6px;
+                    height: 2px;
+                    border-radius: 2px;
+                    background: #F86707;
                 }
             }
+        }
+
+        .nav-k-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 9px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            background: rgba(255, 255, 255, 0.04);
+            color: rgba(255, 255, 255, 0.78);
+            font-family: var(--font-sans);
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .nav-k-btn:hover {
+            border-color: #F86707;
+            color: #FFFFFF;
+            background: rgba(248, 103, 7, 0.14);
         }
 
         .nav-icons {
@@ -1456,7 +1496,7 @@
         .gb1 {
             width: 600px;
             height: 400px;
-            background: radial-gradient(ellipse, rgba(201, 168, 76, .6), transparent 70%);
+            background: radial-gradient(ellipse, rgba(248, 103, 7, .6), transparent 70%);
             top: -100px;
             left: -100px;
         }
@@ -1515,7 +1555,7 @@
         }
 
         .mc-ph-screen {
-            background: linear-gradient(148deg, rgba(0, 201, 167, .12), rgba(201, 168, 76, .08));
+            background: linear-gradient(148deg, rgba(0, 201, 167, .12), rgba(248, 103, 7, .08));
             border-radius: 12px;
             height: 140px;
             display: flex;
@@ -1588,7 +1628,7 @@
                     grid-column: 1/-1;
                 }
                 &.acc {
-                    background: linear-gradient(90deg, rgba(201, 168, 76, .15), rgba(0, 201, 167, .08));
+                    background: linear-gradient(90deg, rgba(248, 103, 7, .15), rgba(0, 201, 167, .08));
                 }
             }
         }
@@ -1694,7 +1734,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.12), rgba(5, 7, 20, 0.6));
+            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.12), rgba(13, 16, 22, 0.6));
             border: 1.5px solid rgba(255, 255, 255, 0.15);
             box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4), inset 0 0 15px rgba(255, 255, 255, 0.08);
             animation: fdin 1.2s ease both;
@@ -1789,7 +1829,7 @@
             .sc-ln {
                 width: 34px;
                 height: 1px;
-                background: linear-gradient(90deg, rgba(201, 168, 76, .6), transparent);
+                background: linear-gradient(90deg, rgba(248, 103, 7, .6), transparent);
             }
         }
 
@@ -1813,9 +1853,9 @@
         .hero-mq {
             position: relative;
             z-index: 10;
-            background: rgba(201, 168, 76, .05);
-            border-top: 1px solid rgba(201, 168, 76, 0.1);
-            border-bottom: 1px solid rgba(201, 168, 76, 0.1);
+            background: rgba(248, 103, 7, .05);
+            border-top: 1px solid rgba(248, 103, 7, 0.1);
+            border-bottom: 1px solid rgba(248, 103, 7, 0.1);
             overflow: hidden;
             padding: 14px 0;
             white-space: nowrap;
@@ -1828,7 +1868,7 @@
             .hmi {
                 font-size: 11px;
                 font-weight: 700;
-                color: rgba(201, 168, 76, .6);
+                color: rgba(248, 103, 7, .6);
                 letter-spacing: .15em;
                 text-transform: uppercase;
                 display: flex;
@@ -1918,7 +1958,7 @@
             transition: all 0.3s;
             &:hover {
                 transform: scale(1.02) translateY(-5px);
-                border-color: rgba(201, 168, 76, 0.3);
+                border-color: rgba(248, 103, 7, 0.3);
             }
             .about-svg-illus {
                 width: 80%;
@@ -2003,7 +2043,7 @@
                 justify-content: center;
                 font-size: 18px;
                 color: var(--navy);
-                box-shadow: 0 5px 15px rgba(201, 168, 76, 0.2);
+                box-shadow: 0 5px 15px rgba(248, 103, 7, 0.2);
             }
             .call-label {
                 font-size: 11px;
@@ -2054,17 +2094,31 @@
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
             transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
             will-change: transform;
             &:hover {
                 transform: translateY(-8px) scale(1.02);
-                border-color: rgba(0, 201, 167, 0.3);
-                box-shadow: 0 20px 50px rgba(0, 201, 167, 0.2), 0 0 80px rgba(0,201,167,0.06);
+                border-color: rgba(248, 103, 7, 0.45);
+                box-shadow: 0 20px 50px rgba(248, 103, 7, 0.18), 0 0 80px rgba(248, 103, 7, 0.06);
                 .svc-svg-icon {
                     transform: scale(1.1) rotate(5deg);
-                    filter: drop-shadow(0 0 15px var(--teal));
+                    color: #FF8533;
+                    filter: drop-shadow(0 0 15px rgba(248, 103, 7, 0.55));
+                }
+                .svc-more {
+                    opacity: 1;
+                    transform: translateY(0);
                 }
             }
+        }
+        .svc-more {
+            margin-top: 6px;
+            font-size: 11.5px;
+            font-weight: 700;
+            color: #F86707;
+            opacity: 0;
+            transform: translateY(6px);
+            transition: opacity 0.25s ease, transform 0.25s ease;
         }
         /* Staggered entrance for service cards */
         .svc-card:nth-child(1) { animation-delay: 0s; }
@@ -2095,7 +2149,7 @@
             left: 0;
             right: 0;
             padding: 1.2rem;
-            background: linear-gradient(to top, rgba(5, 7, 20, 0.95), transparent);
+            background: linear-gradient(to top, rgba(13, 16, 22, 0.95), transparent);
         }
 
         .svc-tag {
@@ -2489,8 +2543,8 @@
             will-change: transform;
             &:hover {
                 transform: translateY(-10px) scale(1.01);
-                border-color: rgba(201, 168, 76, 0.3);
-                box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5), 0 0 80px rgba(201,168,76,0.08);
+                border-color: rgba(248, 103, 7, 0.3);
+                box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5), 0 0 80px rgba(248, 103, 7,0.08);
             }
         }
         /* Staggered entrance for project cards */
@@ -2536,9 +2590,9 @@
             text-transform: uppercase;
             padding: 3px 10px;
             border-radius: 12px;
-            background: rgba(201, 168, 76, .1);
+            background: rgba(248, 103, 7, .1);
             color: var(--gold2);
-            border: 1px solid rgba(201, 168, 76, .2);
+            border: 1px solid rgba(248, 103, 7, .2);
             margin-bottom: .6rem;
         }
 
@@ -2582,7 +2636,7 @@
                 height: 96px;
                 border: 3px solid var(--gold2);
                 opacity: 1;
-                box-shadow: 0 0 25px rgba(232, 197, 106, 0.35);
+                box-shadow: 0 0 25px rgba(255, 133, 51, 0.35);
                 color: var(--gold2);
                 font-size: 18px;
             }
@@ -2617,7 +2671,7 @@
                 &:hover {
                     border-color: var(--gold);
                     color: var(--gold);
-                    box-shadow: 0 5px 20px rgba(201, 168, 76, 0.2);
+                    box-shadow: 0 5px 20px rgba(248, 103, 7, 0.2);
                 }
             }
         }
@@ -2872,7 +2926,7 @@
                 position: absolute;
                 width: 300px;
                 height: 300px;
-                background: radial-gradient(circle, rgba(201, 168, 76, 0.15), transparent 70%);
+                background: radial-gradient(circle, rgba(248, 103, 7, 0.15), transparent 70%);
                 top: 50%;
                 left: 50%;
                 transform: translate(-50%, -50%);
@@ -2890,84 +2944,345 @@
 
         /* ── FOOTER ── */
         footer {
-            background: var(--navy-light);
-            color: #fff;
-            padding: var(--section-pad-y) var(--section-pad-x) var(--space-xl);
-            border-top: 1px solid var(--border-glass);
+            position: relative;
+            background: #0D1016;
+            color: #FFFFFF;
+            padding: 5rem var(--section-pad-x) 2.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            overflow: hidden;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(900px, 90%);
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(248, 103, 7, 0.7), transparent);
+            pointer-events: none;
+        }
+
+        footer::after {
+            content: '';
+            position: absolute;
+            top: -120px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 820px;
+            height: 280px;
+            background: radial-gradient(ellipse at center, rgba(248, 103, 7, 0.14) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        footer > .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-cta-band {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+            padding: 2.25rem 2.5rem;
+            margin-bottom: 4rem;
+            border-radius: 24px;
+            background: linear-gradient(135deg, rgba(248, 103, 7, 0.11) 0%, rgba(20, 24, 33, 0.9) 55%, rgba(13, 16, 22, 0.95) 100%);
+            border: 1px solid rgba(248, 103, 7, 0.28);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+            flex-wrap: wrap;
+        }
+
+        .footer-cta-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: #FF8533;
+            margin-bottom: 0.6rem;
+        }
+
+        .footer-cta-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #F86707;
+            box-shadow: 0 0 10px #F86707;
+            animation: availPulse 2s infinite;
+        }
+
+        .footer-cta-title {
+            font-family: var(--font-display);
+            font-size: clamp(1.5rem, 2.8vw, 2.25rem);
+            font-weight: 700;
+            line-height: 1.18;
+            color: #FFFFFF;
+            margin: 0;
+        }
+
+        .footer-cta-title em {
+            color: #F86707;
+            font-style: italic;
+        }
+
+        .footer-cta-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-cta-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 13px 24px;
+            border-radius: 999px;
+            background: #F86707;
+            color: #FFFFFF;
+            font-size: 13.5px;
+            font-weight: 700;
+            text-decoration: none;
+            box-shadow: 0 8px 24px rgba(248, 103, 7, 0.35);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+        }
+
+        .footer-cta-primary:hover {
+            background: #FF8533;
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(248, 103, 7, 0.5);
+        }
+
+        .footer-cta-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 22px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: #FFFFFF;
+            font-size: 13.5px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+        }
+
+        .footer-cta-secondary:hover {
+            border-color: #F86707;
+            background: rgba(248, 103, 7, 0.1);
+            transform: translateY(-2px);
         }
 
         .footer-top {
             display: grid;
-            grid-template-columns: 1.8fr 1fr 1fr 1.2fr;
-            gap: 3rem;
-            margin-bottom: 4rem;
+            grid-template-columns: 1.15fr 2fr;
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+            align-items: stretch;
+        }
+
+        .footer-brand-card,
+        .footer-nav-card {
+            background: rgba(20, 24, 33, 0.72);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 22px;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+        }
+
+        .footer-nav-cols {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        @media (max-width: 720px) {
+            .footer-nav-cols {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        @media (max-width: 480px) {
+            .footer-nav-cols {
+                grid-template-columns: 1fr;
+            }
         }
 
         .footer-logo-row {
-            display: flex;
+            display: inline-flex;
             align-items: center;
-            gap: 10px;
-            margin-bottom: 1.2rem;
+            gap: 14px;
+            margin-bottom: 1.25rem;
+            text-decoration: none;
+        }
+
+        .footer-logo-icon {
+            width: 50px;
+            height: 50px;
+            flex-shrink: 0;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 2px solid rgba(248, 103, 7, 0.5);
+            box-shadow: 0 0 22px rgba(248, 103, 7, 0.28);
+            transition: transform 0.35s cubic-bezier(.25,.46,.45,.94), border-color 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .footer-logo-row:hover .footer-logo-icon {
+            transform: scale(1.07) rotate(-4deg);
+            border-color: #F86707;
+            box-shadow: 0 0 30px rgba(248, 103, 7, 0.5);
+        }
+
+        .footer-logo-lockup {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .footer-logo-text {
+            font-family: var(--font-sans);
+            font-weight: 800;
+            font-size: 1.7rem;
+            color: #FFFFFF;
+            letter-spacing: -0.03em;
+            text-transform: lowercase;
+            line-height: 1;
+        }
+
+        .footer-logo-text span {
+            color: #F86707;
+        }
+
+        .footer-logo-tag {
+            font-family: var(--font-sans);
+            font-size: 9.5px;
+            font-weight: 600;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.5);
         }
 
         .footer-desc {
             font-size: 13.5px;
             line-height: 1.72;
             color: var(--gray-light);
-            max-width: 270px;
-            margin-bottom: 1.5rem;
+            max-width: 290px;
+            margin-bottom: 1.25rem;
+        }
+
+        .footer-contact-chips {
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+            margin-bottom: 1.4rem;
+        }
+
+        .footer-contact-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12.5px;
+            color: rgba(255, 255, 255, 0.78);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .footer-contact-chip svg {
+            color: #F86707;
+            flex-shrink: 0;
+        }
+
+        .footer-contact-chip:hover {
+            color: #FF8533;
         }
 
         .footer-socials {
             display: flex;
-            gap: .8rem;
+            gap: .7rem;
             flex-wrap: wrap;
         }
 
         .fsoc {
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            border: 1px solid var(--border-glass);
-            background: rgba(255,255,255,0.02);
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.03);
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 12px;
             font-weight: 600;
-            color: rgba(255, 255, 255, .6);
+            color: rgba(255, 255, 255, .7);
             text-decoration: none;
-            transition: all .25s;
+            transition: all .25s ease;
             &:hover {
-                background: rgba(201, 168, 76, .15);
-                color: var(--gold2);
-                border-color: var(--gold);
-                transform: translateY(-2px);
+                background: rgba(248, 103, 7, .16);
+                color: #FFFFFF;
+                border-color: #F86707;
+                box-shadow: 0 6px 18px rgba(248, 103, 7, 0.25);
+                transform: translateY(-3px);
             }
         }
 
         .fh {
-            font-size: 15px;
+            font-size: 12px;
             font-weight: 700;
-            color: #fff;
-            margin-bottom: 1.2rem;
-            letter-spacing: 0.05em;
+            color: #FFFFFF;
+            margin-bottom: 1.25rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .fh::before {
+            content: '';
+            width: 14px;
+            height: 2px;
+            background: #F86707;
+            border-radius: 2px;
         }
 
         .fl {
             list-style: none;
             display: flex;
             flex-direction: column;
-            gap: .65rem;
+            gap: .7rem;
             a {
                 font-size: 13.5px;
                 color: var(--gray-light);
                 text-decoration: none;
                 transition: color .2s, transform .2s;
-                display: inline-block;
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                &::before {
+                    content: '›';
+                    color: #F86707;
+                    font-weight: 700;
+                    opacity: 0;
+                    transform: translateX(-4px);
+                    transition: opacity .2s, transform .2s;
+                }
                 &:hover {
-                    color: var(--gold2);
+                    color: #FFFFFF;
                     transform: translateX(3px);
+                    &::before {
+                        opacity: 1;
+                        transform: translateX(0);
+                    }
                 }
             }
         }
@@ -2975,58 +3290,127 @@
         /* Footer Newsletter signup */
         .footer-newsletter {
             display: flex;
-            flex-direction: column;
-            gap: 0.8rem;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.25rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            flex-wrap: wrap;
+            .footer-nl-copy {
+                display: flex;
+                flex-direction: column;
+                gap: 0.25rem;
+            }
+            .fh {
+                margin-bottom: 0;
+            }
             .newsletter-form {
                 display: flex;
-                background: rgba(255,255,255,0.03);
-                border: 1px solid var(--border-glass);
-                border-radius: 30px;
+                flex: 1;
+                min-width: 240px;
+                max-width: 360px;
+                background: rgba(13, 16, 22, 0.9);
+                border: 1px solid rgba(255, 255, 255, 0.12);
+                border-radius: 999px;
                 padding: 4px;
+                transition: border-color 0.25s ease, box-shadow 0.25s ease;
                 &:focus-within {
-                    border-color: var(--gold);
+                    border-color: #F86707;
+                    box-shadow: 0 0 0 3px rgba(248, 103, 7, 0.15);
                 }
                 input {
                     background: transparent;
                     border: none;
                     outline: none;
-                    color: #fff;
-                    padding: 8px 16px;
+                    color: #FFFFFF;
+                    padding: 9px 14px;
                     font-size: 13px;
                     flex: 1;
                     width: 100%;
+                    min-width: 0;
                     &::placeholder {
-                        color: rgba(255,255,255,0.3);
+                        color: rgba(255,255,255,0.35);
                     }
                 }
                 button {
-                    background: linear-gradient(135deg, var(--gold), var(--gold3));
-                    color: var(--navy);
+                    background: #F86707;
+                    color: #FFFFFF;
                     border: none;
                     outline: none;
-                    padding: 8px 14px;
-                    border-radius: 30px;
+                    padding: 9px 18px;
+                    border-radius: 999px;
                     cursor: pointer;
-                    font-size: 12px;
+                    font-size: 12.5px;
                     font-weight: 700;
-                    transition: opacity 0.2s;
+                    white-space: nowrap;
+                    transition: background 0.2s, transform 0.2s;
                     &:hover {
-                        opacity: 0.9;
+                        background: #FF8533;
+                        transform: translateY(-1px);
                     }
                 }
             }
         }
 
+        .footer-newsletter-note {
+            font-size: 11.5px;
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .footer-watermark {
+            text-align: center;
+            font-family: var(--font-sans);
+            font-size: clamp(3.5rem, 12vw, 9.5rem);
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            line-height: 0.9;
+            user-select: none;
+            pointer-events: none;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.07) 0%, rgba(248, 103, 7, 0.03) 65%, transparent 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 1rem 0 1.5rem;
+        }
+
         .footer-bottom {
-            border-top: 1px solid var(--border-glass);
-            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding-top: 1.75rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            font-size: 12px;
-            color: rgba(255, 255, 255, .35);
+            font-size: 12.5px;
+            color: rgba(255, 255, 255, .48);
             flex-wrap: wrap;
             gap: 1rem;
+        }
+
+        .footer-bottom a {
+            color: rgba(255, 255, 255, 0.65);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .footer-bottom a:hover {
+            color: #F86707;
+        }
+
+        .footer-top-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: rgba(255, 255, 255, 0.03);
+            color: #FFFFFF !important;
+            font-size: 11.5px;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+
+        .footer-top-btn:hover {
+            border-color: #F86707;
+            background: rgba(248, 103, 7, 0.14);
         }
 
         /* ── RESPONSIVE ADAPTATIONS ── */
@@ -3125,11 +3509,288 @@
             }
             .nav-pill {
                 padding: 0 1.2rem;
+                position: relative;
             }
+            .nav-pill.active .nav-links {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: calc(100% + 10px);
+                left: 0; right: 0;
+                background: rgba(13, 16, 22, 0.96);
+                backdrop-filter: blur(20px);
+                border: 1px solid rgba(248, 103, 7, 0.28);
+                border-radius: 18px;
+                padding: 1.25rem 1.5rem;
+                gap: 1rem;
+                box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+                z-index: 400;
+            }
+            .nav-pill.active .nav-links a {
+                font-size: 15px;
+                padding: 6px 0;
+                display: block;
+            }
+        }
+
+        /* ── SCROLL PROGRESS BAR ── */
+        #scrollProgress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 2.5px;
+            width: 0%;
+            background: linear-gradient(90deg, #F86707, #FF8533);
+            box-shadow: 0 0 12px rgba(248, 103, 7, 0.65);
+            z-index: 9998;
+            pointer-events: none;
+            transition: width 0.08s linear;
+        }
+
+        /* ── TOUCH DEVICE CURSOR GUARD ── */
+        @media (hover: none), (pointer: coarse) {
+            body, a, button, .svc-card, .proj-card, .faq-q, .av-wrap, .nav-ham {
+                cursor: auto !important;
+            }
+            .cursor-dot, .cursor-ring {
+                display: none !important;
+            }
+        }
+
+        /* ── PROCESS / DELIVERY TIMELINE ── */
+        .process-sec {
+            padding: var(--section-pad-y) var(--section-pad-x);
+            background: #0D1016;
+            position: relative;
+        }
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.25rem;
+            margin-top: 2.5rem;
+        }
+        .process-step {
+            padding: 1.65rem 1.5rem;
+            border-radius: 20px;
+            background: rgba(20, 24, 33, 0.72);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .process-step::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: #F86707;
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.35s ease;
+        }
+        .process-step:hover, .process-step.active {
+            border-color: rgba(248, 103, 7, 0.45);
+            background: rgba(248, 103, 7, 0.08);
+            transform: translateY(-4px);
+        }
+        .process-step.active::before {
+            transform: scaleX(1);
+        }
+        .process-num {
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.14em;
+            color: #F86707;
+            margin-bottom: 0.75rem;
+        }
+        .process-title {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #FFFFFF;
+            margin-bottom: 0.55rem;
+        }
+        .process-desc {
+            font-size: 13px;
+            line-height: 1.65;
+            color: var(--gray-light);
+        }
+        .process-meta {
+            margin-top: 1rem;
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #FFFFFF;
+        }
+        @media (max-width: 960px) {
+            .process-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 560px) {
+            .process-grid { grid-template-columns: 1fr; }
+        }
+
+        /* ── PROJECT FILTERS & LIVE BADGE ── */
+        .proj-filters {
+            display: flex;
+            justify-content: center;
+            gap: 0.65rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+        .proj-filter-btn {
+            padding: 8px 18px;
+            border-radius: 999px;
+            background: rgba(20, 24, 33, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--gray-light);
+            font-family: var(--font-sans);
+            font-size: 12.5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+        .proj-filter-btn:hover {
+            border-color: rgba(248, 103, 7, 0.5);
+            color: #FFFFFF;
+        }
+        .proj-filter-btn.active {
+            background: #F86707;
+            border-color: #F86707;
+            color: #FFFFFF;
+            box-shadow: 0 6px 20px rgba(248, 103, 7, 0.35);
+        }
+        .proj-card.is-hidden {
+            display: none;
+        }
+        .proj-live-badge {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            padding: 5px 12px;
+            border-radius: 999px;
+            background: rgba(13, 16, 22, 0.88);
+            border: 1px solid rgba(248, 103, 7, 0.5);
+            color: #FFFFFF;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            opacity: 0;
+            transform: translateY(-6px);
+            transition: opacity 0.25s ease, transform 0.25s ease;
+            z-index: 3;
+            backdrop-filter: blur(8px);
+        }
+        .proj-card:hover .proj-live-badge {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ── TESTIMONIAL VERIFIED PILL ── */
+        .testi-verified {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 0.6rem;
+            padding: 4px 12px;
+            border-radius: 999px;
+            background: rgba(248, 103, 7, 0.1);
+            border: 1px solid rgba(248, 103, 7, 0.28);
+            color: #FF8533;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        /* ── COMMAND PALETTE (⌘K) ── */
+        .cmd-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(13, 16, 22, 0.8);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            z-index: 10050;
+            display: none;
+            align-items: flex-start;
+            justify-content: center;
+            padding: 12vh 1rem 2rem;
+        }
+        .cmd-overlay.open {
+            display: flex;
+        }
+        .cmd-box {
+            width: 100%;
+            max-width: 560px;
+            background: #141821;
+            border: 1px solid rgba(248, 103, 7, 0.35);
+            border-radius: 20px;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7);
+            overflow: hidden;
+        }
+        .cmd-input-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .cmd-input-row input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: #FFFFFF;
+            font-family: var(--font-sans);
+            font-size: 15px;
+        }
+        .cmd-input-row input::placeholder {
+            color: rgba(255, 255, 255, 0.35);
+        }
+        .cmd-esc {
+            font-size: 11px;
+            padding: 3px 8px;
+            border-radius: 6px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: var(--gray-light);
+            cursor: pointer;
+        }
+        .cmd-list {
+            max-height: 320px;
+            overflow-y: auto;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .cmd-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 11px 14px;
+            border-radius: 12px;
+            color: #FFFFFF;
+            text-decoration: none;
+            font-size: 13.5px;
+            font-weight: 500;
+            transition: background 0.15s ease;
+        }
+        .cmd-item:hover {
+            background: rgba(248, 103, 7, 0.14);
+        }
+        .cmd-item span.cmd-hint {
+            font-size: 11.5px;
+            color: #FF8533;
+            font-weight: 600;
         }
     </style>
 </head>
 <body>
+
+    <!-- ══ SCROLL PROGRESS ══ -->
+    <div id="scrollProgress"></div>
 
     <!-- ══ LOADING SCREEN ══ -->
     <div class="loader" id="loader">
@@ -3154,12 +3815,13 @@
             <ul class="nav-links">
                 <li><a href="#about">About</a></li>
                 <li><a href="#services">Services</a></li>
-                <li><a href="#whychoose">Why Us</a></li>
                 <li><a href="#projects">Projects</a></li>
+                <li><a href="founder.html">Founder</a></li>
                 <li><a href="faq.html">FAQ</a></li>
                 <li><a href="contact.html">Contact</a></li>
             </ul>
             <div class="nav-icons">
+                <button type="button" class="nav-k-btn" id="openCmdBtn" aria-label="Quick navigation">⌘K</button>
                 <a href="https://www.instagram.com/webvorn_solutions/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14" style="vertical-align: middle;"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
                 <a href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14" style="vertical-align: middle;"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.064 2.064 0 1 1 0-4.128 2.064 2.064 0 0 1 0 4.128zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
                 <a href="https://wa.me/918409898626" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14" style="vertical-align: middle;"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg></a>
@@ -3256,20 +3918,20 @@
     </section>
     <div class="hero-mq">
         <div class="hero-mq-tr">
-            <a href="website-development.html" class="hmi" style="text-decoration:none;color:inherit">Web Development <span style="color:rgba(201,168,76,.22)">✦</span></a>
-            <a href="uiux-design.html" class="hmi" style="text-decoration:none;color:inherit">UI/UX Design <span style="color:rgba(201,168,76,.22)">✦</span></a>
-            <a href="software-development.html" class="hmi" style="text-decoration:none;color:inherit">Mobile Apps <span style="color:rgba(201,168,76,.22)">✦</span></a>
-            <a href="brand-identity.html" class="hmi" style="text-decoration:none;color:inherit">Brand Identity <span style="color:rgba(201,168,76,.22)">✦</span></a>
-            <a href="contact.html" class="hmi" style="text-decoration:none;color:inherit">SEO &amp; Performance <span style="color:rgba(201,168,76,.22)">✦</span></a>
-            <a href="software-development.html" class="hmi" style="text-decoration:none;color:inherit">AI Solutions <span style="color:rgba(201,168,76,.22)">✦</span></a>
-            <a href="ecommerce-development.html" class="hmi" style="text-decoration:none;color:inherit">E-Commerce <span style="color:rgba(201,168,76,.22)">✦</span></a>
-            <a href="website-development.html" class="hmi" style="text-decoration:none;color:inherit">Web Development <span style="color:rgba(201,168,76,.22)">✦</span></a>
-            <a href="uiux-design.html" class="hmi" style="text-decoration:none;color:inherit">UI/UX Design <span style="color:rgba(201,168,76,.22)">✦</span></a>
-            <a href="software-development.html" class="hmi" style="text-decoration:none;color:inherit">Mobile Apps <span style="color:rgba(201,168,76,.22)">✦</span></a>
-            <a href="brand-identity.html" class="hmi" style="text-decoration:none;color:inherit">Brand Identity <span style="color:rgba(201,168,76,.22)">✦</span></a>
-            <a href="contact.html" class="hmi" style="text-decoration:none;color:inherit">SEO &amp; Performance <span style="color:rgba(201,168,76,.22)">✦</span></a>
-            <a href="software-development.html" class="hmi" style="text-decoration:none;color:inherit">AI Solutions <span style="color:rgba(201,168,76,.22)">✦</span></a>
-            <a href="ecommerce-development.html" class="hmi" style="text-decoration:none;color:inherit">E-Commerce <span style="color:rgba(201,168,76,.22)">✦</span></a>
+            <a href="website-development.html" class="hmi" style="text-decoration:none;color:inherit">Web Development <span style="color:rgba(248, 103, 7,.22)">✦</span></a>
+            <a href="uiux-design.html" class="hmi" style="text-decoration:none;color:inherit">UI/UX Design <span style="color:rgba(248, 103, 7,.22)">✦</span></a>
+            <a href="software-development.html" class="hmi" style="text-decoration:none;color:inherit">Mobile Apps <span style="color:rgba(248, 103, 7,.22)">✦</span></a>
+            <a href="brand-identity.html" class="hmi" style="text-decoration:none;color:inherit">Brand Identity <span style="color:rgba(248, 103, 7,.22)">✦</span></a>
+            <a href="contact.html" class="hmi" style="text-decoration:none;color:inherit">SEO &amp; Performance <span style="color:rgba(248, 103, 7,.22)">✦</span></a>
+            <a href="software-development.html" class="hmi" style="text-decoration:none;color:inherit">AI Solutions <span style="color:rgba(248, 103, 7,.22)">✦</span></a>
+            <a href="ecommerce-development.html" class="hmi" style="text-decoration:none;color:inherit">E-Commerce <span style="color:rgba(248, 103, 7,.22)">✦</span></a>
+            <a href="website-development.html" class="hmi" style="text-decoration:none;color:inherit">Web Development <span style="color:rgba(248, 103, 7,.22)">✦</span></a>
+            <a href="uiux-design.html" class="hmi" style="text-decoration:none;color:inherit">UI/UX Design <span style="color:rgba(248, 103, 7,.22)">✦</span></a>
+            <a href="software-development.html" class="hmi" style="text-decoration:none;color:inherit">Mobile Apps <span style="color:rgba(248, 103, 7,.22)">✦</span></a>
+            <a href="brand-identity.html" class="hmi" style="text-decoration:none;color:inherit">Brand Identity <span style="color:rgba(248, 103, 7,.22)">✦</span></a>
+            <a href="contact.html" class="hmi" style="text-decoration:none;color:inherit">SEO &amp; Performance <span style="color:rgba(248, 103, 7,.22)">✦</span></a>
+            <a href="software-development.html" class="hmi" style="text-decoration:none;color:inherit">AI Solutions <span style="color:rgba(248, 103, 7,.22)">✦</span></a>
+            <a href="ecommerce-development.html" class="hmi" style="text-decoration:none;color:inherit">E-Commerce <span style="color:rgba(248, 103, 7,.22)">✦</span></a>
         </div>
     </div>
 
@@ -3327,9 +3989,9 @@
         </div>
     </section>
 
-    <!-- ══ GOLD MARQUEE BAND ══ -->
+    <!-- ══ ORANGE MARQUEE BAND ══ -->
     <div class="mq-band"
-        style="background:linear-gradient(90deg,var(--gold) 0%,var(--gold3) 26%,var(--teal) 55%,var(--blue) 100%)">
+        style="background:linear-gradient(90deg,#F86707 0%,#FF8533 50%,#F86707 100%)">
         <div class="mq-inner">
             <span class="mq-word">SOLUTION</span><span class="mq-word">WEBVORN</span><span class="mq-sep">◆</span>
             <span class="mq-word">CREATIVE</span><span class="mq-word">AGENCY</span><span class="mq-sep">◆</span>
@@ -3355,6 +4017,7 @@
                         <div class="svc-overlay">
                             <div class="svc-tag">Mobile</div>
                             <div class="svc-title">Mobile App Development</div>
+                            <div class="svc-more">Learn more →</div>
                         </div>
                     </div>
                 </a>
@@ -3364,6 +4027,7 @@
                         <div class="svc-overlay">
                             <div class="svc-tag">Web</div>
                             <div class="svc-title">Web Design &amp; Development</div>
+                            <div class="svc-more">Learn more →</div>
                         </div>
                     </div>
                 </a>
@@ -3373,6 +4037,7 @@
                         <div class="svc-overlay">
                             <div class="svc-tag">AI</div>
                             <div class="svc-title">AI &amp; ML Solutions</div>
+                            <div class="svc-more">Learn more →</div>
                         </div>
                     </div>
                 </a>
@@ -3382,6 +4047,7 @@
                         <div class="svc-overlay">
                             <div class="svc-tag">Design</div>
                             <div class="svc-title">UI/UX &amp; Brand Identity</div>
+                            <div class="svc-more">Learn more →</div>
                         </div>
                     </div>
                 </a>
@@ -3391,6 +4057,7 @@
                         <div class="svc-overlay">
                             <div class="svc-tag">SEO</div>
                             <div class="svc-title">Digital Marketing &amp; SEO</div>
+                            <div class="svc-more">Learn more →</div>
                         </div>
                     </div>
                 </a>
@@ -3662,8 +4329,42 @@
         </div>
     </section>
 
+    <!-- ══ HOW WE WORK TIMELINE ══ -->
+    <section class="process-sec sec" id="process">
+        <div class="container">
+            <div class="eyebrow center">HOW WE WORK</div>
+            <h2 class="sh" style="text-align:center">From Concept to Launch in<br>4 Focused Sprints</h2>
+            <div class="process-grid">
+                <div class="process-step active" onclick="selectProcessStep(this)">
+                    <div class="process-num">01 / DISCOVERY</div>
+                    <div class="process-title">Strategy &amp; Scope</div>
+                    <p class="process-desc">We audit your goals, define user flows, and lock a clear architecture &amp; milestone roadmap.</p>
+                    <span class="process-meta">Days 1–3</span>
+                </div>
+                <div class="process-step" onclick="selectProcessStep(this)">
+                    <div class="process-num">02 / DESIGN</div>
+                    <div class="process-title">UI/UX Prototype</div>
+                    <p class="process-desc">Interactive high-contrast Figma prototypes built around conversion, speed, and brand identity.</p>
+                    <span class="process-meta">Week 1</span>
+                </div>
+                <div class="process-step" onclick="selectProcessStep(this)">
+                    <div class="process-num">03 / ENGINEERING</div>
+                    <div class="process-title">Full-Stack Build</div>
+                    <p class="process-desc">Production-grade React, Next.js, Node, or AI integrations with clean, scalable code ownership.</p>
+                    <span class="process-meta">Weeks 2–3</span>
+                </div>
+                <div class="process-step" onclick="selectProcessStep(this)">
+                    <div class="process-num">04 / LAUNCH</div>
+                    <div class="process-title">QA &amp; Scale</div>
+                    <p class="process-desc">Rigorous performance testing, SEO setup, zero-downtime deployment, and ongoing growth support.</p>
+                    <span class="process-meta">Week 4+</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- ══ ORANGE MARQUEE ══ -->
-    <div class="mq-band" style="background:linear-gradient(90deg,#ff6b35,#f7931e,#e91e8c,#c0392b)">
+    <div class="mq-band" style="background:linear-gradient(90deg,#0D1016 0%,#F86707 35%,#FF8533 65%,#0D1016 100%)">
         <div class="mq-inner">
             <span class="mq-word">AGENCY</span><span class="mq-word">WEBVORN</span><span class="mq-sep">◆</span>
             <span class="mq-word">CREATIVE</span><span class="mq-word">PREMIUM</span><span class="mq-sep">◆</span>
@@ -3677,11 +4378,17 @@
         <div class="container">
             <div class="proj-wm">Our Best Projects</div>
             <div class="proj-ey">OUR PROJECTS</div>
-            <h2 class="sh" style="text-align:center;margin-bottom:2.5rem">Explore Our Best Recently<br>Completed
+            <h2 class="sh" style="text-align:center;margin-bottom:1.5rem">Explore Our Best Recently<br>Completed
                 Projects</h2>
+            <div class="proj-filters" role="tablist" aria-label="Filter projects">
+                <button type="button" class="proj-filter-btn active" data-filter="all">All Projects</button>
+                <button type="button" class="proj-filter-btn" data-filter="web">Web &amp; E-Commerce</button>
+                <button type="button" class="proj-filter-btn" data-filter="apps">Apps &amp; AI</button>
+            </div>
             <div class="proj-grid">
-                <a href="ecommerce-development.html" class="proj-card" style="text-decoration:none;color:inherit">
+                <a href="https://shreeshyamliving.com" target="_blank" rel="noopener" class="proj-card" data-category="web" style="text-decoration:none;color:inherit">
                     <div class="proj-img">
+                        <span class="proj-live-badge">Live Site ↗</span>
                         <!-- E-Commerce Custom UI representation -->
                         <div class="proj-mock-ecommerce" style="width: 100%; height: 100%; padding: 20px; display: flex; flex-direction: column; gap: 8px; background: #0c0e22;">
                             <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-glass); padding-bottom: 6px;">
@@ -3716,8 +4423,9 @@
                         </div>
                     </div>
                 </a>
-                <a href="software-development.html" class="proj-card" style="text-decoration:none;color:inherit">
+                <a href="software-development.html" class="proj-card" data-category="apps" style="text-decoration:none;color:inherit">
                     <div class="proj-img">
+                        <span class="proj-live-badge">View Case Study ↗</span>
                         <!-- Music Streaming Custom UI representation -->
                         <div class="proj-mock-music" style="width: 100%; height: 100%; padding: 20px; display: flex; flex-direction: column; justify-content: center; align-items: center; background: #0b0a15;">
                             <div style="width: 100%; max-width: 180px; display: flex; flex-direction: column; gap: 8px;">
@@ -3754,8 +4462,9 @@
                         </div>
                     </div>
                 </a>
-                <a href="website-development.html" class="proj-card" style="text-decoration:none;color:inherit">
+                <a href="website-development.html" class="proj-card" data-category="web" style="text-decoration:none;color:inherit">
                     <div class="proj-img">
+                        <span class="proj-live-badge">View Case Study ↗</span>
                         <!-- Analytics custom UI chart representation -->
                         <div class="proj-mock-analytics" style="width: 100%; height: 100%; padding: 20px; display: flex; flex-direction: column; gap: 8px; background: #080c14;">
                             <div style="display: flex; justify-content: space-between; align-items: center;">
@@ -3792,8 +4501,9 @@
                         </div>
                     </div>
                 </a>
-                <a href="software-development.html" class="proj-card" style="text-decoration:none;color:inherit">
+                <a href="software-development.html" class="proj-card" data-category="apps" style="text-decoration:none;color:inherit">
                     <div class="proj-img">
+                        <span class="proj-live-badge">View Case Study ↗</span>
                         <!-- AI Chat Interface custom UI representation -->
                         <div class="proj-mock-ai" style="width: 100%; height: 100%; padding: 15px; display: flex; flex-direction: column; justify-content: space-between; background: #0c0e1a; font-family: var(--font-body);">
                             <div style="display: flex; gap: 8px; align-items: center; border-bottom: 1px solid var(--border-glass); padding-bottom: 6px; text-align: left;">
@@ -3867,6 +4577,7 @@
                     understood what I needed and delivered it on time. The website is fast, looks great on mobile, and
                     my sales have increased by 40% since launch. Highly recommended!"</p>
                 <div class="testi-stars">★★★★★</div>
+                <div class="testi-verified">✓ Verified Webvorn Client</div>
             </div>
             <!-- portfolio tablets row -->
             <div class="testi-screens">
@@ -4121,13 +4832,39 @@
     <!-- ══ FOOTER ══ -->
     <footer id="contact">
         <div class="container">
-            <div class="footer-top">
+            <div class="footer-cta-band">
                 <div>
-                    <div class="footer-logo-row">
-                        <img src="logo/webvorn-logo.jpg" alt="Webvorn - Building Digital Impact" class="footer-logo-img">
+                    <div class="footer-cta-eyebrow"><span class="footer-cta-dot"></span> Ready to launch?</div>
+                    <h3 class="footer-cta-title">Let's build something <em>extraordinary</em> together.</h3>
+                </div>
+                <div class="footer-cta-actions">
+                    <a href="contact.html" class="footer-cta-primary">Start a Project ↗</a>
+                    <a href="https://wa.me/918409898626?text=Hi%20Abhishek%2C%20I%20would%20like%20to%20discuss%20a%20project%20with%20Webvorn." target="_blank" rel="noopener" class="footer-cta-secondary">WhatsApp Us</a>
+                </div>
+            </div>
+            <div class="footer-top">
+                <div class="footer-brand-card">
+                    <div>
+                        <a href="index.html" class="footer-logo-row" aria-label="Webvorn Home">
+                            <img src="logo/WhatsApp Image 2026-07-27 at 00.31.23.jpeg" alt="Webvorn" class="footer-logo-icon">
+                            <div class="footer-logo-lockup">
+                                <span class="footer-logo-text">web<span>vorn</span></span>
+                                <span class="footer-logo-tag">Building Digital Impact</span>
+                            </div>
+                        </a>
+                        <p class="footer-desc">We build premium digital products — websites, mobile apps and AI solutions
+                            that help your business grow from idea to launch.</p>
+                        <div class="footer-contact-chips">
+                            <a href="mailto:hello@webvorn.com" class="footer-contact-chip">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                                <span>hello@webvorn.com</span>
+                            </a>
+                            <a href="tel:+918409898626" class="footer-contact-chip">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                                <span>+91 84098 98626</span>
+                            </a>
+                        </div>
                     </div>
-                    <p class="footer-desc">We build premium digital products — websites, mobile apps and AI solutions
-                        that help your business grow from idea to launch.</p>
                     <div class="footer-socials">
                         <a href="https://www.instagram.com/webvorn_solutions/" target="_blank" rel="noopener" class="fsoc fsoc-ig" aria-label="Instagram">
                             <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
@@ -4143,45 +4880,62 @@
                         </a>
                     </div>
                 </div>
-                <div>
-                    <div class="fh">Web Design &amp; Dev</div>
-                    <ul class="fl">
-                        <li><a href="website-design.html">Website Design</a></li>
-                        <li><a href="website-development.html">Website Development</a></li>
-                        <li><a href="software-development.html">Software Development</a></li>
-                        <li><a href="ecommerce-development.html">E-commerce Development</a></li>
-                        <li><a href="healthcare-portal.html">Health Care Portal</a></li>
-                        <li><a href="travel-portal.html">Travel Portal</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <div class="fh">Graphic Design</div>
-                    <ul class="fl">
-                        <li><a href="uiux-design.html">UI/UX Design</a></li>
-                        <li><a href="logo-design.html">Logo Design</a></li>
-                        <li><a href="brochure-design.html">Brochure Design</a></li>
-                        <li><a href="business-card-design.html">Business Card Design</a></li>
-                        <li><a href="presentation-design.html">Presentation Design</a></li>
-                        <li><a href="brand-identity.html">Brand Identity</a></li>
-                    </ul>
-                </div>
-                <div class="footer-newsletter">
-                    <div class="fh">Stay Updated</div>
-                    <p style="font-size: 13.5px; color: var(--gray-light); line-height: 1.6; margin-bottom: 1rem; text-align: left;">
-                        Subscribe to our newsletter for insights on design, tech, and growth.
-                    </p>
-                    <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Thank you for subscribing to Webvorn!'); this.reset();">
-                        <input type="email" placeholder="Your email address" aria-label="Email address" required>
-                        <button type="submit">Join</button>
-                    </form>
+                <div class="footer-nav-card">
+                    <div class="footer-nav-cols">
+                        <div>
+                            <div class="fh">Engineering</div>
+                            <ul class="fl">
+                                <li><a href="website-design.html">Website Design</a></li>
+                                <li><a href="website-development.html">Website Development</a></li>
+                                <li><a href="software-development.html">Software &amp; AI</a></li>
+                                <li><a href="ecommerce-development.html">E-commerce</a></li>
+                                <li><a href="healthcare-portal.html">Health Care Portal</a></li>
+                                <li><a href="travel-portal.html">Travel Portal</a></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <div class="fh">Design &amp; Brand</div>
+                            <ul class="fl">
+                                <li><a href="uiux-design.html">UI/UX Design</a></li>
+                                <li><a href="logo-design.html">Logo Design</a></li>
+                                <li><a href="brochure-design.html">Brochure Design</a></li>
+                                <li><a href="business-card-design.html">Business Cards</a></li>
+                                <li><a href="presentation-design.html">Presentations</a></li>
+                                <li><a href="brand-identity.html">Brand Identity</a></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <div class="fh">Studio</div>
+                            <ul class="fl">
+                                <li><a href="founder.html">Meet the Founder</a></li>
+                                <li><a href="#projects">Case Studies</a></li>
+                                <li><a href="#estimator">Cost Estimator</a></li>
+                                <li><a href="faq.html">FAQ</a></li>
+                                <li><a href="contact.html">Contact Us</a></li>
+                                <li><a href="sitemap.html">Sitemap</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="footer-newsletter">
+                        <div class="footer-nl-copy">
+                            <div class="fh">Stay Updated</div>
+                            <span class="footer-newsletter-note">Monthly product, AI &amp; growth notes. No spam.</span>
+                        </div>
+                        <form class="newsletter-form" onsubmit="event.preventDefault(); const i=this.querySelector('input'); i.value=''; i.placeholder='Subscribed ✓';">
+                            <input type="email" placeholder="Your email address" aria-label="Email address" required>
+                            <button type="submit">Join →</button>
+                        </form>
+                    </div>
                 </div>
             </div>
+            <div class="footer-watermark" aria-hidden="true">WEBVORN</div>
             <div class="footer-bottom">
-                <span>© 2026 Webvorn. All rights reserved. · <a href="founder.html" style="color:var(--gold2);text-decoration:none">Meet the Founder</a></span>
+                <span>© 2026 Webvorn. All rights reserved. · <a href="founder.html" style="color:#FF8533;text-decoration:none;font-weight:600">Meet the Founder</a></span>
                 <span>
                     <a href="privacy-policy.html">Privacy Policy</a> ·
                     <a href="terms-of-service.html">Terms of Service</a> ·
                     <a href="sitemap.html">Sitemap</a>
+                    <a href="#" class="footer-top-btn" aria-label="Back to top">Top ↑</a>
                 </span>
             </div>
         </div>
@@ -4195,6 +4949,9 @@
             ham.addEventListener('click', () => {
                 pill.classList.toggle('active');
             });
+            document.querySelectorAll('.nav-links a').forEach(a => {
+                a.addEventListener('click', () => pill.classList.remove('active'));
+            });
         }
 
         /* ── PARTICLES ── */
@@ -4203,7 +4960,7 @@
         function rsz() { W = cv.width = window.innerWidth; H = cv.height = window.innerHeight }
         rsz(); window.addEventListener('resize', rsz);
         window.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY });
-        const CL = ['rgba(201,168,76,', 'rgba(0,201,167,', 'rgba(245,223,160,'];
+        const CL = ['rgba(248, 103, 7,', 'rgba(0,201,167,', 'rgba(255, 179, 128,'];
         class P {
             constructor() { this.reset(true) }
             reset(i = false) {
@@ -4363,7 +5120,7 @@
                     const rotateX = (y - centerY) / 20;
                     const rotateY = (x - centerX) / -20;
                     card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-8px) scale(1.02)`;
-                    card.style.background = `radial-gradient(circle at ${x}px ${y}px, rgba(201,168,76,.08), rgba(13,16,38,.75) 60%)`;
+                    card.style.background = `radial-gradient(circle at ${x}px ${y}px, rgba(248, 103, 7,.08), rgba(20, 24, 33,.75) 60%)`;
                 }
             });
             card.addEventListener('mouseleave', () => {
@@ -4528,7 +5285,7 @@
                         if (dist < maxDist) {
                             const alpha = (1 - dist / maxDist) * 0.12 * pts[i].lf * pts[j].lf;
                             ctx.beginPath();
-                            ctx.strokeStyle = `rgba(201,168,76,${alpha})`;
+                            ctx.strokeStyle = `rgba(248, 103, 7,${alpha})`;
                             ctx.lineWidth = 0.5;
                             ctx.moveTo(pts[i].x, pts[i].y);
                             ctx.lineTo(pts[j].x, pts[j].y);
@@ -4663,7 +5420,9 @@
     <a href="https://wa.me/918409898626?text=Hi%20Abhishek%2C%20I%20am%20exploring%20a%20project%20with%20Webvorn%20and%20would%20love%20to%20discuss." 
        target="_blank" rel="noopener" class="floating-founder-pill" aria-label="Chat directly with founder on WhatsApp">
         <div class="ffp-avatar-wrap">
-            <img src="founder.jpg" alt="Abhishek - Webvorn Founder" class="ffp-avatar">
+            <div class="ffp-avatar-clip">
+                <img src="founder-badge.png" alt="Abhishek - Webvorn Founder" class="ffp-avatar">
+            </div>
             <span class="ffp-beacon"><span class="ffp-ping"></span></span>
         </div>
         <div class="ffp-info">
@@ -4674,6 +5433,117 @@
             <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.861.174.086.275.072.376-.044.102-.115.434-.506.549-.68.116-.173.232-.144.39-.087s1.011.477 1.184.564.289.13.332.203c.044.072.044.419-.1.824z"/></svg>
         </div>
     </a>
+    <!-- ══ COMMAND PALETTE (⌘K) ══ -->
+    <div class="cmd-overlay" id="cmdPalette" role="dialog" aria-modal="true" aria-label="Quick navigation">
+        <div class="cmd-box">
+            <div class="cmd-input-row">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#F86707" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="text" id="cmdSearch" placeholder="Jump to section, service, or contact..." autocomplete="off">
+                <span class="cmd-esc" id="closeCmdBtn">ESC</span>
+            </div>
+            <div class="cmd-list" id="cmdList">
+                <a href="#services" class="cmd-item" data-cmd="services web design app ai"><span>Explore Services</span><span class="cmd-hint">Section</span></a>
+                <a href="#process" class="cmd-item" data-cmd="process workflow how we work sprints"><span>How We Work (4 Sprints)</span><span class="cmd-hint">Section</span></a>
+                <a href="#projects" class="cmd-item" data-cmd="projects portfolio shree shyam living"><span>Completed Projects</span><span class="cmd-hint">Section</span></a>
+                <a href="#estimator" class="cmd-item" data-cmd="estimator pricing quote cost budget"><span>Project Cost Estimator</span><span class="cmd-hint">Tool</span></a>
+                <a href="contact.html" class="cmd-item" data-cmd="contact hire inquiry email"><span>Start a Project</span><span class="cmd-hint">Page ↗</span></a>
+                <a href="founder.html" class="cmd-item" data-cmd="founder abhishek about team"><span>Meet the Founder</span><span class="cmd-hint">Page ↗</span></a>
+                <a href="https://wa.me/918409898626" target="_blank" rel="noopener" class="cmd-item" data-cmd="whatsapp chat message call"><span>Chat on WhatsApp</span><span class="cmd-hint">Direct ↗</span></a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* ── SCROLL PROGRESS BAR ── */
+        const scrollBar = document.getElementById('scrollProgress');
+        if (scrollBar) {
+            window.addEventListener('scroll', () => {
+                const h = document.documentElement.scrollHeight - window.innerHeight;
+                scrollBar.style.width = h > 0 ? ((window.scrollY / h) * 100) + '%' : '0%';
+            }, { passive: true });
+        }
+
+        /* ── ACTIVE NAVBAR SECTION HIGHLIGHT ── */
+        const navAnchors = document.querySelectorAll('.nav-links a[href^="#"]');
+        if (navAnchors.length) {
+            const secMap = new Map();
+            navAnchors.forEach(a => {
+                const sec = document.querySelector(a.getAttribute('href'));
+                if (sec) secMap.set(sec, a);
+            });
+            const navObs = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        navAnchors.forEach(a => a.classList.remove('nav-active'));
+                        const match = secMap.get(entry.target);
+                        if (match) match.classList.add('nav-active');
+                    }
+                });
+            }, { rootMargin: '-35% 0px -55% 0px' });
+            secMap.forEach((_, sec) => navObs.observe(sec));
+        }
+
+        /* ── PROCESS TIMELINE STEP SELECTOR ── */
+        function selectProcessStep(el) {
+            document.querySelectorAll('.process-step').forEach(s => s.classList.remove('active'));
+            el.classList.add('active');
+        }
+
+        /* ── PROJECT CATEGORY FILTER ── */
+        document.querySelectorAll('.proj-filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.proj-filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const f = btn.dataset.filter;
+                document.querySelectorAll('.proj-card').forEach(card => {
+                    if (f === 'all' || card.dataset.category === f) {
+                        card.classList.remove('is-hidden');
+                    } else {
+                        card.classList.add('is-hidden');
+                    }
+                });
+            });
+        });
+
+        /* ── COMMAND PALETTE (⌘K) ── */
+        (function () {
+            const overlay = document.getElementById('cmdPalette');
+            const input = document.getElementById('cmdSearch');
+            const openBtn = document.getElementById('openCmdBtn');
+            const closeBtn = document.getElementById('closeCmdBtn');
+            if (!overlay || !input) return;
+
+            const openCmd = () => {
+                overlay.classList.add('open');
+                input.value = '';
+                document.querySelectorAll('.cmd-item').forEach(i => i.style.display = 'flex');
+                setTimeout(() => input.focus(), 40);
+            };
+            const closeCmd = () => overlay.classList.remove('open');
+
+            openBtn?.addEventListener('click', openCmd);
+            closeBtn?.addEventListener('click', closeCmd);
+            overlay.addEventListener('click', e => { if (e.target === overlay) closeCmd(); });
+            document.addEventListener('keydown', e => {
+                if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+                    e.preventDefault();
+                    overlay.classList.contains('open') ? closeCmd() : openCmd();
+                } else if (e.key === 'Escape') {
+                    closeCmd();
+                }
+            });
+            input.addEventListener('input', () => {
+                const q = input.value.toLowerCase().trim();
+                document.querySelectorAll('.cmd-item').forEach(item => {
+                    const hay = (item.textContent + ' ' + (item.dataset.cmd || '')).toLowerCase();
+                    item.style.display = hay.includes(q) ? 'flex' : 'none';
+                });
+            });
+            document.querySelectorAll('.cmd-item').forEach(item => {
+                item.addEventListener('click', closeCmd);
+            });
+        })();
+    </script>
 </body>
 
 </html>

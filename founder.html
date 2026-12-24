@@ -13,14 +13,14 @@
            ═══════════════════════════════════════════════════════════════ */
 
         :root {
-            --obsidian: #03050c;
-            --obsidian-surface: #070b18;
-            --obsidian-card: rgba(10, 15, 32, 0.72);
-            --obsidian-border: rgba(201, 168, 76, 0.18);
-            --gold-gradient: linear-gradient(135deg, #fff3d1 0%, #e8c56a 35%, #c9a84c 70%, #9a7828 100%);
-            --gold-glow: rgba(201, 168, 76, 0.35);
-            --cyan-glow: rgba(0, 229, 188, 0.3);
-            --purple-glow: rgba(139, 92, 246, 0.25);
+            --obsidian: #0D1016;
+            --obsidian-surface: #141821;
+            --obsidian-card: rgba(20, 24, 33, 0.72);
+            --obsidian-border: rgba(248, 103, 7, 0.18);
+            --gold-gradient: linear-gradient(135deg, #FFFFFF 0%, #FF8533 35%, #F86707 70%, #C24E00 100%);
+            --gold-glow: rgba(248, 103, 7, 0.35);
+            --cyan-glow: rgba(248, 103, 7, 0.25);
+            --purple-glow: rgba(255, 133, 51, 0.2);
         }
 
         body {
@@ -40,7 +40,7 @@
             height: 700px;
             margin-left: -350px;
             margin-top: -350px;
-            background: radial-gradient(circle, rgba(201, 168, 76, 0.07) 0%, rgba(0, 201, 167, 0.03) 40%, transparent 70%);
+            background: radial-gradient(circle, rgba(248, 103, 7, 0.08) 0%, rgba(255, 133, 51, 0.03) 40%, transparent 70%);
             pointer-events: none;
             z-index: 2;
             transition: opacity 0.4s ease;
@@ -91,7 +91,7 @@
             margin-top: 86px;
             padding: 12px 2rem;
             border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-            background: rgba(5, 7, 20, 0.8);
+            background: rgba(13, 16, 22, 0.8);
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
             position: relative;
@@ -125,10 +125,10 @@
             color: var(--gold2);
             font-weight: 700;
             letter-spacing: 0.08em;
-            background: rgba(201, 168, 76, 0.1);
+            background: rgba(248, 103, 7, 0.1);
             padding: 4px 10px;
             border-radius: 6px;
-            border: 1px solid rgba(201, 168, 76, 0.25);
+            border: 1px solid rgba(248, 103, 7, 0.25);
         }
         .status-beacon {
             display: inline-flex;
@@ -165,15 +165,15 @@
             font-weight: 600;
             padding: 5px 14px;
             border-radius: 8px;
-            background: rgba(201, 168, 76, 0.15);
-            border: 1px solid rgba(201, 168, 76, 0.35);
+            background: rgba(248, 103, 7, 0.15);
+            border: 1px solid rgba(248, 103, 7, 0.35);
             transition: all 0.25s ease;
         }
         .hud-hotline-btn:hover {
             background: var(--gold);
             color: var(--navy);
             transform: translateY(-1px);
-            box-shadow: 0 4px 14px rgba(201, 168, 76, 0.3);
+            box-shadow: 0 4px 14px rgba(248, 103, 7, 0.3);
         }
 
         /* ── HERO DOSSIER SHOWCASE ── */
@@ -207,8 +207,8 @@
             text-transform: uppercase;
             padding: 5px 14px;
             border-radius: 20px;
-            background: linear-gradient(135deg, rgba(201,168,76,.15), rgba(201,168,76,.05));
-            border: 1px solid rgba(201,168,76,.35);
+            background: linear-gradient(135deg, rgba(248, 103, 7,.15), rgba(248, 103, 7,.05));
+            border: 1px solid rgba(248, 103, 7,.35);
             color: var(--gold2);
         }
         .dossier-serial {
@@ -290,7 +290,7 @@
         /* Interactive Manifesto & Audio Synthesizer Bar */
         .manifesto-box {
             background: rgba(13, 18, 42, 0.65);
-            border: 1px solid rgba(201, 168, 76, 0.25);
+            border: 1px solid rgba(248, 103, 7, 0.25);
             border-left: 4px solid var(--gold);
             border-radius: 0 18px 18px 0;
             padding: 1.4rem 1.8rem;
@@ -335,8 +335,8 @@
             transition: all 0.25s ease;
         }
         .audio-wave-player:hover {
-            background: rgba(201, 168, 76, 0.15);
-            border-color: rgba(201, 168, 76, 0.4);
+            background: rgba(248, 103, 7, 0.15);
+            border-color: rgba(248, 103, 7, 0.4);
         }
         .wave-play-icon {
             width: 18px;
@@ -394,12 +394,12 @@
             padding: 14px 30px;
             border-radius: 50px;
             text-decoration: none;
-            box-shadow: 0 8px 30px rgba(201, 168, 76, 0.35);
+            box-shadow: 0 8px 30px rgba(248, 103, 7, 0.35);
             transition: all 0.3s ease;
         }
         .btn-gold-glow:hover {
             transform: translateY(-2px);
-            box-shadow: 0 12px 35px rgba(201, 168, 76, 0.55);
+            box-shadow: 0 12px 35px rgba(248, 103, 7, 0.55);
             background: linear-gradient(135deg, var(--gold2) 0%, #ffffff 100%);
         }
         .btn-outline-hotline {
@@ -407,7 +407,7 @@
             align-items: center;
             gap: 8px;
             background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(201, 168, 76, 0.35);
+            border: 1px solid rgba(248, 103, 7, 0.35);
             color: #ffffff;
             font-family: var(--font-sans);
             font-size: 13px;
@@ -418,7 +418,7 @@
             transition: all 0.3s ease;
         }
         .btn-outline-hotline:hover {
-            background: rgba(201, 168, 76, 0.12);
+            background: rgba(248, 103, 7, 0.12);
             border-color: var(--gold2);
             color: var(--gold2);
             transform: translateY(-2px);
@@ -468,7 +468,7 @@
         .exec-social-link:hover {
             color: #ffffff;
             border-color: var(--gold2);
-            background: rgba(201, 168, 76, 0.1);
+            background: rgba(248, 103, 7, 0.1);
             transform: translateY(-2px);
         }
         .exec-social-link svg {
@@ -481,78 +481,204 @@
             position: relative;
             display: flex;
             justify-content: center;
-            align-items: center;
+            align-items: flex-start;
+            align-self: start;
+            margin-top: -4.5rem;
             perspective: 1200px;
+        }
+        @media (max-width: 1020px) {
+            .stage-photo-wrap {
+                margin-top: 1.5rem;
+            }
+            .hologram-card {
+                max-width: 340px !important;
+            }
+            .hologram-card::before {
+                display: none !important;
+            }
+        }
+
+        /* ── 3D FLIP PASS ── */
+        .badge-flipper {
+            position: relative;
+            width: 100%;
+            transform-style: preserve-3d;
+            transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .hologram-card.is-flipped .badge-flipper {
+            transform: rotateY(180deg);
+        }
+        .badge-front-face {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        .badge-back-face {
+            position: absolute;
+            top: 32%;
+            bottom: 3%;
+            left: 23%;
+            right: 23%;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            transform: rotateY(180deg);
+            background: linear-gradient(155deg, #141821 0%, #0D1016 100%);
+            border: 1.5px solid rgba(248, 103, 7, 0.55);
+            border-radius: 20px;
+            padding: 1.5rem 1.25rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 24px 50px rgba(0, 0, 0, 0.85), 0 0 35px rgba(248, 103, 7, 0.28);
+            text-align: left;
+        }
+        .badge-back-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding-bottom: 0.75rem;
+        }
+        .badge-back-brand {
+            font-family: var(--font-sans);
+            font-weight: 800;
+            font-size: 1.15rem;
+            color: #FFFFFF;
+            letter-spacing: -0.03em;
+        }
+        .badge-back-brand span { color: #F86707; }
+        .badge-back-role {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #FF8533;
+        }
+        .badge-back-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.82);
+        }
+        .badge-back-meta a {
+            color: #FFFFFF;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .badge-back-meta a:hover { color: #F86707; }
+        .badge-back-cta {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 10px 14px;
+            border-radius: 999px;
+            background: #F86707;
+            color: #FFFFFF;
+            font-size: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: background 0.2s ease;
+        }
+        .badge-back-cta:hover { background: #FF8533; }
+        .badge-flip-btn {
+            position: relative;
+            z-index: 5;
+            margin-top: 0.75rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 16px;
+            border-radius: 999px;
+            background: rgba(20, 24, 33, 0.88);
+            border: 1px solid rgba(248, 103, 7, 0.45);
+            color: #FFFFFF;
+            font-family: var(--font-sans);
+            font-size: 11.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .badge-flip-btn:hover {
+            background: #F86707;
+            border-color: #F86707;
+            box-shadow: 0 6px 18px rgba(248, 103, 7, 0.35);
         }
         .hologram-aura {
             position: absolute;
-            inset: -40px;
-            border-radius: 40px;
-            background: conic-gradient(
-                from 0deg,
-                rgba(201, 168, 76, 0.35),
-                rgba(0, 229, 188, 0.2),
-                rgba(139, 92, 246, 0.25),
-                rgba(249, 87, 0, 0.2),
-                rgba(201, 168, 76, 0.35)
-            );
+            inset: -45px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(248, 103, 7, 0.22) 0%, rgba(248, 103, 7, 0.06) 50%, transparent 72%);
             filter: blur(50px);
             pointer-events: none;
             z-index: 1;
-            opacity: 0.8;
-            animation: auraSpin 14s linear infinite;
+            opacity: 0.85;
         }
-        @keyframes auraSpin {
-            to { transform: rotate(360deg); }
+
+        @keyframes badgeCleanReveal {
+            0% {
+                opacity: 0;
+                transform: translateY(22px) scale(0.98);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
         }
 
         .hologram-card {
             position: relative;
             z-index: 2;
             width: 100%;
-            max-width: 460px;
-            background: rgba(10, 14, 30, 0.85);
-            border: 1px solid rgba(201, 168, 76, 0.35);
-            border-radius: 32px;
-            padding: 14px;
-            box-shadow:
-                0 30px 80px rgba(0, 0, 0, 0.7),
-                0 0 50px rgba(201, 168, 76, 0.15);
-            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+            max-width: 560px;
+            background: transparent;
+            border: none;
+            border-radius: 0;
+            padding: 0;
+            box-shadow: none;
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
             transform-style: preserve-3d;
+            animation: badgeCleanReveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        .hologram-card::before {
+            content: '';
+            position: absolute;
+            bottom: calc(100% - 2px);
+            left: 50%;
+            transform: translateX(-50%);
+            width: 18.8%;
+            height: 240px;
+            background: linear-gradient(90deg, #161920 0%, #0d0f14 50%, #161920 100%);
+            border-left: 3px solid #F86707;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+            pointer-events: none;
+            z-index: 1;
         }
         .hologram-card:hover {
-            box-shadow:
-                0 40px 100px rgba(0, 0, 0, 0.85),
-                0 0 70px rgba(201, 168, 76, 0.25);
+            animation-play-state: paused;
         }
 
         .photo-inner-frame {
             position: relative;
-            border-radius: 24px;
-            overflow: hidden;
+            border-radius: 0;
+            overflow: visible;
             aspect-ratio: 4 / 5;
-            background: #000000;
+            background: transparent;
         }
         .photo-inner-frame img {
             width: 100%;
             height: 100%;
-            object-fit: cover;
-            object-position: center 15%;
+            object-fit: contain;
             display: block;
-            border-radius: 24px;
-            transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1), filter 0.7s ease;
+            filter: drop-shadow(0 24px 48px rgba(0, 0, 0, 0.8)) drop-shadow(0 0 28px rgba(248, 103, 7, 0.28));
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), filter 0.4s ease;
         }
         .hologram-card:hover .photo-inner-frame img {
-            transform: scale(1.05);
-            filter: brightness(1.06);
+            transform: scale(1.02);
+            filter: drop-shadow(0 28px 55px rgba(0, 0, 0, 0.88)) drop-shadow(0 0 38px rgba(248, 103, 7, 0.42));
         }
         .photo-inner-frame::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(to top, rgba(3, 5, 12, 0.75) 0%, rgba(3, 5, 12, 0.1) 40%, transparent 80%);
-            pointer-events: none;
+            display: none;
         }
 
         /* Cybernetic HUD Corner Brackets */
@@ -594,7 +720,7 @@
             position: absolute;
             z-index: 10;
             background: rgba(5, 8, 22, 0.9);
-            border: 1px solid rgba(201, 168, 76, 0.35);
+            border: 1px solid rgba(248, 103, 7, 0.35);
             border-radius: 16px;
             padding: 10px 16px;
             display: flex;
@@ -641,9 +767,9 @@
 
         /* ── SECTION DIVIDERS WITH EMBEDDED METRICS ── */
         .executive-marquee-strip {
-            background: linear-gradient(90deg, rgba(201,168,76,.08), rgba(0,229,188,.04), rgba(139,92,246,.08));
-            border-top: 1px solid rgba(201, 168, 76, 0.2);
-            border-bottom: 1px solid rgba(201, 168, 76, 0.2);
+            background: linear-gradient(90deg, rgba(248, 103, 7,.08), rgba(0,229,188,.04), rgba(139,92,246,.08));
+            border-top: 1px solid rgba(248, 103, 7, 0.2);
+            border-bottom: 1px solid rgba(248, 103, 7, 0.2);
             padding: 1.1rem 0;
             overflow: hidden;
             position: relative;
@@ -736,9 +862,9 @@
             box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
         }
         .bento-card:hover {
-            border-color: rgba(201, 168, 76, 0.5);
+            border-color: rgba(248, 103, 7, 0.5);
             transform: translateY(-5px);
-            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6), 0 0 35px rgba(201, 168, 76, 0.12);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6), 0 0 35px rgba(248, 103, 7, 0.12);
         }
         .bento-card::after {
             content: '';
@@ -782,15 +908,15 @@
             transition: all 0.25s ease;
         }
         .mindset-tab-btn:hover {
-            background: rgba(201, 168, 76, 0.12);
+            background: rgba(248, 103, 7, 0.12);
             color: #ffffff;
-            border-color: rgba(201, 168, 76, 0.3);
+            border-color: rgba(248, 103, 7, 0.3);
         }
         .mindset-tab-btn.active {
             background: linear-gradient(135deg, var(--gold), var(--gold3));
             color: var(--navy);
             border-color: transparent;
-            box-shadow: 0 4px 18px rgba(201, 168, 76, 0.4);
+            box-shadow: 0 4px 18px rgba(248, 103, 7, 0.4);
         }
 
         .mindset-view {
@@ -826,10 +952,10 @@
             font-family: var(--font-sans);
             font-weight: 600;
             color: var(--gold2);
-            background: rgba(201, 168, 76, 0.1);
+            background: rgba(248, 103, 7, 0.1);
             padding: 4px 12px;
             border-radius: 8px;
-            border: 1px solid rgba(201, 168, 76, 0.2);
+            border: 1px solid rgba(248, 103, 7, 0.2);
         }
 
         /* Bento 2: KPI & Telemetry Counters (Span 4) */
@@ -848,8 +974,8 @@
             transition: all 0.25s ease;
         }
         .kpi-tile:hover {
-            background: rgba(201, 168, 76, 0.08);
-            border-color: rgba(201, 168, 76, 0.25);
+            background: rgba(248, 103, 7, 0.08);
+            border-color: rgba(248, 103, 7, 0.25);
             transform: translateY(-2px);
         }
         .kpi-number {
@@ -930,8 +1056,8 @@
             transition: all 0.25s ease;
         }
         .pillar-card:hover {
-            border-color: rgba(201, 168, 76, 0.3);
-            background: rgba(201, 168, 76, 0.06);
+            border-color: rgba(248, 103, 7, 0.3);
+            background: rgba(248, 103, 7, 0.06);
             transform: translateY(-2px);
         }
         .pillar-icon {
@@ -955,7 +1081,7 @@
         /* ── INTERACTIVE CAREER HORIZON (MILESTONE STEPPER) ── */
         .career-horizon-section {
             padding: 6rem 2rem;
-            background: linear-gradient(180deg, transparent 0%, rgba(7, 11, 24, 0.8) 50%, transparent 100%);
+            background: linear-gradient(180deg, transparent 0%, rgba(20, 24, 33, 0.8) 50%, transparent 100%);
             position: relative;
             z-index: 5;
         }
@@ -980,13 +1106,13 @@
             transition: all 0.3s ease;
         }
         .horizon-step-btn:hover {
-            border-color: rgba(201, 168, 76, 0.4);
-            background: rgba(201, 168, 76, 0.08);
+            border-color: rgba(248, 103, 7, 0.4);
+            background: rgba(248, 103, 7, 0.08);
         }
         .horizon-step-btn.active {
-            background: linear-gradient(135deg, rgba(201,168,76,.18), rgba(13,16,38,.8));
+            background: linear-gradient(135deg, rgba(248, 103, 7,.18), rgba(20, 24, 33,.8));
             border-color: var(--gold);
-            box-shadow: 0 8px 25px rgba(201, 168, 76, 0.25);
+            box-shadow: 0 8px 25px rgba(248, 103, 7, 0.25);
         }
         .step-year {
             font-family: var(--font-sans);
@@ -1006,7 +1132,7 @@
 
         .horizon-display-card {
             background: var(--obsidian-card);
-            border: 1px solid rgba(201, 168, 76, 0.3);
+            border: 1px solid rgba(248, 103, 7, 0.3);
             border-radius: 28px;
             padding: 3.5rem;
             backdrop-filter: blur(20px);
@@ -1106,9 +1232,9 @@
         }
         .tool-tile:hover {
             border-color: var(--gold);
-            background: rgba(201, 168, 76, 0.12);
+            background: rgba(248, 103, 7, 0.12);
             transform: translateY(-4px) scale(1.03);
-            box-shadow: 0 10px 25px rgba(201, 168, 76, 0.2);
+            box-shadow: 0 10px 25px rgba(248, 103, 7, 0.2);
         }
         .tool-dot {
             width: 8px;
@@ -1158,7 +1284,7 @@
             transition: all 0.35s ease;
         }
         .quote-column-card:hover {
-            border-color: rgba(201, 168, 76, 0.45);
+            border-color: rgba(248, 103, 7, 0.45);
             transform: translateY(-6px);
             box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
         }
@@ -1210,7 +1336,7 @@
             padding: 7rem 2rem 9rem;
             position: relative;
             z-index: 5;
-            background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(201, 168, 76, 0.09) 0%, transparent 70%);
+            background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(248, 103, 7, 0.09) 0%, transparent 70%);
         }
         .vip-lounge-inner {
             max-width: 1280px;
@@ -1243,8 +1369,8 @@
         }
 
         .hotline-highlight-box {
-            background: linear-gradient(135deg, rgba(201,168,76,.15), rgba(13,16,38,.8));
-            border: 1px solid rgba(201, 168, 76, 0.4);
+            background: linear-gradient(135deg, rgba(248, 103, 7,.15), rgba(20, 24, 33,.8));
+            border: 1px solid rgba(248, 103, 7, 0.4);
             border-radius: 20px;
             padding: 1.5rem 1.8rem;
             display: flex;
@@ -1307,7 +1433,7 @@
         .hh-call-btn:hover {
             background: var(--gold2);
             transform: translateY(-2px);
-            box-shadow: 0 6px 18px rgba(201,168,76,0.4);
+            box-shadow: 0 6px 18px rgba(248, 103, 7,0.4);
         }
         .hh-copy-btn {
             background: rgba(255, 255, 255, 0.08);
@@ -1322,14 +1448,14 @@
             transition: all 0.25s ease;
         }
         .hh-copy-btn:hover {
-            background: rgba(201, 168, 76, 0.2);
+            background: rgba(248, 103, 7, 0.2);
             border-color: var(--gold2);
         }
 
         /* VIP Right Console Card */
         .vip-console-card {
             background: var(--obsidian-card);
-            border: 1px solid rgba(201, 168, 76, 0.35);
+            border: 1px solid rgba(248, 103, 7, 0.35);
             border-radius: 32px;
             padding: 3rem 2.5rem;
             backdrop-filter: blur(24px);
@@ -1365,8 +1491,8 @@
             transition: all 0.3s ease;
         }
         .vip-channel-item:hover {
-            background: rgba(201, 168, 76, 0.09);
-            border-color: rgba(201, 168, 76, 0.35);
+            background: rgba(248, 103, 7, 0.09);
+            border-color: rgba(248, 103, 7, 0.35);
             transform: translateX(6px);
         }
         .vci-left {
@@ -1378,8 +1504,8 @@
             width: 42px;
             height: 42px;
             border-radius: 10px;
-            background: rgba(201, 168, 76, 0.12);
-            border: 1px solid rgba(201, 168, 76, 0.25);
+            background: rgba(248, 103, 7, 0.12);
+            border: 1px solid rgba(248, 103, 7, 0.25);
             color: var(--gold2);
             display: flex;
             align-items: center;
@@ -1447,11 +1573,11 @@
             transition: all 0.25s ease;
         }
         .dispatch-pill-btn:hover {
-            border-color: rgba(201, 168, 76, 0.4);
+            border-color: rgba(248, 103, 7, 0.4);
             color: #ffffff;
         }
         .dispatch-pill-btn.active {
-            background: rgba(201, 168, 76, 0.2);
+            background: rgba(248, 103, 7, 0.2);
             border-color: var(--gold);
             color: var(--gold2);
         }
@@ -1477,7 +1603,7 @@
         }
         .dispatch-submit-btn:hover {
             transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(201, 168, 76, 0.4);
+            box-shadow: 0 8px 25px rgba(248, 103, 7, 0.4);
             background: linear-gradient(135deg, var(--gold2) 0%, #ffffff 100%);
         }
 
@@ -1543,30 +1669,6 @@
 
 <!-- HIGH-PERFORMANCE INTERACTIVE CANVAS -->
 <canvas id="executiveCanvas"></canvas>
-
-<!-- ═══════════════════════════════════════════════════════════════
-     EXECUTIVE HUD BAR (TELEMETRY & REAL-TIME STUDIO CLOCK)
-     ═══════════════════════════════════════════════════════════════ -->
-<header class="founder-hud-bar">
-    <div class="hud-inner">
-        <div class="hud-left">
-            <div class="hud-ticker">
-                <span>NEW DELHI / PATNA:</span>
-                <span class="hud-clock-badge" id="studioClock">IST 11:00:00 PM</span>
-            </div>
-            <div class="status-beacon">
-                <span class="status-beacon-dot"></span>
-                <span>In Studio · Q4 Partnerships Open</span>
-            </div>
-        </div>
-        <div class="hud-right">
-            <span class="hud-ticker" style="color:rgba(255,255,255,0.6)">Average Response: &lt; 2 Hours</span>
-            <a href="tel:+918409898626" class="hud-hotline-btn">
-                <span>📞 Direct Hotline: +91 8409898626</span>
-            </a>
-        </div>
-    </div>
-</header>
 
 <!-- ═══════════════════════════════════════════════════════════════
      HERO SECTION: THE EXECUTIVE DOSSIER
@@ -1682,16 +1784,29 @@
                 </div>
             </div>
 
-            <!-- 3D GYROSCOPIC CARD -->
-            <div class="hologram-card" id="hologramCard">
-                <div class="photo-inner-frame">
-                    <div class="hud-corner tl"></div>
-                    <div class="hud-corner tr"></div>
-                    <div class="hud-corner bl"></div>
-                    <div class="hud-corner br"></div>
-                    <div class="hud-coords-stamp">EXEC_DIRECTOR // ID: 8409898626</div>
-                    <img src="founder.jpg" alt="Abhishek Kumar — Founder & CEO, Webvorn Digital Agency" fetchpriority="high">
+            <!-- 3D GYROSCOPIC HANGING FOUNDER BADGE -->
+            <div style="display:flex;flex-direction:column;align-items:center;width:100%">
+                <div class="hologram-card" id="hologramCard">
+                    <div class="badge-flipper">
+                        <div class="badge-front-face photo-inner-frame">
+                            <img src="founder-badge.png" alt="Abhishek Kumar — Founder & CEO, Webvorn Digital Agency" fetchpriority="high">
+                        </div>
+                        <div class="badge-back-face">
+                            <div class="badge-back-top">
+                                <span class="badge-back-brand">web<span>vorn</span></span>
+                                <span class="badge-back-role">Founder Pass</span>
+                            </div>
+                            <div class="badge-back-meta">
+                                <div><strong style="color:#FFFFFF;font-size:14px">Abhishek Kumar</strong><br><span style="color:#A8B0BE;font-size:11px">Founder &amp; Chief Executive Officer</span></div>
+                                <div>Email: <a href="mailto:abhishek@webvorn.com">abhishek@webvorn.com</a></div>
+                                <div>Phone: <a href="tel:+918409898626">+91 84098 98626</a></div>
+                                <div>Web: <a href="https://webvorn.vercel.app" target="_blank" rel="noopener">webvorn.vercel.app</a></div>
+                            </div>
+                            <a href="https://wa.me/918409898626?text=Hi%20Abhishek%2C%20I%20scanned%20your%20Founder%20Pass%20on%20Webvorn." target="_blank" rel="noopener" class="badge-back-cta">Message on WhatsApp ↗</a>
+                        </div>
+                    </div>
                 </div>
+                <button type="button" class="badge-flip-btn" id="flipBadgeBtn" aria-label="Flip Founder ID Pass">Flip Pass ↻</button>
             </div>
 
         </div>
@@ -1793,6 +1908,17 @@
                         <span class="mindset-tag-item">Automation Scripts</span>
                         <span class="mindset-tag-item">Python Pipelines</span>
                     </div>
+                </div>
+
+                <!-- FOUNDER SIGNATURE -->
+                <div style="margin-top:1.75rem;padding-top:1.25rem;border-top:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem">
+                    <div>
+                        <svg width="168" height="42" viewBox="0 0 210 52" fill="none" aria-label="Abhishek Kumar signature">
+                            <path d="M12 42 C18 14, 28 8, 32 38 C34 26, 44 18, 52 34 C58 24, 68 20, 74 34 C82 22, 95 28, 112 29 C125 30, 138 14, 146 36 C154 22, 168 24, 178 33 C186 28, 196 26, 204 28" stroke="#F86707" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <div style="font-size:11.5px;color:#A8B0BE;margin-top:2px">Abhishek Kumar · Founder &amp; CEO, Webvorn</div>
+                    </div>
+                    <a href="#connect" style="font-size:12px;font-weight:700;color:#FF8533;text-decoration:none">Book 15-Min Call →</a>
                 </div>
             </div>
 
@@ -1903,6 +2029,39 @@
             </div>
 
         </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SHIPPED VENTURES / FLAGSHIP WORK STRIP
+     ═══════════════════════════════════════════════════════════════ -->
+<section style="padding:3rem 2rem 1rem;max-width:1280px;margin:0 auto" id="ventures">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;margin-bottom:1.75rem;flex-wrap:wrap">
+        <div>
+            <div class="sh-eyebrow" style="margin-bottom:0.4rem">Built &amp; Led by Abhishek</div>
+            <h2 style="font-family:var(--font-display);font-size:clamp(1.7rem,3vw,2.3rem);color:#FFFFFF;margin:0">Flagship Shipped Systems</h2>
+        </div>
+        <a href="index.html#projects" style="font-size:13px;font-weight:700;color:#F86707;text-decoration:none">Explore Full Portfolio ↗</a>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.25rem">
+        <a href="https://shreeshyamliving.com" target="_blank" rel="noopener" style="text-decoration:none;background:rgba(20,24,33,0.78);border:1px solid rgba(248,103,7,0.28);border-radius:20px;padding:1.5rem;display:flex;flex-direction:column;gap:0.6rem;transition:transform .25s ease">
+            <span style="font-size:10.5px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#FF8533">Live Platform ↗</span>
+            <strong style="font-family:var(--font-display);font-size:1.25rem;color:#FFFFFF">Shree Shyam Living</strong>
+            <p style="font-size:13px;color:#A8B0BE;line-height:1.55;margin:0">Full-stack housing &amp; booking platform engineered with Node.js, MongoDB &amp; Razorpay.</p>
+            <span style="font-size:11.5px;font-weight:700;color:#F86707;margin-top:auto">+240% Inquiries · 0.3s Load</span>
+        </a>
+        <a href="software-development.html" style="text-decoration:none;background:rgba(20,24,33,0.78);border:1px solid rgba(255,255,255,0.08);border-radius:20px;padding:1.5rem;display:flex;flex-direction:column;gap:0.6rem;transition:transform .25s ease">
+            <span style="font-size:10.5px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#FF8533">AI Systems ↗</span>
+            <strong style="font-family:var(--font-display);font-size:1.25rem;color:#FFFFFF">Enterprise AI Assistants</strong>
+            <p style="font-size:13px;color:#A8B0BE;line-height:1.55;margin:0">Custom RAG &amp; conversational automation pipelines with sub-200ms streaming responses.</p>
+            <span style="font-size:11.5px;font-weight:700;color:#F86707;margin-top:auto">85% Auto-Resolution</span>
+        </a>
+        <a href="website-development.html" style="text-decoration:none;background:rgba(20,24,33,0.78);border:1px solid rgba(255,255,255,0.08);border-radius:20px;padding:1.5rem;display:flex;flex-direction:column;gap:0.6rem;transition:transform .25s ease">
+            <span style="font-size:10.5px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#FF8533">High-Speed Web ↗</span>
+            <strong style="font-family:var(--font-display);font-size:1.25rem;color:#FFFFFF">Conversion Web Apps</strong>
+            <p style="font-size:13px;color:#A8B0BE;line-height:1.55;margin:0">Bespoke Next.js &amp; React web experiences engineered for 98+ Core Web Vitals &amp; SEO.</p>
+            <span style="font-size:11.5px;font-weight:700;color:#F86707;margin-top:auto">150+ Products Shipped</span>
+        </a>
     </div>
 </section>
 
@@ -2159,13 +2318,23 @@
                 </div>
             </div>
 
+            <!-- QUICK 15-MIN CALL SLOT PICKER -->
+            <div style="margin:1.25rem 0 1.4rem;padding:1rem 1.15rem;border-radius:16px;background:rgba(20,24,33,0.75);border:1px solid rgba(255,255,255,0.08)">
+                <div style="font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#FF8533;margin-bottom:0.65rem">Quick-Pick a 15-Min Intro Call Slot</div>
+                <div style="display:flex;gap:0.55rem;flex-wrap:wrap" id="callSlotGroup">
+                    <button type="button" class="call-slot-chip active" data-slot="Today at 4:00 PM IST" style="padding:7px 13px;border-radius:999px;border:1px solid #F86707;background:rgba(248,103,7,0.18);color:#FFFFFF;font-size:12px;font-weight:600;cursor:pointer">Today 4:00 PM</button>
+                    <button type="button" class="call-slot-chip" data-slot="Tomorrow at 11:00 AM IST" style="padding:7px 13px;border-radius:999px;border:1px solid rgba(255,255,255,0.14);background:rgba(255,255,255,0.03);color:#A8B0BE;font-size:12px;font-weight:600;cursor:pointer">Tomorrow 11:00 AM</button>
+                    <button type="button" class="call-slot-chip" data-slot="Tomorrow at 5:00 PM IST" style="padding:7px 13px;border-radius:999px;border:1px solid rgba(255,255,255,0.14);background:rgba(255,255,255,0.03);color:#A8B0BE;font-size:12px;font-weight:600;cursor:pointer">Tomorrow 5:00 PM</button>
+                </div>
+            </div>
+
             <div style="display:flex;gap:1rem;flex-wrap:wrap">
                 <a href="contact.html" class="btn-gold-glow">
                     <span>Submit Project Scope</span>
                     <span>→</span>
                 </a>
-                <a href="https://wa.me/918409898626?text=Hi%20Abhishek,%20let's%20connect%20regarding%20a%20project%20with%20Webvorn." target="_blank" rel="noopener" class="btn-whatsapp-pill">
-                    <span>Direct WhatsApp Chat</span>
+                <a href="https://wa.me/918409898626?text=Hi%20Abhishek%2C%20I%27d%20like%20to%20book%20a%2015-min%20intro%20call%20for%20Today%20at%204%3A00%20PM%20IST." id="founderSlotWaBtn" target="_blank" rel="noopener" class="btn-whatsapp-pill">
+                    <span>Book Selected Slot on WhatsApp</span>
                 </a>
             </div>
         </div>
@@ -2267,7 +2436,38 @@
 </div>
 
 <!-- INJECT SHARED NAV & FOOTER -->
-<script src="_nav-footer.js"></script>
+<script src="_nav-footer.js">    // ── 11. 3D FOUNDER PASS FLIP TOGGLE ──
+    const flipBtn = document.getElementById('flipBadgeBtn');
+    const badgeCard = document.getElementById('hologramCard');
+    if (flipBtn && badgeCard) {
+        flipBtn.addEventListener('click', () => {
+            const flipped = badgeCard.classList.toggle('is-flipped');
+            flipBtn.textContent = flipped ? 'Show Front ↻' : 'Flip Pass ↻';
+        });
+    }
+
+    // ── 12. 15-MIN INTRO CALL SLOT PICKER ──
+    const slotBtns = document.querySelectorAll('.call-slot-chip');
+    const slotWaBtn = document.getElementById('founderSlotWaBtn');
+    slotBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            slotBtns.forEach(b => {
+                b.classList.remove('active');
+                b.style.borderColor = 'rgba(255,255,255,0.14)';
+                b.style.background = 'rgba(255,255,255,0.03)';
+                b.style.color = '#A8B0BE';
+            });
+            btn.classList.add('active');
+            btn.style.borderColor = '#F86707';
+            btn.style.background = 'rgba(248,103,7,0.18)';
+            btn.style.color = '#FFFFFF';
+            if (slotWaBtn) {
+                const slot = encodeURIComponent(btn.dataset.slot || 'Today at 4:00 PM IST');
+                slotWaBtn.href = `https://wa.me/918409898626?text=Hi%20Abhishek%2C%20I%27d%20like%20to%20book%20a%2015-min%20intro%20call%20for%20${slot}.`;
+            }
+        });
+    });
+</script>
 
 <!-- ═══════════════════════════════════════════════════════════════
      EXECUTIVE PAGE INTERACTIVITY ENGINE
@@ -2344,7 +2544,7 @@
 
                 ctx.beginPath();
                 ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-                ctx.fillStyle = `rgba(201, 168, 76, ${p.alpha})`;
+                ctx.fillStyle = `rgba(248, 103, 7, ${p.alpha})`;
                 ctx.fill();
 
                 // Particle-to-particle connections
@@ -2357,7 +2557,7 @@
                         ctx.beginPath();
                         ctx.moveTo(p.x, p.y);
                         ctx.lineTo(p2.x, p2.y);
-                        ctx.strokeStyle = `rgba(201, 168, 76, ${0.08 * (1 - dist / 110)})`;
+                        ctx.strokeStyle = `rgba(248, 103, 7, ${0.08 * (1 - dist / 110)})`;
                         ctx.lineWidth = 0.5;
                         ctx.stroke();
                     }
@@ -2382,6 +2582,10 @@
         const card = document.getElementById('hologramCard');
         if (!stage || !card) return;
 
+        stage.addEventListener('mouseenter', () => {
+            card.style.animation = 'none';
+        });
+
         stage.addEventListener('mousemove', (e) => {
             const rect = stage.getBoundingClientRect();
             const x = e.clientX - rect.left;
@@ -2389,10 +2593,14 @@
             const centerX = rect.width / 2;
             const centerY = rect.height / 2;
 
-            const rotateX = ((centerY - y) / centerY) * 12;
-            const rotateY = ((x - centerX) / centerX) * 12;
+            const rotateX = ((centerY - y) / centerY) * 15;
+            const rotateY = ((x - centerX) / centerX) * 15;
 
-            card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+            card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.04, 1.04, 1.04)`;
+        });
+
+        stage.addEventListener('mouseleave', () => {
+            card.style.transform = '';
         });
 
         stage.addEventListener('mouseleave', () => {
@@ -2541,6 +2749,37 @@
             }
         });
     }
+    // ── 11. 3D FOUNDER PASS FLIP TOGGLE ──
+    const flipBtn = document.getElementById('flipBadgeBtn');
+    const badgeCard = document.getElementById('hologramCard');
+    if (flipBtn && badgeCard) {
+        flipBtn.addEventListener('click', () => {
+            const flipped = badgeCard.classList.toggle('is-flipped');
+            flipBtn.textContent = flipped ? 'Show Front ↻' : 'Flip Pass ↻';
+        });
+    }
+
+    // ── 12. 15-MIN INTRO CALL SLOT PICKER ──
+    const slotBtns = document.querySelectorAll('.call-slot-chip');
+    const slotWaBtn = document.getElementById('founderSlotWaBtn');
+    slotBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            slotBtns.forEach(b => {
+                b.classList.remove('active');
+                b.style.borderColor = 'rgba(255,255,255,0.14)';
+                b.style.background = 'rgba(255,255,255,0.03)';
+                b.style.color = '#A8B0BE';
+            });
+            btn.classList.add('active');
+            btn.style.borderColor = '#F86707';
+            btn.style.background = 'rgba(248,103,7,0.18)';
+            btn.style.color = '#FFFFFF';
+            if (slotWaBtn) {
+                const slot = encodeURIComponent(btn.dataset.slot || 'Today at 4:00 PM IST');
+                slotWaBtn.href = `https://wa.me/918409898626?text=Hi%20Abhishek%2C%20I%27d%20like%20to%20book%20a%2015-min%20intro%20call%20for%20${slot}.`;
+            }
+        });
+    });
 </script>
 
 </body>
