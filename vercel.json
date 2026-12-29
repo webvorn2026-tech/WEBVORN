@@ -30,6 +30,14 @@
       "destination": "/assets/img/shreeshyamliving-:file.:ext"
     },
     {
+      "source": "/webvorn-wordmark.png",
+      "destination": "/assets/logo/webvorn-wordmark.png"
+    },
+    {
+      "source": "/webvorn-circle.png",
+      "destination": "/assets/logo/webvorn-circle.png"
+    },
+    {
       "source": "/screenshot.png",
       "destination": "/assets/img/screenshot.png"
     }

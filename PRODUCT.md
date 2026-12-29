@@ -25,7 +25,7 @@ Clients discover Webvorn through the landing page, service pages, and direct con
 ## Capabilities and Constraints
 
 - **Services confirmed on site:** Web Design & Development, Software Development, Mobile App Development, E-commerce Development, Healthcare Portals, Travel Portals, UI/UX Design, Logo Design, Brochure Design, Business Card Design, Presentation Design, Brand Identity, AI & ML Solutions, Digital Marketing & SEO.
-- **Stats (confirmed accurate):** 150+ projects completed, 98% client satisfaction, 50+ happy clients, 5+ years of experience.
+- **Stats (confirmed accurate):** 150+ projects completed, 98% client satisfaction, 50+ happy clients, 2+ years of experience.
 - **Technical stack (this site):** Static HTML/CSS/JS with no framework. Service pages generated via `_generate_pages.py`. Shared navigation and footer via `_nav-footer.js` and `_shared.css`.
 - **Assets on hand:** Logo (SVG dark/light variants, JPG), founder photo, service imagery (PNG), screenshot.
 

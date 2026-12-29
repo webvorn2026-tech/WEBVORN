@@ -36,7 +36,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400;1,700&family=Space+Grotesk:wght@400;500;600;700&family=Inter:ital,wght@0,400;0,500;1,400;1,500&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400;1,700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&family=Inter:ital,wght@0,400;0,500;1,400;1,500&display=swap"
         rel="stylesheet">
 
     <!-- JSON-LD Structured Data Schema -->
@@ -820,13 +820,60 @@
             text-decoration: none;
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
-            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: bottom 0.25s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.3s ease, padding 0.25s ease;
+        }
+        @media (min-width: 641px) and (max-width: 960px) {
+            .floating-founder-pill { padding: 6px; gap: 0; }
+            .floating-founder-pill .ffp-info,
+            .floating-founder-pill .ffp-badge { display: none; }
+            .floating-founder-pill:hover { padding: 7px 16px 7px 8px; gap: 12px; }
+            .floating-founder-pill:hover .ffp-info,
+            .floating-founder-pill:hover .ffp-badge { display: flex; }
+            .floating-founder-pill:hover .ffp-info { display: block; }
         }
 
         .floating-founder-pill:hover {
             transform: translateY(-4px) scale(1.03);
             border-color: var(--gold2);
             box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6), 0 0 50px rgba(248, 103, 7, 0.3);
+        }
+
+        .floating-founder-pill.is-dismissed {
+            opacity: 0;
+            transform: translateY(16px) scale(0.92);
+            pointer-events: none;
+        }
+
+        .ffp-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .ffp-close {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            background: rgba(255, 255, 255, 0.06);
+            color: rgba(255, 255, 255, 0.72);
+            font-size: 11px;
+            line-height: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            margin-left: 2px;
+            flex-shrink: 0;
+            transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .ffp-close:hover {
+            background: #F86707;
+            border-color: #F86707;
+            color: #FFFFFF;
         }
 
         .ffp-avatar-wrap {
@@ -1673,20 +1720,29 @@
 
         .nav-pill {
             width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
             display: flex;
             align-items: center;
-            background: rgba(13, 16, 22, 0.45);
-            backdrop-filter: blur(40px) saturate(180%);
-            -webkit-backdrop-filter: blur(40px) saturate(180%);
+            justify-content: space-between;
+            gap: 1rem;
+            background: rgba(13, 16, 22, 0.65);
+            backdrop-filter: blur(28px) saturate(160%);
+            -webkit-backdrop-filter: blur(28px) saturate(160%);
             border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 16px;
-            padding: 0 1.8rem;
-            height: 56px;
+            border-radius: 18px;
+            padding: 0 1.25rem;
+            height: 60px;
             box-shadow:
-                0 8px 32px rgba(0, 0, 0, 0.4),
-                inset 0 1px 0 rgba(255, 255, 255, 0.06),
+                0 10px 32px rgba(0, 0, 0, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.08),
                 inset 0 -1px 0 rgba(0, 0, 0, 0.2);
             position: relative;
+            transition: height 0.3s ease, background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .nav-pill.is-scrolled {
+            height: 54px;
         }
 
         .nav-logo,
@@ -1713,18 +1769,103 @@
             border-color: rgba(248, 103, 7, 0.7);
         }
 
-        .nav-logo-text {
-            font-family: var(--font-sans);
-            font-weight: 800;
-            font-size: 1.35rem;
-            color: #ffffff;
-            letter-spacing: -0.03em;
-            text-transform: lowercase;
-            line-height: 1;
+        @keyframes wvTextShimmer {
+            0% { background-position: 200% 50%; }
+            100% { background-position: -20% 50%; }
         }
 
-        .nav-logo-text span {
-            color: #F86707;
+        .nav-logo-text {
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            font-size: 1.08rem;
+            letter-spacing: -0.02em;
+            text-transform: lowercase;
+            line-height: 1;
+            display: inline-flex;
+            align-items: baseline;
+            white-space: nowrap;
+            background: linear-gradient(110deg, #FFFFFF 0%, #FFFFFF 40%, #CBD5E1 50%, #FFFFFF 60%, #FFFFFF 100%);
+            background-size: 220% 100%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: wvTextShimmer 4.5s linear infinite;
+        }
+
+        @media (max-width: 520px) {
+            .nav-logo-text {
+                font-size: 0.95rem;
+            }
+        }
+
+        .nav-logo-text span.wv-accent {
+            background: linear-gradient(110deg, #F86707 0%, #FF8533 38%, #FFD6AD 50%, #FF8533 62%, #F86707 100%);
+            background-size: 220% 100%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 12px rgba(248, 103, 7, 0.4));
+            animation: wvTextShimmer 4.5s linear infinite;
+        }
+
+        .wv-studio-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 3px 8px;
+            border-radius: 999px;
+            background: rgba(248, 103, 7, 0.14);
+            border: 1px solid rgba(248, 103, 7, 0.42);
+            color: #FFA35C;
+            -webkit-text-fill-color: #FFA35C;
+            font-family: var(--font-sans);
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            line-height: 1;
+            box-shadow: 0 0 12px rgba(248, 103, 7, 0.18);
+        }
+
+        @media (max-width: 420px) {
+            .nav-logo .wv-studio-badge {
+                display: none;
+            }
+        }
+
+        .nav-wordmark-img {
+            height: 34px;
+            width: auto;
+            display: block;
+            object-fit: contain;
+            filter: drop-shadow(0 0 8px rgba(248, 103, 7, 0.22));
+            transition: transform 0.3s ease, filter 0.3s ease;
+        }
+
+        .nav-logo:hover .nav-wordmark-img {
+            transform: scale(1.03);
+            filter: drop-shadow(0 0 14px rgba(248, 103, 7, 0.42));
+        }
+
+        .footer-wordmark-img {
+            height: 52px;
+            width: auto;
+            display: block;
+            object-fit: contain;
+            filter: drop-shadow(0 0 10px rgba(248, 103, 7, 0.28));
+            transition: transform 0.3s ease, filter 0.3s ease;
+        }
+
+        .footer-logo-row:hover .footer-wordmark-img {
+            transform: scale(1.03);
+            filter: drop-shadow(0 0 16px rgba(248, 103, 7, 0.45));
+        }
+
+        @media (max-width: 520px) {
+            .nav-wordmark-img {
+                height: 28px;
+            }
+            .footer-wordmark-img {
+                height: 44px;
+            }
         }
 
         .footer-logo-img {
@@ -1744,33 +1885,32 @@
         .nav-links {
             display: flex;
             align-items: center;
-            gap: 1.8rem;
-            margin-left: auto;
+            gap: 0.3rem;
+            margin: 0 auto;
             list-style: none;
 
             a {
+                display: inline-flex;
+                align-items: center;
+                padding: 7px 13px;
+                border-radius: 999px;
                 color: rgba(255, 255, 255, .78);
-                font-size: 13.5px;
+                font-size: 13px;
                 font-weight: 500;
                 text-decoration: none;
-                transition: color .2s;
+                transition: color .2s, background .2s, border-color .2s;
                 letter-spacing: .01em;
-                position: relative;
+                border: 1px solid transparent;
 
-                &:hover,
-                &.nav-active {
-                    color: #F86707;
+                &:hover {
+                    color: #FFFFFF;
+                    background: rgba(255, 255, 255, 0.06);
                 }
 
-                &.nav-active::after {
-                    content: '';
-                    position: absolute;
-                    left: 0;
-                    right: 0;
-                    bottom: -6px;
-                    height: 2px;
-                    border-radius: 2px;
-                    background: #F86707;
+                &.nav-active {
+                    color: #FFFFFF;
+                    background: rgba(248, 103, 7, 0.16);
+                    border-color: rgba(248, 103, 7, 0.35);
                 }
             }
         }
@@ -1779,8 +1919,8 @@
             display: inline-flex;
             align-items: center;
             gap: 5px;
-            padding: 4px 9px;
-            border-radius: 8px;
+            padding: 6px 10px;
+            border-radius: 999px;
             border: 1px solid rgba(255, 255, 255, 0.14);
             background: rgba(255, 255, 255, 0.04);
             color: rgba(255, 255, 255, 0.78);
@@ -1799,19 +1939,53 @@
 
         .nav-icons {
             display: flex;
-            gap: 1rem;
-            margin-left: 1.8rem;
+            align-items: center;
+            gap: 0.5rem;
+            margin-left: 0;
+            flex-shrink: 0;
 
-            a {
-                color: rgba(255, 255, 255, .5);
+            a:not(.nav-cta) {
+                width: 32px;
+                height: 32px;
+                border-radius: 50%;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                border: 1px solid rgba(255, 255, 255, 0.1);
+                background: rgba(255, 255, 255, 0.03);
+                color: rgba(255, 255, 255, .68);
                 font-size: 12.5px;
                 text-decoration: none;
-                transition: color .2s;
+                transition: all .2s ease;
 
                 &:hover {
-                    color: var(--gold2);
+                    color: #FFFFFF;
+                    border-color: rgba(248, 103, 7, 0.55);
+                    background: rgba(248, 103, 7, 0.14);
                 }
             }
+        }
+
+        .nav-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 8px 16px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #F86707, #FF8533);
+            color: #FFFFFF;
+            font-size: 12.5px;
+            font-weight: 700;
+            text-decoration: none;
+            letter-spacing: 0.01em;
+            box-shadow: 0 6px 18px rgba(248, 103, 7, 0.32);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 10px 24px rgba(248, 103, 7, 0.45);
         }
 
         .nav-ham {
@@ -4216,26 +4390,42 @@
         }
 
         .footer-logo-text {
-            font-family: var(--font-sans);
+            font-family: 'Syne', sans-serif;
             font-weight: 800;
-            font-size: 1.7rem;
-            color: #FFFFFF;
-            letter-spacing: -0.03em;
+            font-size: 1.32rem;
+            letter-spacing: -0.02em;
             text-transform: lowercase;
             line-height: 1;
+            display: inline-flex;
+            align-items: baseline;
+            white-space: nowrap;
+            background: linear-gradient(110deg, #FFFFFF 0%, #FFFFFF 40%, #CBD5E1 50%, #FFFFFF 60%, #FFFFFF 100%);
+            background-size: 220% 100%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: wvTextShimmer 4.5s linear infinite;
         }
 
-        .footer-logo-text span {
-            color: #F86707;
+        .footer-logo-text span.wv-accent {
+            background: linear-gradient(110deg, #F86707 0%, #FF8533 38%, #FFD6AD 50%, #FF8533 62%, #F86707 100%);
+            background-size: 220% 100%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 14px rgba(248, 103, 7, 0.42));
+            animation: wvTextShimmer 4.5s linear infinite;
+        }
+
+        .footer-logo-row:hover .footer-logo-text {
+            filter: drop-shadow(0 0 18px rgba(248, 103, 7, 0.4));
         }
 
         .footer-logo-tag {
             font-family: var(--font-sans);
             font-size: 9.5px;
             font-weight: 600;
-            letter-spacing: 0.22em;
+            letter-spacing: 0.24em;
             text-transform: uppercase;
-            color: rgba(255, 255, 255, 0.5);
+            color: rgba(255, 255, 255, 0.58);
         }
 
         .footer-desc {
@@ -5475,7 +5665,7 @@
         <div class="loader-logo">
             <div class="loader-glow"></div>
             <div class="loader-ring"></div>
-            <img src="logo/WhatsApp Image 2026-07-27 at 00.31.23.jpeg" alt="Webvorn">
+            <img src="webvorn-circle.png" alt="Webvorn">
         </div>
     </div>
 
@@ -5487,8 +5677,8 @@
     <nav>
         <div class="nav-pill neon-border">
             <a href="LANDING.HTML" class="nav-logo">
-                <img src="logo/WhatsApp Image 2026-07-27 at 00.31.23.jpeg" alt="Webvorn" class="nav-logo-icon">
-                <span class="nav-logo-text">web<span>vorn</span></span>
+                <img src="webvorn-circle.png" alt="Webvorn" class="nav-logo-icon">
+                <img src="webvorn-wordmark.png" alt="Webvorn — Building Digital Impact" class="nav-wordmark-img">
             </a>
             <ul class="nav-links">
                 <li><a href="#about">About</a></li>
@@ -5506,22 +5696,12 @@
                         <path
                             d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
                     </svg></a>
-                <a href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn"><svg
-                        viewBox="0 0 24 24" fill="currentColor" width="14" height="14" style="vertical-align: middle;">
-                        <path
-                            d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.064 2.064 0 1 1 0-4.128 2.064 2.064 0 0 1 0 4.128zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
-                    </svg></a>
                 <a href="https://wa.me/918409898626" target="_blank" rel="noopener" aria-label="WhatsApp"><svg
                         viewBox="0 0 24 24" fill="currentColor" width="14" height="14" style="vertical-align: middle;">
                         <path
                             d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z" />
                     </svg></a>
-                <a href="mailto:hello@webvorn.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none"
-                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14"
-                        height="14" style="vertical-align: middle;">
-                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-                        <polyline points="22,6 12,13 2,6" />
-                    </svg></a>
+                <a href="#estimator" class="nav-cta">Get Quote ↗</a>
             </div>
             <div class="nav-ham"><span></span><span></span><span></span></div>
         </div>
@@ -6031,7 +6211,7 @@
         <div class="container exp-grid">
             <div>
                 <div class="eyebrow red">Our Experiences</div>
-                <h2 class="sh">5+ Years Building<br>Products That <em style="color:#F86707;font-style:italic">Scale</em>
+                <h2 class="sh">2+ Years Building<br>Products That <em style="color:#F86707;font-style:italic">Scale</em>
                 </h2>
                 <p class="ib">We craft fast, modern websites, mobile apps, and AI-powered systems engineered for real
                     revenue growth and effortless user experiences.</p>
@@ -6052,7 +6232,7 @@
                 <a href="founder.html" class="btn btn-secondary">MEET THE TEAM <span class="arr">→</span></a>
             </div>
             <div class="exp-clean-frame">
-                <img src="img-experience-new.png" alt="Webvorn Agency Engineering & Design Team" loading="lazy">
+                <img src="img-experience-team.jpg" alt="Webvorn Agency Engineering & Design Team" loading="lazy">
             </div>
         </div>
     </section>
@@ -6108,8 +6288,93 @@
                 <div class="stat-label">Happy Clients</div>
             </div>
             <div class="stat-item">
-                <div class="stat-num"><span class="counter" data-target="5">0</span>+</div>
+                <div class="stat-num"><span class="counter" data-target="2">0</span>+</div>
                 <div class="stat-label">Years of Experience</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══ MEET THE FOUNDER ══ -->
+    <section class="about sec" id="founder" style="position:relative;overflow:hidden">
+        <div class="float-shape circle" style="width:24px;height:24px;top:14%;right:8%;animation-duration:14s"></div>
+        <div class="float-shape diamond"
+            style="width:16px;height:16px;bottom:18%;left:5%;animation-duration:10s;animation-delay:2s"></div>
+        <div class="container about-grid">
+            <div class="about-photos">
+                <div class="ap-top-badge"><span
+                        style="width:7px;height:7px;border-radius:50%;background:#F86707;box-shadow:0 0 8px #F86707"></span>
+                    Founder &amp; CEO · Webvorn</div>
+                <div class="ap1" style="width:100%;height:100%;top:0;left:0">
+                    <img src="founder-badge.png" alt="Abhishek Kumar — Founder & CEO of Webvorn" class="ap-img"
+                        style="object-position:50% 20%" loading="lazy">
+                </div>
+                <div class="ap-float-badge">
+                    <div
+                        style="font-family:var(--font-display);font-size:1.75rem;font-weight:900;color:#F86707;line-height:1">
+                        2+ yrs</div>
+                    <div>
+                        <div style="font-size:12px;font-weight:700;color:#FFFFFF">Building Digital Impact</div>
+                        <div style="font-size:11px;color:#A8B0BE">Direct Founder Access</div>
+                    </div>
+                </div>
+                <div class="ap-blob"></div>
+            </div>
+            <div>
+                <div class="eyebrow red">Meet the Founder</div>
+                <h2 class="sh">Led by <em style="color:#F86707;font-style:italic">Abhishek Kumar</em> — Builder &amp; Strategist</h2>
+                <div class="about-tabs" id="founderTabs">
+                    <button type="button" class="about-tab-btn active" data-founder="0">Founder Story</button>
+                    <button type="button" class="about-tab-btn" data-founder="1">Core Vision</button>
+                    <button type="button" class="about-tab-btn" data-founder="2">Direct Work</button>
+                </div>
+                <p id="founderDynamicText"
+                    style="font-size:15px;line-height:1.78;color:var(--gray-light);margin-bottom:1.25rem;min-height:82px;transition:opacity .2s ease">
+                    I founded Webvorn Digital Solutions with one clear rule: every brand and product should feel unmistakable, load in under a second, and convert visitors into paying customers.</p>
+                <div class="about-pills">
+                    <a href="software-development.html" class="ap-pill">
+                        <span class="ap-pill-l"><svg class="pill-svg" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="16 18 22 12 16 6"></polyline>
+                                <polyline points="8 6 2 12 8 18"></polyline>
+                            </svg> Full-Stack &amp; AI Systems</span>
+                        <span class="ap-pill-arr">↗</span>
+                    </a>
+                    <a href="logo-design.html" class="ap-pill">
+                        <span class="ap-pill-l"><svg class="pill-svg" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 20h9"></path>
+                                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                            </svg> Logo &amp; Brand Identity</span>
+                        <span class="ap-pill-arr">↗</span>
+                    </a>
+                    <a href="shreeshyam-living.html" class="ap-pill">
+                        <span class="ap-pill-l"><svg class="pill-svg" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="18" y1="20" x2="18" y2="10"></line>
+                                <line x1="12" y1="20" x2="12" y2="4"></line>
+                                <line x1="6" y1="20" x2="6" y2="14"></line>
+                            </svg> Digital Marketing &amp; SEO</span>
+                        <span class="ap-pill-arr">↗</span>
+                    </a>
+                    <a href="founder.html" class="ap-pill">
+                        <span class="ap-pill-l"><svg class="pill-svg" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                            </svg> 150+ Products Shipped</span>
+                        <span class="ap-pill-arr">↗</span>
+                    </a>
+                </div>
+                <div class="about-cta-row">
+                    <a href="founder.html" class="btn btn-secondary">FULL FOUNDER PAGE <span class="arr">→</span></a>
+                    <a href="https://wa.me/918409898626?text=Hi%20Abhishek%2C%20I%20would%20love%20to%20discuss%20a%20project%20with%20Webvorn."
+                        target="_blank" rel="noopener" class="call-info" style="text-decoration:none">
+                        <div class="call-ico">💬</div>
+                        <div>
+                            <div class="call-label">Replies in &lt; 15 mins</div>
+                            <div class="call-num">Chat with Abhishek</div>
+                        </div>
+                    </a>
+                </div>
             </div>
         </div>
     </section>
@@ -6689,12 +6954,9 @@
                 <div class="footer-brand-card">
                     <div>
                         <a href="index.html" class="footer-logo-row" aria-label="Webvorn Home">
-                            <img src="logo/WhatsApp Image 2026-07-27 at 00.31.23.jpeg" alt="Webvorn"
+                            <img src="webvorn-circle.png" alt="Webvorn"
                                 class="footer-logo-icon">
-                            <div class="footer-logo-lockup">
-                                <span class="footer-logo-text">web<span>vorn</span></span>
-                                <span class="footer-logo-tag">Building Digital Impact</span>
-                            </div>
+                            <img src="webvorn-wordmark.png" alt="Webvorn — Building Digital Impact" class="footer-wordmark-img">
                         </a>
                         <p class="footer-desc">We build premium digital products — websites, mobile apps and AI
                             solutions
@@ -7346,26 +7608,29 @@
     <div class="wv-toast" id="wvToast" role="status" aria-live="polite"></div>
 
     <!-- ══ FLOATING FOUNDER WHATSAPP ACTION PILL ══ -->
-    <a href="https://wa.me/918409898626?text=Hi%20Abhishek%2C%20I%20am%20exploring%20a%20project%20with%20Webvorn%20and%20would%20love%20to%20discuss."
-        target="_blank" rel="noopener" class="floating-founder-pill"
-        aria-label="Chat directly with founder on WhatsApp">
-        <div class="ffp-avatar-wrap">
-            <div class="ffp-avatar-clip">
-                <img src="founder-badge.png" alt="Abhishek - Webvorn Founder" class="ffp-avatar">
+    <div class="floating-founder-pill" id="founderPill">
+        <a href="https://wa.me/918409898626?text=Hi%20Abhishek%2C%20I%20am%20exploring%20a%20project%20with%20Webvorn%20and%20would%20love%20to%20discuss."
+            target="_blank" rel="noopener" class="ffp-link"
+            aria-label="Chat directly with founder on WhatsApp">
+            <div class="ffp-avatar-wrap">
+                <div class="ffp-avatar-clip">
+                    <img src="founder-badge.png" alt="Abhishek - Webvorn Founder" class="ffp-avatar">
+                </div>
+                <span class="ffp-beacon"><span class="ffp-ping"></span></span>
             </div>
-            <span class="ffp-beacon"><span class="ffp-ping"></span></span>
-        </div>
-        <div class="ffp-info">
-            <div class="ffp-title">Chat with Founder</div>
-            <div class="ffp-sub">Replies in &lt; 15 mins</div>
-        </div>
-        <div class="ffp-badge">
-            <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor">
-                <path
-                    d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.861.174.086.275.072.376-.044.102-.115.434-.506.549-.68.116-.173.232-.144.39-.087s1.011.477 1.184.564.289.13.332.203c.044.072.044.419-.1.824z" />
-            </svg>
-        </div>
-    </a>
+            <div class="ffp-info">
+                <div class="ffp-title">Chat with Founder</div>
+                <div class="ffp-sub">Replies in &lt; 15 mins</div>
+            </div>
+            <div class="ffp-badge">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor">
+                    <path
+                        d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.861.174.086.275.072.376-.044.102-.115.434-.506.549-.68.116-.173.232-.144.39-.087s1.011.477 1.184.564.289.13.332.203c.044.072.044.419-.1.824z" />
+                </svg>
+            </div>
+        </a>
+        <button type="button" class="ffp-close" id="closeFounderPill" aria-label="Close chat with founder popup" title="Close">✕</button>
+    </div>
     <!-- ══ COMMAND PALETTE (⌘K) ══ -->
     <div class="cmd-overlay" id="cmdPalette" role="dialog" aria-modal="true" aria-label="Quick navigation">
         <div class="cmd-box">
@@ -7575,26 +7840,67 @@
             });
         })();
         /* ── FOOTER NEWSLETTER API HANDLER ── */
-        document.getElementById('footerNewsletterForm')?.addEventListener('submit', async function (e) {
-            e.preventDefault();
-            const inp = this.querySelector('input');
-            const btn = this.querySelector('button');
-            const email = inp?.value?.trim();
-            if (!email) return;
-            btn.disabled = true;
-            btn.textContent = 'Joining...';
-            try {
-                await fetch('/api/contact', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ type: 'newsletter', email })
-                });
-            } catch (_) { }
-            inp.value = '';
-            inp.placeholder = 'Subscribed ✓';
-            btn.textContent = 'Joined ✓';
-            setTimeout(() => { btn.disabled = false; btn.textContent = 'Join →'; }, 3000);
-        });
+        (function () {
+            const form = document.getElementById('footerNewsletterForm');
+            if (!form) return;
+            const inp = form.querySelector('input');
+            const btn = form.querySelector('button');
+            const note = form.closest('.footer-newsletter')?.querySelector('.footer-newsletter-note');
+            const toast = document.getElementById('wvToast');
+            const setSubscribedUI = (email) => {
+                if (inp) {
+                    inp.value = '';
+                    inp.placeholder = email + ' · Subscribed ✓';
+                    inp.disabled = true;
+                }
+                if (btn) {
+                    btn.disabled = true;
+                    btn.textContent = 'Joined ✓';
+                    btn.style.background = '#10B981';
+                }
+                if (note) {
+                    note.textContent = "You're in! Monthly notes will arrive at " + email + ".";
+                    note.style.color = '#34D399';
+                }
+            };
+            const savedEmail = localStorage.getItem('wv_newsletter_email');
+            if (savedEmail) setSubscribedUI(savedEmail);
+
+            form.addEventListener('submit', async function (e) {
+                e.preventDefault();
+                const email = inp?.value?.trim();
+                if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                    if (note) {
+                        note.textContent = 'Please enter a valid email address.';
+                        note.style.color = '#FF8533';
+                    }
+                    inp?.focus();
+                    return;
+                }
+                btn.disabled = true;
+                btn.textContent = 'Joining...';
+                const apiUrl = (location.protocol === 'file:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')
+                    ? 'https://webvorn.vercel.app/api/contact'
+                    : '/api/contact';
+                try {
+                    const res = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ type: 'newsletter', email })
+                    });
+                    if (!res.ok) throw new Error('Request failed');
+                } catch (_) {
+                    // Fallback: persist locally when offline/local preview
+                }
+                localStorage.setItem('wv_newsletter_email', email);
+                setSubscribedUI(email);
+                if (toast) {
+                    toast.textContent = 'Subscribed to Webvorn updates ✓';
+                    toast.classList.add('show');
+                    setTimeout(() => toast.classList.remove('show'), 2800);
+                }
+            });
+        })();
         /* ── ABOUT COMPANY TABS ── */
         (function () {
             const copy = [
@@ -7612,6 +7918,28 @@
                     textEl.style.opacity = '0.25';
                     setTimeout(() => {
                         textEl.textContent = copy[parseInt(btn.dataset.about, 10)] || copy[0];
+                        textEl.style.opacity = '1';
+                    }, 120);
+                });
+            });
+        })();
+        /* ── FOUNDER SECTION TABS ── */
+        (function () {
+            const copy = [
+                'I founded Webvorn Digital Solutions with one clear rule: every brand and product should feel unmistakable, load in under a second, and convert visitors into paying customers.',
+                'Our vision is to bridge Silicon Valley engineering with bold brand storytelling — giving startups and local leaders custom logos, high-speed web apps, AI workflows, and measurable growth.',
+                'When you partner with Webvorn, you never get handed off to junior account managers. You collaborate directly with me from architecture and design through launch and scaling.'
+            ];
+            const btns = document.querySelectorAll('#founderTabs .about-tab-btn');
+            const textEl = document.getElementById('founderDynamicText');
+            if (!btns.length || !textEl) return;
+            btns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    btns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    textEl.style.opacity = '0.25';
+                    setTimeout(() => {
+                        textEl.textContent = copy[parseInt(btn.dataset.founder, 10)] || copy[0];
                         textEl.style.opacity = '1';
                     }, 120);
                 });
@@ -7839,6 +8167,36 @@
                     showWvToast('Email copied: hello@webvorn.com ✓');
                 });
             });
+
+            /* ── DYNAMIC FOUNDER PILL ADJUSTMENT & DISMISS ── */
+            const founderPill = document.querySelector('.floating-founder-pill');
+            const closeFounderPill = document.getElementById('closeFounderPill');
+            const footerBottom = document.querySelector('.footer-bottom');
+            if (founderPill) {
+                if (sessionStorage.getItem('wv_ffp_closed') === '1') {
+                    founderPill.style.display = 'none';
+                } else {
+                    if (closeFounderPill) {
+                        closeFounderPill.addEventListener('click', (e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            founderPill.classList.add('is-dismissed');
+                            sessionStorage.setItem('wv_ffp_closed', '1');
+                            setTimeout(() => { founderPill.style.display = 'none'; }, 260);
+                        });
+                    }
+                    if (footerBottom) {
+                        const adjustFounderPill = () => {
+                            const rect = footerBottom.getBoundingClientRect();
+                            const overlap = window.innerHeight - rect.top;
+                            founderPill.style.bottom = (overlap > 0 ? Math.round(overlap + 16) : 24) + 'px';
+                        };
+                        window.addEventListener('scroll', adjustFounderPill, { passive: true });
+                        window.addEventListener('resize', adjustFounderPill, { passive: true });
+                        adjustFounderPill();
+                    }
+                }
+            }
         })();
     </script>
 </body>
