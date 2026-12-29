@@ -10,7 +10,7 @@
       "destination": "/index.html"
     },
     {
-      "source": "/(img-.*\\.(png|jpg|webp)|founder.*\\.(png|jpg|webp)|shreeshyamliving-(?:hero|logo|branding)\\.(png|jpg|webp)|screenshot\\.png)",
+      "source": "/(img-.*\\.(png|jpg|webp)|founder.*\\.(png|jpg|webp)|shreeshyamliving-.*\\.(png|jpg|webp)|screenshot\\.png)",
       "destination": "/assets/img/$1"
     }
   ],
