@@ -10,8 +10,28 @@
       "destination": "/index.html"
     },
     {
-      "source": "/(img-.*\\.(png|jpg|webp)|founder.*\\.(png|jpg|webp)|shreeshyamliving-.*\\.(png|jpg|webp)|screenshot\\.png)",
-      "destination": "/assets/img/$1"
+      "source": "/img-:file.:ext",
+      "destination": "/assets/img/img-:file.:ext"
+    },
+    {
+      "source": "/founder-badge.:ext",
+      "destination": "/assets/img/founder-badge.:ext"
+    },
+    {
+      "source": "/founder-preview.png",
+      "destination": "/assets/img/founder-preview.png"
+    },
+    {
+      "source": "/founder.jpg",
+      "destination": "/assets/img/founder.jpg"
+    },
+    {
+      "source": "/shreeshyamliving-:file.:ext",
+      "destination": "/assets/img/shreeshyamliving-:file.:ext"
+    },
+    {
+      "source": "/screenshot.png",
+      "destination": "/assets/img/screenshot.png"
     }
   ],
   "headers": [
