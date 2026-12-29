@@ -14,34 +14,43 @@ export default async function handler(req, res) {
   }
 
   try {
-    const { name, email, phone, company, service, budget, details } = req.body || {};
+    const { name, email, phone, company, service, budget, details, type, website_hp } = req.body || {};
 
-    if (!name || !email) {
+    // Honeypot anti-spam check (bots fill hidden fields)
+    if (website_hp) {
+      return res.status(200).json({ success: true, message: 'Received.' });
+    }
+
+    const isNewsletter = type === 'newsletter';
+    if (!email || (!isNewsletter && !name)) {
       return res.status(400).json({ error: 'Name and email are required fields.' });
     }
 
     const submissionTime = new Date().toISOString();
     const leadData = {
-      name: String(name).trim(),
+      type: isNewsletter ? 'newsletter' : 'project_inquiry',
+      name: name ? String(name).trim() : 'Newsletter Subscriber',
       email: String(email).trim(),
       phone: phone ? String(phone).trim() : 'Not provided',
       company: company ? String(company).trim() : 'Not provided',
-      service: service || 'General Consultation',
+      service: isNewsletter ? 'Newsletter' : (service || 'General Consultation'),
       budget: budget || 'Flexible',
       details: details ? String(details).trim() : '',
       submittedAt: submissionTime,
     };
 
-    console.log('[Webvorn New Project Lead]:', JSON.stringify(leadData, null, 2));
+    console.log('[Webvorn New Lead]:', JSON.stringify(leadData, null, 2));
 
-    // Optional webhook forwarder (e.g. Discord, Telegram, Slack, or Zapier/Make if env set)
+    // Optional webhook forwarder (Discord, Telegram, Slack, Zapier, Make)
     if (process.env.LEAD_WEBHOOK_URL) {
       try {
         await fetch(process.env.LEAD_WEBHOOK_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            content: `🚀 **New Webvorn Lead from ${leadData.name}**\n• Email: ${leadData.email}\n• Phone: ${leadData.phone}\n• Service: ${leadData.service}\n• Budget: ${leadData.budget}\n• Details: ${leadData.details}`
+            content: isNewsletter
+              ? `📬 **New Webvorn Newsletter Subscriber:** ${leadData.email}`
+              : `🚀 **New Webvorn Lead from ${leadData.name}**\n• Email: ${leadData.email}\n• Phone: ${leadData.phone}\n• Service: ${leadData.service}\n• Budget: ${leadData.budget}\n• Details: ${leadData.details}`
           })
         });
       } catch (webhookErr) {
@@ -49,9 +58,34 @@ export default async function handler(req, res) {
       }
     }
 
+    // Optional Resend email notification (set RESEND_API_KEY & LEAD_TO_EMAIL in Vercel)
+    if (process.env.RESEND_API_KEY) {
+      try {
+        await fetch('https://api.resend.com/emails', {
+          method: 'POST',
+          headers: {
+            'Authorization': `Bearer ${process.env.RESEND_API_KEY}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            from: 'Webvorn Leads <onboarding@resend.dev>',
+            to: [process.env.LEAD_TO_EMAIL || 'hello@webvorn.com'],
+            subject: isNewsletter
+              ? `New Webvorn Newsletter Subscriber: ${leadData.email}`
+              : `New Webvorn Project Brief: ${leadData.name} (${leadData.service})`,
+            text: JSON.stringify(leadData, null, 2),
+          }),
+        });
+      } catch (mailErr) {
+        console.error('Resend dispatch error:', mailErr);
+      }
+    }
+
     return res.status(200).json({
       success: true,
-      message: 'Thank you! Your project inquiry has been received by Webvorn.',
+      message: isNewsletter
+        ? 'Subscribed to Webvorn updates!'
+        : 'Thank you! Your project inquiry has been received by Webvorn.',
       lead: {
         name: leadData.name,
         service: leadData.service

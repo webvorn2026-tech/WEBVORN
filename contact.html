@@ -343,7 +343,7 @@
 <!-- ── HERO ── -->
 <section class="contact-hero">
     <div class="contact-hero-inner">
-        <div class="breadcrumb" style="margin-bottom:1.2rem;justify-content:center">
+        <div class="breadcrumb" style="margin:0 auto 1.2rem">
             <a href="LANDING.HTML">Home</a>
             <span>/</span>
             <span>Contact</span>
@@ -485,6 +485,7 @@
                     <textarea id="fmessage" name="message" placeholder="Tell us about your project — goals, timeline, special requirements..." required></textarea>
                 </div>
             </div>
+            <input type="text" id="website_hp" name="website_hp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;height:0;width:0" aria-hidden="true">
             <button type="submit" class="form-submit">Send Project Brief →</button>
         </form>
 
@@ -537,7 +538,7 @@
 
 <script src="_nav-footer.js"></script>
 <script>
-// Budget pills
+// Budget pills + URL pre-fill (?service=...&budget=...)
 document.querySelectorAll('.budget-pill').forEach(pill => {
     pill.addEventListener('click', () => {
         document.querySelectorAll('.budget-pill').forEach(p => p.classList.remove('active'));
@@ -545,6 +546,23 @@ document.querySelectorAll('.budget-pill').forEach(pill => {
         document.getElementById('fbudget').value = pill.dataset.val;
     });
 });
+(function prefillFromQuery() {
+    const params = new URLSearchParams(window.location.search);
+    const svc = params.get('service');
+    const bdg = params.get('budget');
+    if (svc) {
+        const sel = document.getElementById('fservice');
+        if (sel) {
+            const match = Array.from(sel.options).find(o => o.text.toLowerCase().includes(svc.toLowerCase()));
+            if (match) sel.value = match.value || match.text;
+        }
+    }
+    if (bdg) {
+        const pills = Array.from(document.querySelectorAll('.budget-pill'));
+        const matchPill = pills.find(p => p.dataset.val.toLowerCase() === bdg.toLowerCase());
+        if (matchPill) matchPill.click();
+    }
+})();
 
 // Form submit
 const contactForm = document.getElementById('contactForm');
@@ -562,7 +580,8 @@ contactForm.addEventListener('submit', async function(e) {
         company: document.getElementById('fcompany')?.value,
         service: document.getElementById('fservice')?.value,
         budget: document.getElementById('fbudget')?.value || 'Flexible',
-        details: document.getElementById('fmessage')?.value
+        details: document.getElementById('fmessage')?.value,
+        website_hp: document.getElementById('website_hp')?.value || ''
     };
 
     // Update pre-filled WhatsApp direct escalation link

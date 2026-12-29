@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="logo-icon.svg">
+  <title>Shree Shyam Living Case Study — Webvorn</title>
+  <meta name="description" content="Detailed case study of Shree Shyam Living — custom logo design, brand identity, digital marketing, and a full-stack student housing & booking platform engineered by Webvorn.">
+  <link rel="stylesheet" href="_shared.css">
+  <script src="_nav-footer.js" defer></script>
+  <style>
+    .cs-hero {
+      padding: 6.5rem 2rem 4rem;
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    @media (max-width: 960px) {
+      .cs-hero { grid-template-columns: 1fr; padding-top: 5.5rem; }
+    }
+    .cs-live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(248, 103, 7, 0.12);
+      border: 1px solid rgba(248, 103, 7, 0.4);
+      color: #FF8533;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+    }
+    .cs-live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #F86707;
+      box-shadow: 0 0 10px #F86707;
+    }
+    .cs-lead {
+      font-family: var(--font-body);
+      font-size: 1.05rem;
+      line-height: 1.78;
+      color: var(--gray-light);
+      margin-bottom: 1.75rem;
+    }
+    .cs-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+    .cs-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 26px;
+      border-radius: 999px;
+      background: #F86707;
+      color: #FFFFFF;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 10px 26px rgba(248, 103, 7, 0.38);
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+    .cs-btn-primary:hover {
+      background: #FF8533;
+      transform: translateY(-2px);
+    }
+    .cs-btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+      font-size: 13.5px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: border-color 0.25s ease, background 0.25s ease;
+    }
+    .cs-btn-secondary:hover {
+      border-color: #F86707;
+      background: rgba(248, 103, 7, 0.1);
+    }
+    .cs-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+    @media (max-width: 560px) {
+      .cs-metrics { grid-template-columns: 1fr; }
+    }
+    .cs-metric-card {
+      padding: 1.15rem;
+      border-radius: 16px;
+      background: rgba(20, 24, 33, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .cs-metric-val {
+      font-family: var(--font-display);
+      font-size: 1.7rem;
+      font-weight: 900;
+      color: #F86707;
+      line-height: 1.1;
+    }
+    .cs-metric-lbl {
+      font-size: 12px;
+      color: var(--gray-light);
+      margin-top: 4px;
+    }
+    .cs-section {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 3rem 2rem;
+    }
+    .cs-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+    @media (max-width: 820px) {
+      .cs-grid-2 { grid-template-columns: 1fr; }
+    }
+    .cs-panel {
+      padding: 2rem;
+      border-radius: 22px;
+      background: rgba(20, 24, 33, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .cs-panel h2 {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      color: #FFFFFF;
+      margin-bottom: 0.85rem;
+    }
+    .cs-panel p, .cs-panel li {
+      font-family: var(--font-body);
+      font-size: 14px;
+      line-height: 1.75;
+      color: var(--gray-light);
+    }
+    .cs-panel ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      margin-top: 0.5rem;
+    }
+    .cs-panel ul li::before {
+      content: '✓ ';
+      color: #F86707;
+      font-weight: 800;
+      margin-right: 6px;
+    }
+    .cs-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 1.25rem;
+    }
+    .cs-chip {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(248, 103, 7, 0.12);
+      border: 1px solid rgba(248, 103, 7, 0.3);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .cs-brand-showcase {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 2rem;
+      align-items: center;
+      padding: 2rem;
+      border-radius: 24px;
+      background: rgba(20, 24, 33, 0.78);
+      border: 1px solid rgba(248, 103, 7, 0.24);
+    }
+    @media (max-width: 820px) {
+      .cs-brand-showcase { grid-template-columns: 1fr; }
+    }
+    .cs-brand-img-wrap {
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+      background: #0D1016;
+    }
+    .cs-brand-img-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+    }
+    .cs-brand-gallery {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+      margin-top: 1.75rem;
+    }
+    @media (max-width: 720px) {
+      .cs-brand-gallery { grid-template-columns: 1fr; }
+    }
+    .cs-brand-card {
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(13, 16, 22, 0.85);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+    }
+    .cs-brand-card img {
+      width: 100%;
+      height: 360px;
+      object-fit: cover;
+      display: block;
+    }
+    .cs-brand-caption {
+      padding: 0.9rem 1.15rem;
+      font-size: 12.5px;
+      color: var(--gray-light);
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .cs-brand-caption strong {
+      color: #FFFFFF;
+      display: block;
+      margin-bottom: 2px;
+      font-size: 13.5px;
+    }
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #FF8533;
+      margin-bottom: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+
+  <section class="cs-hero">
+    <div>
+      <div class="cs-live-pill"><span class="cs-live-dot"></span> Featured Case Study · Live in Production</div>
+      <h1 class="page-title">Shree Shyam Living</h1>
+      <p class="cs-lead">
+        A complete brand, digital marketing, and full-stack student housing &amp; PG booking platform built by Webvorn. From crafting a distinctive custom logo and cohesive brand identity to driving high-intent traffic through digital marketing and converting visitors via an instant room explorer with automated Razorpay reservations.
+      </p>
+      <div class="cs-actions">
+        <a href="https://shreeshyamliving.com" target="_blank" rel="noopener" class="cs-btn-primary">Visit Live Website ↗</a>
+        <a href="contact.html" class="cs-btn-secondary">Build Something Similar →</a>
+      </div>
+      <div class="cs-metrics">
+        <div class="cs-metric-card">
+          <div class="cs-metric-val">+240%</div>
+          <div class="cs-metric-lbl">Qualified Booking Inquiries</div>
+        </div>
+        <div class="cs-metric-card">
+          <div class="cs-metric-val">0.3s</div>
+          <div class="cs-metric-lbl">Average Page Load Time</div>
+        </div>
+        <div class="cs-metric-card">
+          <div class="cs-metric-val">98+</div>
+          <div class="cs-metric-lbl">Mobile Performance Score</div>
+        </div>
+      </div>
+    </div>
+    <div class="page-hero-image">
+      <img src="shreeshyamliving-hero.webp" alt="Shree Shyam Living Platform Showcase" class="hero-showcase-img">
+    </div>
+  </section>
+
+  <section class="cs-section">
+    <div class="cs-grid-2">
+      <div class="cs-panel">
+        <h2>The Challenge</h2>
+        <p>
+          Students and working professionals searching for verified living spaces faced outdated listings, unclear monthly pricing, and slow manual follow-ups. Shree Shyam Living needed a recognizable logo, trustworthy brand identity, consistent digital marketing reach, and a mobile-first digital flagship that turned traffic into confirmed bookings.
+        </p>
+        <div class="cs-stack">
+          <span class="cs-chip">Logo Design</span>
+          <span class="cs-chip">Brand Identity</span>
+          <span class="cs-chip">Digital Marketing</span>
+          <span class="cs-chip">Node.js</span>
+          <span class="cs-chip">MongoDB</span>
+          <span class="cs-chip">Razorpay</span>
+          <span class="cs-chip">Responsive UI/UX</span>
+        </div>
+      </div>
+      <div class="cs-panel">
+        <h2>What Webvorn Delivered</h2>
+        <ul>
+          <li>Custom logo design &amp; cohesive brand identity system (color palette, typography &amp; brand guidelines)</li>
+          <li>Full-funnel digital marketing, local SEO &amp; social growth campaigns driving +240% qualified inquiries</li>
+          <li>Custom room-tier explorer (Deluxe Rooms, Shared Studios, &amp; amenities breakdown)</li>
+          <li>Seamless Razorpay online reservation &amp; token payment integration</li>
+          <li>Direct WhatsApp &amp; instant callback lead capture pipeline with sub-second asset delivery</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs-section" style="padding-top:0">
+    <div class="cs-brand-showcase" style="grid-template-columns:1fr;gap:0.5rem">
+      <div class="cs-panel" style="padding:0;background:transparent;border:none">
+        <div class="cs-brand-eyebrow" style="font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#FF8533;margin-bottom:0.5rem">Logo Design, Brand Collateral &amp; Marketing Kit</div>
+        <h2>Custom Emblem &amp; Complete Brand System</h2>
+        <p>
+          Webvorn crafted Shree Shyam Living's signature circular emblem pairing a custom architectural &ldquo;SS&rdquo; monogram with a deep teal and brushed-gold palette, anchored by the brand tagline <em>&ldquo;we listen we care you stay&rdquo;</em> — and rolled it out across every physical and digital touchpoint.
+        </p>
+        <ul>
+          <li>3D architectural signage, circular medallion &amp; QR tour-booking A-frame standees</li>
+          <li>Print &amp; stationery suite: business cards, tri-fold brochures, letterheads &amp; envelopes</li>
+          <li>Branded apparel, welcome mats, fleet decals &amp; social media marketing templates</li>
+        </ul>
+      </div>
+      <div class="cs-brand-gallery">
+        <div class="cs-brand-card">
+          <img src="shreeshyamliving-logo.jpg" alt="Shree Shyam Living Custom Logo and Architectural Signage" loading="lazy">
+          <div class="cs-brand-caption">
+            <strong>Primary Logo &amp; 3D Signage</strong>
+            Brushed-gold &ldquo;SS&rdquo; monogram medallion with tagline &amp; storefront signage.
+          </div>
+        </div>
+        <div class="cs-brand-card">
+          <img src="shreeshyamliving-branding.jpg" alt="Shree Shyam Living Complete Branding and Collateral Kit" loading="lazy">
+          <div class="cs-brand-caption">
+            <strong>Full Brand Collateral &amp; Marketing Suite</strong>
+            Roll-up banners, QR standees, stationery, brochures, apparel &amp; social media kit.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>

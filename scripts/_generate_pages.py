@@ -125,7 +125,7 @@ PAGES["website-design.html"] = {
         page_hero(
             "Web Design", "Stunning Websites\nThat Convert",
             "We craft visually spectacular, fast-loading websites that captivate your audience and turn visitors into loyal customers. Every pixel is intentional.",
-            "Website Design", "img-web-design.png"
+            "Website Design", "img-web-design.webp"
         )
         + """
 <section class="page-content">
@@ -173,7 +173,7 @@ PAGES["website-development.html"] = {
     "title": "Website Development",
     "meta_desc": "Expert website development by Webvorn — fast, scalable, and secure web applications.",
     "body": (
-        page_hero("Web Development", "Code That Powers\nYour Business", "From simple landing pages to complex web applications, we build high-performance, secure, and scalable websites that are built to last.", "Website Development", "img-web-design.png")
+        page_hero("Web Development", "Code That Powers\nYour Business", "From simple landing pages to complex web applications, we build high-performance, secure, and scalable websites that are built to last.", "Website Development", "img-web-design.webp")
         + """
 <section class="page-content">
   <div class="content-section container">
@@ -223,7 +223,7 @@ PAGES["software-development.html"] = {
     "title": "Software Development",
     "meta_desc": "Custom software development services by Webvorn — desktop, web, and SaaS applications.",
     "body": (
-        page_hero("Software Dev", "Custom Software,\nBuilt to Scale", "We design and build bespoke software solutions — from SaaS platforms to internal tools — tailored precisely to your business processes and growth goals.", "Software Development", "img-software-dev.png")
+        page_hero("Software Dev", "Custom Software,\nBuilt to Scale", "We design and build bespoke software solutions — from SaaS platforms to internal tools — tailored precisely to your business processes and growth goals.", "Software Development", "img-software-dev.webp")
         + """
 <section class="page-content">
   <div class="content-section container">
@@ -256,7 +256,7 @@ PAGES["ecommerce-development.html"] = {
     "title": "E-commerce Development",
     "meta_desc": "High-converting e-commerce stores built by Webvorn — Razorpay, Stripe, WooCommerce, Shopify.",
     "body": (
-        page_hero("E-Commerce", "Online Stores That\nSell Round the Clock", "We build blazing-fast e-commerce platforms with beautiful product pages, seamless checkout, and powerful back-office tools to grow your revenue.", "E-commerce Development", "img-ecommerce.png")
+        page_hero("E-Commerce", "Online Stores That\nSell Round the Clock", "We build blazing-fast e-commerce platforms with beautiful product pages, seamless checkout, and powerful back-office tools to grow your revenue.", "E-commerce Development", "img-ecommerce.webp")
         + """
 <section class="page-content">
   <div class="content-section container">
@@ -287,7 +287,7 @@ PAGES["healthcare-portal.html"] = {
     "title": "Health Care Portal",
     "meta_desc": "Secure healthcare portal development by Webvorn — patient management, telemedicine, and EHR systems.",
     "body": (
-        page_hero("Healthcare IT", "Digital Health Solutions\nThat Save Lives", "We build HIPAA-aware patient portals, appointment systems, telemedicine platforms, and health record management systems for clinics, hospitals, and health-tech startups.", "Health Care Portal", "img-healthcare.png")
+        page_hero("Healthcare IT", "Digital Health Solutions\nThat Save Lives", "We build HIPAA-aware patient portals, appointment systems, telemedicine platforms, and health record management systems for clinics, hospitals, and health-tech startups.", "Health Care Portal", "img-healthcare.webp")
         + """
 <section class="page-content">
   <div class="content-section container">
@@ -312,7 +312,7 @@ PAGES["travel-portal.html"] = {
     "title": "Travel Portal",
     "meta_desc": "Custom travel portal development by Webvorn — flight, hotel, package booking systems.",
     "body": (
-        page_hero("Travel Tech", "Travel Portals That\nInspire Bookings", "We build full-featured travel booking portals with flight search, hotel aggregation, tour packages, and real-time availability — powering your travel business 24/7.", "Travel Portal", "img-travel.png")
+        page_hero("Travel Tech", "Travel Portals That\nInspire Bookings", "We build full-featured travel booking portals with flight search, hotel aggregation, tour packages, and real-time availability — powering your travel business 24/7.", "Travel Portal", "img-travel.webp")
         + """
 <section class="page-content">
   <div class="content-section container">
@@ -337,7 +337,7 @@ PAGES["uiux-design.html"] = {
     "title": "UI/UX Design",
     "meta_desc": "User-centred UI/UX design services by Webvorn — research-driven, beautiful, and conversion-focused.",
     "body": (
-        page_hero("UI/UX Design", "Interfaces People\nActually Love", "We research, prototype, and design digital experiences that are intuitive, beautiful, and proven to convert — from mobile apps to complex enterprise dashboards.", "UI/UX Design", "img-uiux.png")
+        page_hero("UI/UX Design", "Interfaces People\nActually Love", "We research, prototype, and design digital experiences that are intuitive, beautiful, and proven to convert — from mobile apps to complex enterprise dashboards.", "UI/UX Design", "img-uiux.webp")
         + """
 <section class="page-content">
   <div class="content-section container">
@@ -368,7 +368,7 @@ PAGES["logo-design.html"] = {
     "title": "Logo Design",
     "meta_desc": "Professional logo design by Webvorn — timeless, versatile, and uniquely yours.",
     "body": (
-        page_hero("Logo Design", "Logos That Tell\nYour Story", "Your logo is the face of your brand. We craft distinctive, timeless marks that communicate your values instantly and look stunning on every medium.", "Logo Design", "img-graphic-design.png")
+        page_hero("Logo Design", "Logos That Tell\nYour Story", "Your logo is the face of your brand. We craft distinctive, timeless marks that communicate your values instantly and look stunning on every medium.", "Logo Design", "img-graphic-design.webp")
         + """
 <section class="page-content">
   <div class="content-section container">
@@ -399,7 +399,7 @@ PAGES["brochure-design.html"] = {
     "title": "Brochure Design",
     "meta_desc": "High-impact brochure design by Webvorn — tri-fold, bi-fold, digital, and print-ready.",
     "body": (
-        page_hero("Brochure Design", "Brochures That Sell\nFor You", "From sleek tri-folds to immersive digital flipbooks, we design brochures that leave a lasting impression and communicate your value proposition with clarity and style.", "Brochure Design", "img-graphic-design.png")
+        page_hero("Brochure Design", "Brochures That Sell\nFor You", "From sleek tri-folds to immersive digital flipbooks, we design brochures that leave a lasting impression and communicate your value proposition with clarity and style.", "Brochure Design", "img-graphic-design.webp")
         + """
 <section class="page-content">
   <div class="content-section container">
@@ -424,7 +424,7 @@ PAGES["business-card-design.html"] = {
     "title": "Business Card Design",
     "meta_desc": "Premium business card design by Webvorn — standard, luxury, NFC, and digital cards.",
     "body": (
-        page_hero("Business Cards", "First Impressions\nThat Last", "A great business card is a mini billboard for your brand. We design stunning cards — from standard print to luxury finishes and modern digital/NFC cards.", "Business Card Design", "img-graphic-design.png")
+        page_hero("Business Cards", "First Impressions\nThat Last", "A great business card is a mini billboard for your brand. We design stunning cards — from standard print to luxury finishes and modern digital/NFC cards.", "Business Card Design", "img-graphic-design.webp")
         + """
 <section class="page-content">
   <div class="content-section container">
@@ -449,7 +449,7 @@ PAGES["presentation-design.html"] = {
     "title": "Presentation Design",
     "meta_desc": "Stunning presentation design by Webvorn — PowerPoint, Google Slides, and pitch decks.",
     "body": (
-        page_hero("Presentations", "Slides That Win\nRooms and Deals", "Investor pitch decks, sales presentations, or keynote talks — we design visually compelling, narrative-driven presentations that make your message impossible to ignore.", "Presentation Design", "img-graphic-design.png")
+        page_hero("Presentations", "Slides That Win\nRooms and Deals", "Investor pitch decks, sales presentations, or keynote talks — we design visually compelling, narrative-driven presentations that make your message impossible to ignore.", "Presentation Design", "img-graphic-design.webp")
         + """
 <section class="page-content">
   <div class="content-section container">
@@ -474,7 +474,7 @@ PAGES["brand-identity.html"] = {
     "title": "Brand Identity",
     "meta_desc": "Complete brand identity design by Webvorn — logo, colours, typography, and brand guidelines.",
     "body": (
-        page_hero("Brand Identity", "Brands That People\nRemember", "We build complete visual identities from scratch — logo, colour system, typography, voice, and guidelines — so every touchpoint of your brand feels cohesive and premium.", "Brand Identity", "img-brand-identity.png")
+        page_hero("Brand Identity", "Brands That People\nRemember", "We build complete visual identities from scratch — logo, colour system, typography, voice, and guidelines — so every touchpoint of your brand feels cohesive and premium.", "Brand Identity", "img-brand-identity.webp")
         + """
 <section class="page-content">
   <div class="content-section container">
@@ -785,7 +785,7 @@ PAGES["faq.html"] = {
 .faq-cta {
     max-width:900px; margin:0 auto 100px; padding:50px 40px;
     border-radius:24px; text-align:center; position:relative; z-index:1;
-    background:linear-gradient(135deg, rgba(0,201,167,.08) 0%, rgba(248, 103, 7,.06) 100%);
+    background:linear-gradient(135deg, rgba(248, 103, 7,.1) 0%, rgba(20, 24, 33,.9) 100%);
     border:1px solid rgba(0,201,167,.2);
     overflow:hidden;
 }
@@ -847,7 +847,7 @@ PAGES["faq.html"] = {
         </div>
         <div class="faq-img-frame faq-reveal-right">
             <div class="faq-img-card">
-                <img src="img-faq.jpg" alt="Webvorn developer thinking through FAQ solutions">
+                <img src="img-faq.webp" alt="Webvorn developer thinking through FAQ solutions">
                 <div class="faq-img-badge">
                     <div class="faq-img-badge-dot"></div>
                     <span>Ask Us Anything</span>
@@ -998,6 +998,15 @@ PAGES["sitemap.html"] = {
           <li><a href="business-card-design.html">Business Card Design</a></li>
           <li><a href="presentation-design.html">Presentation Design</a></li>
           <li><a href="brand-identity.html">Brand Identity</a></li>
+        </ul>
+      </div>
+      <div class="sm-section">
+        <h3>Case Studies</h3>
+        <ul>
+          <li><a href="shreeshyam-living.html">Shree Shyam Living</a></li>
+          <li><a href="music-streaming-app.html">Music Streaming App</a></li>
+          <li><a href="analytics-dashboard.html">Analytics Dashboard</a></li>
+          <li><a href="ai-chat-interface.html">AI Chat Interface</a></li>
         </ul>
       </div>
       <div class="sm-section">

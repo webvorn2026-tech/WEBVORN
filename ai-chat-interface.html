@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="logo-icon.svg">
+  <title>AI Chat Interface Case Study — Webvorn</title>
+  <meta name="description" content="Case study of the AI Chat Interface engineered by Webvorn — 85% support auto-resolution, sub-200ms streaming latency, and native Stripe/Razorpay tool calling.">
+  <link rel="stylesheet" href="_shared.css">
+  <script src="_nav-footer.js" defer></script>
+  <style>
+    .cs-hero { padding: 6.5rem 2rem 4rem; max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: 1.15fr 1fr; gap: 3rem; align-items: center; }
+    @media (max-width: 960px) { .cs-hero { grid-template-columns: 1fr; padding-top: 5.5rem; } }
+    .cs-live-pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: rgba(248,103,7,0.12); border: 1px solid rgba(248,103,7,0.4); color: #FF8533; font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 1.25rem; }
+    .cs-live-dot { width: 7px; height: 7px; border-radius: 50%; background: #F86707; box-shadow: 0 0 10px #F86707; }
+    .cs-lead { font-family: var(--font-body); font-size: 1.05rem; line-height: 1.78; color: var(--gray-light); margin-bottom: 1.75rem; }
+    .cs-actions { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem; }
+    .cs-btn-primary { display: inline-flex; align-items: center; gap: 8px; padding: 13px 26px; border-radius: 999px; background: #F86707; color: #FFFFFF; font-size: 13.5px; font-weight: 700; text-decoration: none; box-shadow: 0 10px 26px rgba(248,103,7,0.38); transition: transform .25s ease, background .25s ease; }
+    .cs-btn-primary:hover { background: #FF8533; transform: translateY(-2px); }
+    .cs-btn-secondary { display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; border-radius: 999px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.16); color: #FFFFFF; font-size: 13.5px; font-weight: 600; text-decoration: none; transition: border-color .25s ease, background .25s ease; }
+    .cs-btn-secondary:hover { border-color: #F86707; background: rgba(248,103,7,0.1); }
+    .cs-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+    @media (max-width: 560px) { .cs-metrics { grid-template-columns: 1fr; } }
+    .cs-metric-card { padding: 1.15rem; border-radius: 16px; background: rgba(20,24,33,0.78); border: 1px solid rgba(255,255,255,0.08); }
+    .cs-metric-val { font-family: var(--font-display); font-size: 1.7rem; font-weight: 900; color: #F86707; line-height: 1.1; }
+    .cs-metric-lbl { font-size: 12px; color: var(--gray-light); margin-top: 4px; }
+    .cs-section { max-width: 1280px; margin: 0 auto; padding: 3rem 2rem; }
+    .cs-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+    @media (max-width: 820px) { .cs-grid-2 { grid-template-columns: 1fr; } }
+    .cs-panel { padding: 2rem; border-radius: 22px; background: rgba(20,24,33,0.75); border: 1px solid rgba(255,255,255,0.08); }
+    .cs-panel h2 { font-family: var(--font-display); font-size: 1.5rem; color: #FFFFFF; margin-bottom: 0.85rem; }
+    .cs-panel p, .cs-panel li { font-family: var(--font-body); font-size: 14px; line-height: 1.75; color: var(--gray-light); }
+    .cs-panel ul { list-style: none; display: flex; flex-direction: column; gap: 0.65rem; margin-top: 0.5rem; }
+    .cs-panel ul li::before { content: '✓ '; color: #F86707; font-weight: 800; margin-right: 6px; }
+    .cs-stack { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.25rem; }
+    .cs-chip { padding: 6px 14px; border-radius: 999px; background: rgba(248,103,7,0.12); border: 1px solid rgba(248,103,7,0.3); color: #FFFFFF; font-size: 12px; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <section class="cs-hero">
+    <div>
+      <div class="cs-live-pill"><span class="cs-live-dot"></span> Case Study · AI &amp; Automation</div>
+      <h1 class="page-title">AI Chat Interface</h1>
+      <p class="cs-lead">
+        An intelligent conversational platform powered by Python, React, and streaming LLM pipelines. Automates customer support, billing inquiries, and RAG document retrieval with sub-200ms first-token latency.
+      </p>
+      <div class="cs-actions">
+        <a href="contact.html?service=AI%20%26%20ML%20Solutions" class="cs-btn-primary">Build an AI Assistant →</a>
+        <a href="software-development.html" class="cs-btn-secondary">Explore AI Services</a>
+      </div>
+      <div class="cs-metrics">
+        <div class="cs-metric-card"><div class="cs-metric-val">85%</div><div class="cs-metric-lbl">Auto-Resolution Rate</div></div>
+        <div class="cs-metric-card"><div class="cs-metric-val">&lt;200ms</div><div class="cs-metric-lbl">Streaming First-Token</div></div>
+        <div class="cs-metric-card"><div class="cs-metric-val">24/7</div><div class="cs-metric-lbl">Autonomous Coverage</div></div>
+      </div>
+    </div>
+    <div class="page-hero-image">
+      <img src="img-uiux.webp" alt="AI Chat Interface Showcase" class="hero-showcase-img">
+    </div>
+  </section>
+  <section class="cs-section">
+    <div class="cs-grid-2">
+      <div class="cs-panel">
+        <h2>The Challenge</h2>
+        <p>Support teams were overwhelmed by repetitive billing, API, and onboarding questions. Generic chatbots frustrated users with rigid decision trees and hallucinated answers.</p>
+        <div class="cs-stack">
+          <span class="cs-chip">Python</span><span class="cs-chip">React</span><span class="cs-chip">RAG Vector Search</span><span class="cs-chip">Stripe &amp; Razorpay APIs</span><span class="cs-chip">SSE Streaming</span>
+        </div>
+      </div>
+      <div class="cs-panel">
+        <h2>What Webvorn Delivered</h2>
+        <ul>
+          <li>Grounded RAG retrieval over verified company docs and pricing</li>
+          <li>Native tool-calling for Stripe &amp; Razorpay billing lookups</li>
+          <li>Real-time Server-Sent Events (SSE) token streaming UI</li>
+          <li>One-click human handoff with full conversation transcript</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

@@ -173,8 +173,8 @@ const CMD_HTML = `
 document.addEventListener('DOMContentLoaded', () => {
   // Inject scroll progress bar & nav before first child of body
   document.body.insertAdjacentHTML('afterbegin', '<div id="scrollProgress"></div>' + NAV_HTML);
-  // Inject footer & command palette at end of body
-  document.body.insertAdjacentHTML('beforeend', FOOTER_HTML + CMD_HTML);
+  // Inject command palette at end of body (footer omitted on sub-pages)
+  document.body.insertAdjacentHTML('beforeend', CMD_HTML);
 
   const page = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
 
@@ -189,20 +189,13 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Inject Back navigation & quick service-tab switcher on inner pages
+  // Inject Back navigation on inner pages
   const navEl = document.querySelector('nav');
   if (navEl) {
-    const isServicePage = SERVICE_TABS.some(([href]) => href === page);
-    const tabsHtml = isServicePage
-      ? SERVICE_TABS.map(([href, label]) =>
-          `<a href="${href}" class="inner-tab-pill${href === page ? ' active' : ''}">${label}</a>`
-        ).join('')
-      : `<a href="index.html" class="inner-tab-pill">Home</a><a href="founder.html" class="inner-tab-pill${page === 'founder.html' ? ' active' : ''}">Founder</a><a href="faq.html" class="inner-tab-pill${page === 'faq.html' ? ' active' : ''}">FAQ</a><a href="contact.html" class="inner-tab-pill${page === 'contact.html' ? ' active' : ''}">Contact</a>`;
     navEl.insertAdjacentHTML(
       'afterend',
-      `<div class="inner-tab-bar" role="navigation" aria-label="Page navigation">
+      `<div class="inner-tab-bar" role="navigation" aria-label="Back navigation">
         <button type="button" class="inner-back-btn" id="innerBackBtn" aria-label="Go back">← Back</button>
-        ${tabsHtml}
       </div>`
     );
     document.getElementById('innerBackBtn')?.addEventListener('click', () => {
@@ -211,6 +204,28 @@ document.addEventListener('DOMContentLoaded', () => {
       } else {
         window.location.href = 'index.html';
       }
+    });
+  }
+
+  // Inject Live Device-Switch Previewer on Case Study pages (.cs-hero .page-hero-image)
+  const csImgWrap = document.querySelector('.cs-hero .page-hero-image');
+  const csImg = csImgWrap?.querySelector('.hero-showcase-img');
+  if (csImgWrap && csImg) {
+    csImgWrap.classList.add('cs-device-wrap');
+    csImgWrap.insertAdjacentHTML(
+      'afterbegin',
+      `<div class="cs-device-bar" role="group" aria-label="Device preview size">
+        <button type="button" class="cs-device-btn active" data-width="480px">Desktop</button>
+        <button type="button" class="cs-device-btn" data-width="340px">Tablet</button>
+        <button type="button" class="cs-device-btn" data-width="230px">Mobile</button>
+      </div>`
+    );
+    csImgWrap.querySelectorAll('.cs-device-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        csImgWrap.querySelectorAll('.cs-device-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        csImg.style.maxWidth = btn.dataset.width || '480px';
+      });
     });
   }
 
