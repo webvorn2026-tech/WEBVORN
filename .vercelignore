@@ -1,9 +1,12 @@
 .git
+.DS_Store
 .impeccable
 .gemini
 .cursor
 .codex
 .vscode
+archive
+scripts
 *.bak
 _generate_pages.py
 PRODUCT.md
