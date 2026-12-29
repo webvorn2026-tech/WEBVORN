@@ -56,6 +56,13 @@ const FOOTER_HTML = `
               <span>+91 84098 98626</span>
             </a>
           </div>
+          <div class="footer-msme-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2.2" width="16" height="16" style="flex-shrink:0"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+            <div>
+              <strong>Govt. of India MSME Registered</strong>
+              <span>UDYAM-BR-08-0047488 · Ara, Bihar</span>
+            </div>
+          </div>
         </div>
         <div class="footer-socials">
           <a href="https://www.instagram.com/webvorn_solutions/" target="_blank" rel="noopener" class="fsoc fsoc-ig" aria-label="Instagram">
@@ -122,7 +129,7 @@ const FOOTER_HTML = `
     </div>
     <div class="footer-watermark" aria-hidden="true">WEBVORN</div>
     <div class="footer-bottom">
-      <span>© 2026 Webvorn. All rights reserved. · <a href="founder.html" style="color:#FF8533;text-decoration:none;font-weight:600">Meet the Founder</a></span>
+      <span>© 2026 Webvorn Digital Solutions. All rights reserved. · <a href="founder.html" style="color:#FF8533;text-decoration:none;font-weight:600">Meet the Founder</a></span>
       <span>
         <a href="privacy-policy.html">Privacy Policy</a> ·
         <a href="terms-of-service.html">Terms of Service</a> ·

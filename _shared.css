@@ -631,6 +631,18 @@ footer > .container { position: relative; z-index: 1; }
     font-family: var(--font-body); font-size: 13.5px;
     line-height: 1.7; color: var(--gray-light); margin-bottom: 1.2rem; max-width: 290px;
 }
+.footer-msme-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 8px 12px; border-radius: 10px;
+    background: rgba(16, 185, 129, 0.08);
+    border: 1px solid rgba(16, 185, 129, 0.28);
+    margin-bottom: 1.2rem; font-size: 11.5px; line-height: 1.35;
+    color: rgba(255,255,255,0.85);
+}
+.footer-msme-badge strong {
+    display: block; color: #34D399; font-size: 11px;
+    letter-spacing: 0.04em; text-transform: uppercase;
+}
 .footer-contact-chips { display: flex; flex-direction: column; gap: 0.45rem; margin-bottom: 1.3rem; }
 .footer-contact-chip {
     display: inline-flex; align-items: center; gap: 8px;
