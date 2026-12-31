@@ -329,7 +329,7 @@ function toggleFaq(el) {
 
 const faqObserver = new IntersectionObserver((entries) => {
     entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('active'); faqObserver.unobserve(e.target); } });
-}, { threshold: 0.15 });
+}, { threshold: 0.02 });
 document.querySelectorAll('.faq-reveal, .faq-reveal-left, .faq-reveal-right').forEach(el => faqObserver.observe(el));
 
 function animateCounters() {
@@ -346,7 +346,7 @@ function animateCounters() {
 }
 const statsObs = new IntersectionObserver((entries) => {
     entries.forEach(e => { if (e.isIntersecting) { animateCounters(); statsObs.unobserve(e.target); } });
-}, { threshold: 0.5 });
+}, { threshold: 0.02 });
 document.querySelectorAll('.faq-hero-stats').forEach(el => statsObs.observe(el));
 
 const faqCard = document.querySelector('.faq-img-card');

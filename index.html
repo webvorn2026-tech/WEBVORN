@@ -1127,16 +1127,10 @@
             transform: translateY(6px) scale(0.99);
         }
 
-        @media (prefers-reduced-motion: reduce) {
-
-            *,
-            *::before,
-            *::after {
-                animation-duration: 0.01ms !important;
-                animation-iteration-count: 1 !important;
-                transition-duration: 0.01ms !important;
-                scroll-behavior: auto !important;
-            }
+        .mq-inner, .hero-mq-tr, #nyCanvas {
+            -webkit-transform: translateZ(0);
+            transform: translateZ(0);
+            will-change: transform;
         }
 
         body {
@@ -5755,17 +5749,6 @@
             scroll-margin-top: 90px;
         }
 
-        @media (prefers-reduced-motion: reduce) {
-
-            *,
-            *::before,
-            *::after {
-                animation-duration: 0.01ms !important;
-                animation-iteration-count: 1 !important;
-                transition-duration: 0.01ms !important;
-            }
-        }
-
         /* ── STATS IMPACT DASHBOARD ── */
         .stats-dash {
             display: grid;
@@ -7479,7 +7462,7 @@
         fills.forEach(f => f.style.width = '0');
         new IntersectionObserver(entries => {
             entries.forEach(e => { if (e.isIntersecting) { fills.forEach(f => { f.style.width = f.dataset.w + '%' }) } });
-        }, { threshold: .3 }).observe(document.querySelector('.experience'));
+        }, { threshold: .02 }).observe(document.querySelector('.experience'));
 
         /* ── COUNTER on scroll ── */
         const counters = document.querySelectorAll('.counter');
@@ -7493,7 +7476,7 @@
                     });
                 }
             });
-        }, { threshold: .4 }).observe(document.querySelector('.stats-sec'));
+        }, { threshold: .02 }).observe(document.querySelector('.stats-sec'));
 
         /* ── TESTIMONIALS ── */
         const testiData = [
@@ -7879,8 +7862,8 @@
                     }
                 });
             }, {
-                threshold: 0.15,
-                rootMargin: '0px 0px -60px 0px'
+                threshold: 0.02,
+                rootMargin: '0px'
             });
 
             // Hero elements: auto-trigger after loader (not scroll-dependent)
@@ -8367,7 +8350,7 @@
                     requestAnimationFrame(step);
                     obs.unobserve(el);
                 });
-            }, { threshold: 0.4 });
+            }, { threshold: 0.02 });
             vals.forEach(v => obs.observe(v));
         })();
 
@@ -8808,7 +8791,6 @@
                 safeSet('wv_ny_closed', '1');
             });
 
-            if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
             const ctx = canvas.getContext('2d');
             let w = 0, h = 0, dpr = 1;
             const resize = () => {
