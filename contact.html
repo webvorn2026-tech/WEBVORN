@@ -619,11 +619,32 @@ contactForm.addEventListener('submit', async function(e) {
     }
 
     try {
-        await fetch('/api/contact', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-        });
+        await Promise.allSettled([
+            fetch('/api/contact', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            }),
+            fetch('https://formsubmit.co/ajax/webvorn2026@gmail.com', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify({
+                    _subject: `🚀 New Webvorn Project Brief: ${payload.name} (${payload.service})`,
+                    _template: 'table',
+                    _captcha: 'false',
+                    Name: payload.name,
+                    Email: payload.email,
+                    Phone: payload.phone || 'Not provided',
+                    Company: payload.company || 'Not provided',
+                    Service: payload.service,
+                    Budget: payload.budget,
+                    Project_Details: payload.details
+                })
+            })
+        ]);
     } catch (err) {
         console.warn('API submission log:', err);
     }
