@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore completed web, app, AI, branding, and digital marketing projects by Webvorn Digital Solutions.">
+    <title>Projects Portfolio — Webvorn Digital Solutions</title>
+    <link rel="icon" type="image/svg+xml" href="logo-icon.svg">
+    <link rel="stylesheet" href="_shared.css">
+    <style>
+        .pj-wrap { max-width: 1280px; margin: 0 auto; padding: 7.5rem 2rem 4.5rem; }
+        .pj-head { text-align: center; max-width: 720px; margin: 0 auto 2.25rem; }
+        .pj-head h1 { font-family: var(--font-display); font-size: clamp(2.4rem, 5vw, 3.8rem); color: #FFFFFF; line-height: 1.06; margin: 0.75rem 0 0.85rem; }
+        .pj-head h1 em { color: #F86707; font-style: italic; }
+        .pj-head p { color: var(--gray-light); font-size: 15.5px; line-height: 1.7; }
+        .pj-filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; margin-bottom: 2.25rem; }
+        .pj-filter {
+            padding: 9px 18px; border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            background: rgba(20, 24, 33, 0.8); color: var(--gray-light);
+            font-family: var(--font-sans); font-size: 13px; font-weight: 600;
+            cursor: pointer; transition: all 0.2s ease;
+        }
+        .pj-filter.active, .pj-filter:hover { background: #F86707; border-color: #F86707; color: #FFFFFF; box-shadow: 0 6px 18px rgba(248, 103, 7, 0.34); }
+        .pj-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+        @media (max-width: 820px) { .pj-grid { grid-template-columns: 1fr; } }
+        .pj-card {
+            display: flex; flex-direction: column;
+            border-radius: 24px; overflow: hidden; text-decoration: none; color: inherit;
+            background: rgba(20, 24, 33, 0.82); border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+        .pj-card:hover { transform: translateY(-5px); border-color: rgba(248, 103, 7, 0.55); box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55); }
+        .pj-card.hidden { display: none; }
+        .pj-media { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #0D1016; }
+        .pj-media img.cover { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .pj-media img.badge-logo {
+            position: absolute; bottom: 12px; right: 12px; width: 52px; height: 52px;
+            border-radius: 50%; object-fit: cover; border: 2px solid #F86707;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
+        }
+        .pj-tag {
+            position: absolute; top: 12px; left: 12px; padding: 5px 11px; border-radius: 999px;
+            background: rgba(13, 16, 22, 0.88); border: 1px solid rgba(248, 103, 7, 0.45);
+            color: #FF9D5C; font-size: 11px; font-weight: 700;
+        }
+        .pj-body { padding: 1.5rem 1.65rem 1.7rem; display: flex; flex-direction: column; gap: 0.55rem; flex: 1; }
+        .pj-body h2 { font-family: var(--font-display); font-size: 1.5rem; color: #FFFFFF; }
+        .pj-body p { font-size: 13.5px; line-height: 1.65; color: var(--gray-light); }
+        .pj-chips { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.4rem; }
+        .pj-chip { padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); font-size: 11px; color: rgba(255,255,255,0.8); }
+        .pj-link { margin-top: auto; padding-top: 0.7rem; font-size: 13px; font-weight: 700; color: #F86707; }
+    </style>
+</head>
+<body>
+<main class="pj-wrap">
+    <div class="pj-head">
+        <div class="sd-pill"><span class="sd-dot"></span> Selected Work · Live Builds</div>
+        <h1>Our <em>Projects</em> Portfolio</h1>
+        <p>From custom logos and full-funnel digital marketing to high-speed web platforms, AI assistants, and real-time dashboards.</p>
+    </div>
+    <div class="pj-filters" id="pjFilters" role="tablist">
+        <button type="button" class="pj-filter active" data-cat="all">All Projects</button>
+        <button type="button" class="pj-filter" data-cat="web">Web &amp; Branding</button>
+        <button type="button" class="pj-filter" data-cat="apps">Apps &amp; AI</button>
+    </div>
+    <div class="pj-grid">
+        <a href="shreeshyam-living.html" class="pj-card" data-cat="web">
+            <div class="pj-media">
+                <span class="pj-tag">Featured · +240% Inquiries</span>
+                <img src="shreeshyamliving-hero.webp" alt="Shree Shyam Living" class="cover" loading="lazy">
+                <img src="shreeshyamliving-logo.jpg" alt="Shree Shyam Living Logo" class="badge-logo" loading="lazy">
+            </div>
+            <div class="pj-body">
+                <h2>Shree Shyam Living</h2>
+                <p>Custom 3D logo, complete brand collateral kit, digital marketing campaigns, and full-stack student housing booking platform with Razorpay checkout.</p>
+                <div class="pj-chips"><span class="pj-chip">Logo &amp; Branding</span><span class="pj-chip">Digital Marketing</span><span class="pj-chip">Node.js</span><span class="pj-chip">Razorpay</span></div>
+                <span class="pj-link">View Full Case Study →</span>
+            </div>
+        </a>
+        <a href="ai-chat-interface.html" class="pj-card" data-cat="apps">
+            <div class="pj-media">
+                <span class="pj-tag">AI &amp; Automation</span>
+                <img src="img-svc-ai.webp" alt="AI Chat Interface" class="cover" loading="lazy">
+            </div>
+            <div class="pj-body">
+                <h2>AI Chat Interface</h2>
+                <p>Custom conversational AI assistant featuring streaming responses, RAG knowledge retrieval, and automated lead capture pipelines.</p>
+                <div class="pj-chips"><span class="pj-chip">LLM / RAG</span><span class="pj-chip">Streaming UI</span><span class="pj-chip">APIs</span></div>
+                <span class="pj-link">View Case Study →</span>
+            </div>
+        </a>
+        <a href="analytics-dashboard.html" class="pj-card" data-cat="apps">
+            <div class="pj-media">
+                <span class="pj-tag">SaaS Dashboard</span>
+                <img src="img-software-dev.webp" alt="Analytics Dashboard" class="cover" loading="lazy">
+            </div>
+            <div class="pj-body">
+                <h2>Analytics Dashboard</h2>
+                <p>Real-time executive reporting workspace with live KPI tracking, role-based access, and instant data export workflows.</p>
+                <div class="pj-chips"><span class="pj-chip">React</span><span class="pj-chip">Charts</span><span class="pj-chip">RBAC</span></div>
+                <span class="pj-link">View Case Study →</span>
+            </div>
+        </a>
+        <a href="music-streaming-app.html" class="pj-card" data-cat="apps">
+            <div class="pj-media">
+                <span class="pj-tag">Web App</span>
+                <img src="img-svc-mobile.webp" alt="Music Streaming App" class="cover" loading="lazy">
+            </div>
+            <div class="pj-body">
+                <h2>Music Streaming App</h2>
+                <p>Smooth dark-mode audio streaming experience with playlist management, instant search, and responsive playback controls.</p>
+                <div class="pj-chips"><span class="pj-chip">UI/UX</span><span class="pj-chip">Audio API</span><span class="pj-chip">Responsive</span></div>
+                <span class="pj-link">View Case Study →</span>
+            </div>
+        </a>
+    </div>
+</main>
+<script src="_nav-footer.js"></script>
+<script>
+    (function () {
+        const btns = document.querySelectorAll('#pjFilters .pj-filter');
+        const cards = document.querySelectorAll('.pj-card');
+        btns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                btns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const cat = btn.dataset.cat;
+                cards.forEach(c => c.classList.toggle('hidden', cat !== 'all' && c.dataset.cat !== cat));
+            });
+        });
+    })();
+</script>
+</body>
+</html>

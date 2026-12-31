@@ -8,9 +8,9 @@ const NAV_HTML = `
       <img src="webvorn-wordmark.png" alt="Webvorn — Building Digital Impact" class="nav-wordmark-img">
     </a>
     <ul class="nav-links">
-      <li><a href="LANDING.HTML#about" data-nav="about">About</a></li>
+      <li><a href="about.html" data-nav="about">About</a></li>
       <li><a href="LANDING.HTML#services" data-nav="services">Services</a></li>
-      <li><a href="LANDING.HTML#projects" data-nav="projects">Projects</a></li>
+      <li><a href="projects.html" data-nav="projects">Projects</a></li>
       <li><a href="founder.html" data-nav="founder">Founder</a></li>
       <li><a href="faq.html" data-nav="faq">FAQ</a></li>
       <li><a href="contact.html" data-nav="contact">Contact</a></li>
@@ -127,7 +127,9 @@ const FOOTER_HTML = `
         </div>
       </div>
     </div>
-    <div class="footer-watermark" aria-hidden="true">WEBVORN</div>
+    <div class="footer-watermark" aria-hidden="true">
+      <img src="webvorn-wordmark.png" alt="" class="footer-watermark-img" loading="lazy">
+    </div>
     <div class="footer-bottom">
       <span>© 2026 Webvorn Digital Solutions. All rights reserved. · <a href="founder.html" style="color:#FF8533;text-decoration:none;font-weight:600">Meet the Founder</a></span>
       <span>

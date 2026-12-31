@@ -4797,18 +4797,20 @@
         }
 
         .footer-watermark {
-            text-align: center;
-            font-family: var(--font-sans);
-            font-size: clamp(3.5rem, 12vw, 9.5rem);
-            font-weight: 800;
-            letter-spacing: 0.08em;
-            line-height: 0.9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem 0 2rem;
             user-select: none;
             pointer-events: none;
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.07) 0%, rgba(248, 103, 7, 0.03) 65%, transparent 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            margin: 1rem 0 1.5rem;
+        }
+
+        .footer-watermark-img {
+            width: min(560px, 82%);
+            height: auto;
+            display: block;
+            opacity: 0.24;
+            filter: drop-shadow(0 0 28px rgba(248, 103, 7, 0.22));
         }
 
         .footer-bottom {
@@ -5950,11 +5952,6 @@
                 <circle cx="16.5" cy="9.5" r="1.5" fill="currentColor"></circle>
             </svg>
         </div>
-        <a href="#estimator" class="hero-avail-badge">
-            <span class="avail-beacon"><span class="avail-ping"></span></span>
-            <span>Accepting 2 new client projects for Q4</span>
-            <span class="avail-arrow">→</span>
-        </a>
         <h1 class="hero-hl" id="heroScramble" data-text="WE ARE|CREATIVE">WE ARE<br>CREATIVE</h1>
         <div class="hero-rt">
             <p class="hero-sub"><em>We build premium websites, apps and<br>digital products that grow your brand<br>—
@@ -6116,7 +6113,7 @@
                     </a>
                 </div>
                 <div class="about-cta-row">
-                    <a href="founder.html" class="btn btn-secondary">OUR COMPANY <span class="arr">→</span></a>
+                    <a href="about.html" class="btn btn-secondary">OUR COMPANY <span class="arr">→</span></a>
                     <a href="tel:+918409898626" class="call-info" style="text-decoration:none">
                         <div class="call-ico">📞</div>
                         <div>
@@ -6961,7 +6958,7 @@
                         <li>Basic SEO &amp; WhatsApp lead capture</li>
                         <li>1-week rapid delivery</li>
                     </ul>
-                    <a href="contact.html" class="pkg-btn">Choose Launch →</a>
+                    <a href="contact.html?package=launch" class="pkg-btn">Choose Launch →</a>
                 </div>
                 <div class="pkg-card featured">
                     <div class="pkg-tag">Most Popular</div>
@@ -6973,7 +6970,7 @@
                         <li>Payment gateway &amp; local SEO</li>
                         <li>2–3 week founder-led sprint</li>
                     </ul>
-                    <a href="contact.html" class="pkg-btn">Choose Growth →</a>
+                    <a href="contact.html?package=growth" class="pkg-btn">Choose Growth →</a>
                 </div>
                 <div class="pkg-card">
                     <div class="pkg-tag">Full-Stack &amp; AI</div>
@@ -6985,7 +6982,7 @@
                         <li>98+ Core Web Vitals SLA</li>
                         <li>Dedicated post-launch support</li>
                     </ul>
-                    <a href="contact.html" class="pkg-btn">Book Strategy Call →</a>
+                    <a href="contact.html?package=custom" class="pkg-btn">Book Strategy Call →</a>
                 </div>
             </div>
 
@@ -7297,7 +7294,9 @@
                     </div>
                 </div>
             </div>
-            <div class="footer-watermark" aria-hidden="true">WEBVORN</div>
+            <div class="footer-watermark" aria-hidden="true">
+                <img src="webvorn-wordmark.png" alt="" class="footer-watermark-img" loading="lazy">
+            </div>
             <div class="footer-bottom">
                 <span>© 2026 Webvorn Digital Solutions. All rights reserved. · <a href="founder.html"
                         style="color:#FF8533;text-decoration:none;font-weight:600">Meet the Founder</a></span>

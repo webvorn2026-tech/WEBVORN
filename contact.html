@@ -417,6 +417,13 @@
                     YouTube
                 </a>
             </div>
+            <div class="footer-msme-badge" style="margin-top:1.35rem;margin-bottom:0">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2.2" width="16" height="16" style="flex-shrink:0"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+                <div>
+                    <strong>Govt. of India MSME Registered</strong>
+                    <span>UDYAM-BR-08-0047488 · Ara, Bihar</span>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -550,6 +557,20 @@ document.querySelectorAll('.budget-pill').forEach(pill => {
     const params = new URLSearchParams(window.location.search);
     const svc = params.get('service');
     const bdg = params.get('budget');
+    const pkg = params.get('package');
+    const pkgMap = {
+        launch: { budget: 'Under ₹25k', msg: 'Interested in the Launch Starter Sprint (₹19,999): ' },
+        growth: { budget: '₹25k–₹75k', msg: 'Interested in the Growth Suite package (₹44,999): ' },
+        custom: { budget: '₹75k+', msg: 'Interested in the Custom Scale package (₹89,999+): ' }
+    };
+    if (pkg && pkgMap[pkg]) {
+        const msgEl = document.getElementById('fmessage');
+        if (msgEl && !msgEl.value) msgEl.value = pkgMap[pkg].msg;
+        const bInput = document.getElementById('fbudget');
+        if (bInput) bInput.value = pkgMap[pkg].budget;
+        const pillMatch = Array.from(document.querySelectorAll('.budget-pill')).find(p => p.dataset.val.includes('25k') && pkg === 'launch' || p.dataset.val.includes('50k') && pkg === 'growth' || p.dataset.val.includes('1L') && pkg === 'custom');
+        if (pillMatch) pillMatch.click();
+    }
     if (svc) {
         const sel = document.getElementById('fservice');
         if (sel) {
