@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Transparent website, app, AI, branding, and digital marketing pricing from Webvorn Digital Solutions — MSME-registered agency in India.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://webvorn.vercel.app/pricing.html">
+    <meta property="og:title" content="Pricing &amp; Packages — Webvorn Digital Solutions">
+    <meta property="og:description" content="Clear sprint packages starting at ₹19,999 — Launch, Growth Suite, Custom Scale, and Monthly Growth Retainers.">
+    <meta property="og:image" content="https://webvorn.vercel.app/screenshot.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <title>Pricing &amp; Packages — Webvorn Digital Solutions</title>
+    <link rel="icon" type="image/svg+xml" href="logo-icon.svg">
+    <link rel="stylesheet" href="_shared.css">
+    <style>
+        .pr-wrap { max-width: 1280px; margin: 0 auto; padding: 7.5rem 2rem 4.5rem; }
+        .pr-head { text-align: center; max-width: 720px; margin: 0 auto 2.5rem; }
+        .pr-head h1 { font-family: var(--font-display); font-size: clamp(2.4rem, 5vw, 3.8rem); color: #FFFFFF; line-height: 1.06; margin: 0.75rem 0 0.85rem; }
+        .pr-head h1 em { color: #F86707; font-style: italic; }
+        .pr-head p { color: var(--gray-light); font-size: 15.5px; line-height: 1.7; }
+        .pr-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.35rem; margin-bottom: 3.25rem; }
+        @media (max-width: 900px) { .pr-grid { grid-template-columns: 1fr; } }
+        .pr-card {
+            padding: 2rem; border-radius: 24px;
+            background: rgba(20, 24, 33, 0.82); border: 1px solid rgba(255, 255, 255, 0.09);
+            display: flex; flex-direction: column; gap: 0.75rem;
+            transition: transform 0.25s ease, border-color 0.25s ease;
+        }
+        .pr-card:hover { transform: translateY(-4px); border-color: rgba(248, 103, 7, 0.5); }
+        .pr-card.featured {
+            border-color: #F86707;
+            background: linear-gradient(160deg, rgba(248, 103, 7, 0.14), rgba(20, 24, 33, 0.94));
+            box-shadow: 0 22px 56px rgba(248, 103, 7, 0.15);
+        }
+        .pr-tag { font-size: 10.5px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #FF8533; }
+        .pr-name { font-family: var(--font-display); font-size: 1.65rem; font-weight: 800; color: #FFFFFF; }
+        .pr-price { font-family: var(--font-sans); font-size: 2rem; font-weight: 800; color: #FFFFFF; }
+        .pr-price span { font-size: 12.5px; font-weight: 500; color: var(--gray-light); }
+        .pr-list { list-style: none; display: flex; flex-direction: column; gap: 0.55rem; font-size: 13.5px; color: var(--gray-light); margin: 0.5rem 0 1.15rem; }
+        .pr-list li::before { content: '✓ '; color: #F86707; font-weight: 800; }
+        .pr-subhead { text-align: center; margin: 1rem 0 1.75rem; }
+        .pr-subhead h2 { font-family: var(--font-display); font-size: clamp(1.75rem, 3vw, 2.4rem); color: #FFFFFF; }
+        .pr-retainers { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.35rem; margin-bottom: 3rem; }
+        @media (max-width: 760px) { .pr-retainers { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+<main class="pr-wrap">
+    <div class="pr-head">
+        <div class="sd-pill"><span class="sd-dot"></span> Transparent Pricing · MSME Registered</div>
+        <h1>Simple, Clear <em>Packages</em></h1>
+        <p>Fixed sprint pricing with 100% source code ownership, direct founder communication, and zero hidden fees.</p>
+    </div>
+
+    <div class="pr-grid">
+        <div class="pr-card">
+            <div class="pr-tag">Starter Sprint</div>
+            <div class="pr-name">Launch</div>
+            <div class="pr-price">₹19,999 <span>/ project</span></div>
+            <ul class="pr-list">
+                <li>Custom landing page or portfolio</li>
+                <li>Mobile-first responsive UI/UX</li>
+                <li>Basic SEO &amp; WhatsApp lead capture</li>
+                <li>Vercel fast deployment &amp; SSL</li>
+                <li>1-week rapid delivery</li>
+            </ul>
+            <a href="contact.html?package=launch" class="sd-btn-secondary" style="margin-top:auto;justify-content:center">Choose Launch →</a>
+        </div>
+        <div class="pr-card featured">
+            <div class="pr-tag">Most Popular</div>
+            <div class="pr-name">Growth Suite</div>
+            <div class="pr-price">₹44,999 <span>/ project</span></div>
+            <ul class="pr-list">
+                <li>Full multi-page website + CMS/API</li>
+                <li>Custom logo &amp; brand identity kit</li>
+                <li>Razorpay / Stripe payment integration</li>
+                <li>Technical SEO &amp; OpenGraph setup</li>
+                <li>2–3 week founder-led sprint</li>
+            </ul>
+            <a href="contact.html?package=growth" class="sd-btn-primary" style="margin-top:auto;justify-content:center">Choose Growth Suite →</a>
+        </div>
+        <div class="pr-card">
+            <div class="pr-tag">Full-Stack &amp; AI</div>
+            <div class="pr-name">Custom Scale</div>
+            <div class="pr-price">₹89,999+ <span>/ project</span></div>
+            <ul class="pr-list">
+                <li>Custom SaaS, web/mobile app &amp; AI agents</li>
+                <li>Complete branding, collateral &amp; marketing</li>
+                <li>98+ Core Web Vitals &amp; security audit</li>
+                <li>Admin dashboards &amp; analytics</li>
+                <li>Dedicated post-launch support</li>
+            </ul>
+            <a href="contact.html?package=custom" class="sd-btn-secondary" style="margin-top:auto;justify-content:center">Book Strategy Call →</a>
+        </div>
+    </div>
+
+    <div class="pr-subhead">
+        <div class="sd-eyebrow">Ongoing Growth</div>
+        <h2>Monthly Care &amp; Marketing Retainers</h2>
+    </div>
+    <div class="pr-retainers">
+        <div class="pr-card">
+            <div class="pr-tag">Website Care</div>
+            <div class="pr-name">Support &amp; Speed</div>
+            <div class="pr-price">₹4,999 <span>/ month</span></div>
+            <ul class="pr-list">
+                <li>Content updates &amp; minor UI changes</li>
+                <li>Uptime, SSL &amp; speed monitoring</li>
+                <li>Priority WhatsApp founder support</li>
+            </ul>
+            <a href="contact.html?service=Maintenance&budget=Under%20%E2%82%B925k" class="sd-btn-secondary" style="margin-top:auto;justify-content:center">Enquire Now →</a>
+        </div>
+        <div class="pr-card">
+            <div class="pr-tag">Growth Engine</div>
+            <div class="pr-name">SEO &amp; Digital Marketing</div>
+            <div class="pr-price">₹14,999 <span>/ month</span></div>
+            <ul class="pr-list">
+                <li>Local SEO, schema &amp; Google visibility</li>
+                <li>Social creatives &amp; Instagram growth</li>
+                <li>Monthly lead &amp; conversion reporting</li>
+            </ul>
+            <a href="contact.html?service=SEO&budget=Under%20%E2%82%B925k" class="sd-btn-secondary" style="margin-top:auto;justify-content:center">Start Growing →</a>
+        </div>
+    </div>
+
+    <div class="sd-cta">
+        <h2>Need a Custom Quote?</h2>
+        <p>Use our interactive estimator on the homepage or message Abhishek directly on WhatsApp.</p>
+        <div class="sd-actions" style="justify-content:center;margin-bottom:0">
+            <a href="index.html#estimator" class="sd-btn-primary">Open Cost Estimator →</a>
+            <a href="https://wa.me/918409898626?text=Hi%20Abhishek%2C%20I%20would%20like%20a%20custom%20quote%20from%20Webvorn." target="_blank" rel="noopener" class="sd-btn-secondary">WhatsApp Us ↗</a>
+        </div>
+    </div>
+</main>
+<script src="_nav-footer.js"></script>
+</body>
+</html>

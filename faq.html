@@ -267,38 +267,47 @@
 </div>
 
 <div class="faq-page-grid">
+    <div style="max-width:760px;margin:0 auto 1.65rem;display:flex;flex-direction:column;gap:0.85rem">
+      <input type="search" id="faqSearch" placeholder="Search questions (e.g. pricing, timeline, SEO, Razorpay)…" aria-label="Search FAQs" style="width:100%;padding:13px 18px;border-radius:999px;border:1px solid rgba(255,255,255,0.14);background:rgba(20,24,33,0.85);color:#FFFFFF;font-family:var(--font-sans);font-size:14px;outline:none">
+      <div id="faqPageFilters" style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.5rem">
+        <button type="button" class="sd-tab-btn active" data-cat="all" style="padding:7px 15px;border-radius:999px;border:1px solid #F86707;background:#F86707;color:#FFFFFF;font-size:12.5px;font-weight:700;cursor:pointer">All</button>
+        <button type="button" class="sd-tab-btn" data-cat="services" style="padding:7px 15px;border-radius:999px;border:1px solid rgba(255,255,255,0.14);background:rgba(20,24,33,0.8);color:#A8B0BE;font-size:12.5px;font-weight:600;cursor:pointer">Services</button>
+        <button type="button" class="sd-tab-btn" data-cat="timeline" style="padding:7px 15px;border-radius:999px;border:1px solid rgba(255,255,255,0.14);background:rgba(20,24,33,0.8);color:#A8B0BE;font-size:12.5px;font-weight:600;cursor:pointer">Timeline</button>
+        <button type="button" class="sd-tab-btn" data-cat="pricing" style="padding:7px 15px;border-radius:999px;border:1px solid rgba(255,255,255,0.14);background:rgba(20,24,33,0.8);color:#A8B0BE;font-size:12.5px;font-weight:600;cursor:pointer">Pricing &amp; Support</button>
+      </div>
+    </div>
     <div class="faq-list">
-      <div class="faq-item open faq-reveal" style="transition-delay:.05s">
+      <div class="faq-item open faq-reveal" data-cat="services" style="transition-delay:.05s">
         <div class="faq-q" onclick="toggleFaq(this)">What services does Webvorn offer?<span class="faq-toggle">+</span></div>
         <div class="faq-a"><p>We provide full-service digital design and development, including custom website design, web applications, full-stack software development, e-commerce stores, telemedicine portals, travel platforms, UI/UX prototyping, brand identity design, logo design, brochure and presentation design, and technical SEO/growth marketing.</p></div>
       </div>
-      <div class="faq-item faq-reveal" style="transition-delay:.1s">
+      <div class="faq-item faq-reveal" data-cat="timeline" style="transition-delay:.1s">
         <div class="faq-q" onclick="toggleFaq(this)">How long does a typical project take?<span class="faq-toggle">+</span></div>
         <div class="faq-a"><p>Project timelines depend on complexity. A premium landing page or brand identity system typically takes 1–2 weeks. A custom web application, software system, or e-commerce portal takes 4–8 weeks. We provide detailed milestones and weekly progress updates for every engagement.</p></div>
       </div>
-      <div class="faq-item faq-reveal" style="transition-delay:.15s">
+      <div class="faq-item faq-reveal" data-cat="pricing" style="transition-delay:.15s">
         <div class="faq-q" onclick="toggleFaq(this)">What is your pricing model?<span class="faq-toggle">+</span></div>
-        <div class="faq-a"><p>We operate on custom project-based pricing or standard retainer models. Before kicking off, we outline a transparent proposal defining scope and cost. Typically, projects require a 50% advance and 50% upon successful delivery and deployment.</p></div>
+        <div class="faq-a"><p>We operate on transparent package pricing (<a href="pricing.html" style="color:#F86707">starting at ₹19,999</a>) or monthly retainers. Before kicking off, we share a clear proposal defining scope and cost. Typically, projects require a 50% advance and 50% upon delivery and deployment.</p></div>
       </div>
-      <div class="faq-item faq-reveal" style="transition-delay:.2s">
+      <div class="faq-item faq-reveal" data-cat="services" style="transition-delay:.2s">
         <div class="faq-q" onclick="toggleFaq(this)">Do you build mobile-responsive and SEO-friendly sites?<span class="faq-toggle">+</span></div>
         <div class="faq-a"><p>Yes. Every website and application we design is mobile-first and fully responsive across all viewports. We build technical SEO best practices into the core code — ensuring high-speed page loads, semantic markup, and optimal structure for search engine indexing.</p></div>
       </div>
-      <div class="faq-item faq-reveal" style="transition-delay:.25s">
+      <div class="faq-item faq-reveal" data-cat="pricing" style="transition-delay:.25s">
         <div class="faq-q" onclick="toggleFaq(this)">Do you offer ongoing support and updates?<span class="faq-toggle">+</span></div>
         <div class="faq-a"><p>Absolutely. We offer tailored monthly maintenance and support retainers to handle software updates, security audits, content additions, and feature expansions, keeping your platform secure, fast, and up-to-date.</p></div>
       </div>
-      <div class="faq-item faq-reveal" style="transition-delay:.3s">
+      <div class="faq-item faq-reveal" data-cat="services" style="transition-delay:.3s">
         <div class="faq-q" onclick="toggleFaq(this)">Can we integrate third-party APIs and payment processors?<span class="faq-toggle">+</span></div>
         <div class="faq-a"><p>Yes, we have deep experience integrating global payment gateways (like Razorpay, Stripe, and PayPal), CRM systems, telemedicine EHRs, hotel/flight booking APIs, email marketing, and custom AI/LLM integrations into user workflows.</p></div>
       </div>
-      <div class="faq-item faq-reveal" style="transition-delay:.35s">
+      <div class="faq-item faq-reveal" data-cat="services" style="transition-delay:.35s">
         <div class="faq-q" onclick="toggleFaq(this)">What technologies do you work with?<span class="faq-toggle">+</span></div>
         <div class="faq-a"><p>Our core stack includes HTML5, CSS3, JavaScript, React, Next.js, Node.js, Python, and PHP. For databases, we use MongoDB, PostgreSQL, and Firebase. We also work with WordPress, Shopify, and custom CMS solutions depending on project needs.</p></div>
       </div>
-      <div class="faq-item faq-reveal" style="transition-delay:.4s">
+      <div class="faq-item faq-reveal" data-cat="timeline" style="transition-delay:.4s">
         <div class="faq-q" onclick="toggleFaq(this)">Where is Webvorn based and when did it start?<span class="faq-toggle">+</span></div>
-        <div class="faq-a"><p>Webvorn is a premium digital agency founded in 2025 by Abhishek Kumar. We are based in India and serve clients locally and globally, delivering high-fidelity designs and robust engineering for businesses of all scales.</p></div>
+        <div class="faq-a"><p>Webvorn Digital Solutions is a Govt. of India MSME-registered agency (<strong>UDYAM-BR-08-0047488</strong>) founded in 2025 by Abhishek Kumar in Ara, Bhojpur, Bihar, India — serving clients locally and globally.</p></div>
       </div>
     </div>
 </div>
@@ -352,6 +361,35 @@ if (faqCard) {
         faqCard.style.transform = '';
     });
 }
+
+// Live search & category filtering
+(function () {
+    const searchInp = document.getElementById('faqSearch');
+    const filterBtns = document.querySelectorAll('#faqPageFilters button');
+    const items = document.querySelectorAll('.faq-list .faq-item');
+    let activeCat = 'all';
+    const applyFaqFilter = () => {
+        const q = (searchInp?.value || '').toLowerCase().trim();
+        items.forEach(item => {
+            const matchCat = activeCat === 'all' || item.dataset.cat === activeCat;
+            const matchText = !q || item.textContent.toLowerCase().includes(q);
+            item.style.display = (matchCat && matchText) ? '' : 'none';
+        });
+    };
+    searchInp?.addEventListener('input', applyFaqFilter);
+    filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            activeCat = btn.dataset.cat;
+            filterBtns.forEach(b => {
+                const on = b === btn;
+                b.style.background = on ? '#F86707' : 'rgba(20,24,33,0.8)';
+                b.style.borderColor = on ? '#F86707' : 'rgba(255,255,255,0.14)';
+                b.style.color = on ? '#FFFFFF' : '#A8B0BE';
+            });
+            applyFaqFilter();
+        });
+    });
+})();
 </script>
 
 
