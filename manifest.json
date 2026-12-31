@@ -1,0 +1,17 @@
+{
+  "name": "Webvorn Digital Solutions",
+  "short_name": "Webvorn",
+  "description": "MSME-registered digital agency building websites, mobile apps, AI solutions, custom logos, branding, and growth marketing.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0D1016",
+  "theme_color": "#0D1016",
+  "icons": [
+    {
+      "src": "/webvorn-circle.png",
+      "sizes": "256x256",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

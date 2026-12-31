@@ -237,13 +237,114 @@
       margin-bottom: 2px;
       font-size: 13.5px;
     }
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: #FF8533;
-      margin-bottom: 0.5rem;
+    .hero-showcase-img, .cs-brand-card img {
+      cursor: zoom-in;
+      transition: transform 0.3s ease;
     }
+    .cs-brand-card img:hover { transform: scale(1.02); }
+    .cs-lightbox {
+      position: fixed; inset: 0; z-index: 9999;
+      background: rgba(13, 16, 22, 0.92);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      display: none; align-items: center; justify-content: center;
+      padding: 2rem;
+    }
+    .cs-lightbox.open { display: flex; }
+    .cs-lightbox img {
+      max-width: 92vw; max-height: 86vh;
+      border-radius: 16px; border: 1px solid rgba(248, 103, 7, 0.35);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.75);
+      object-fit: contain;
+    }
+    .cs-lightbox-close {
+      position: absolute; top: 20px; right: 24px;
+      width: 40px; height: 40px; border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(20, 24, 33, 0.85); color: #FFFFFF;
+      font-size: 18px; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .cs-lightbox-close:hover { background: #F86707; border-color: #F86707; }
+    .cs-device-head {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem;
+    }
+    .cs-device-tabs {
+      display: inline-flex; gap: 0.45rem; padding: 5px;
+      border-radius: 999px; background: rgba(20, 24, 33, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .cs-device-btn {
+      padding: 8px 16px; border-radius: 999px; border: none;
+      background: transparent; color: var(--gray-light);
+      font-family: var(--font-sans); font-size: 12.5px; font-weight: 700;
+      cursor: pointer; transition: all 0.2s ease;
+    }
+    .cs-device-btn.active, .cs-device-btn:hover {
+      background: #F86707; color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(248, 103, 7, 0.35);
+    }
+    .cs-device-stage {
+      display: flex; justify-content: center;
+      padding: 2rem; border-radius: 26px;
+      background: radial-gradient(circle at 50% 0%, rgba(248, 103, 7, 0.12), rgba(20, 24, 33, 0.72) 72%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .cs-device-frame {
+      width: 100%; max-width: 100%;
+      background: #0D1016;
+      border: 2px solid rgba(255, 255, 255, 0.14);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
+      transition: max-width 0.38s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.35s ease, border-width 0.3s ease;
+    }
+    .cs-device-chrome {
+      display: flex; align-items: center; gap: 8px;
+      padding: 10px 14px;
+      background: rgba(20, 24, 33, 0.96);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .cs-chrome-dot { width: 9px; height: 9px; border-radius: 50%; background: rgba(255,255,255,0.2); }
+    .cs-chrome-url {
+      margin-left: 8px; padding: 3px 12px; border-radius: 999px;
+      background: rgba(13, 16, 22, 0.85); color: rgba(255,255,255,0.68);
+      font-size: 11px; font-family: monospace;
+    }
+    .cs-device-notch {
+      display: none; width: 92px; height: 14px; border-radius: 999px;
+      background: #05070a; margin: 8px auto;
+    }
+    .cs-device-home {
+      display: none; width: 104px; height: 4px; border-radius: 999px;
+      background: rgba(255,255,255,0.28); margin: 10px auto;
+    }
+    .cs-device-screen {
+      width: 100%; overflow: hidden; background: #0D1016;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .cs-device-img {
+      width: 100%; max-width: none; height: auto;
+      object-fit: contain; display: block; cursor: zoom-in;
+      border-radius: 0; border: none; box-shadow: none;
+    }
+    .cs-device-frame[data-view="tablet"] {
+      max-width: 560px; border-radius: 0; border-width: 0;
+      background: transparent; box-shadow: none;
+    }
+    .cs-device-frame[data-view="tablet"] .cs-device-chrome,
+    .cs-device-frame[data-view="tablet"] .cs-device-notch,
+    .cs-device-frame[data-view="tablet"] .cs-device-home { display: none; }
+    .cs-device-frame[data-view="tablet"] .cs-device-screen { background: transparent; }
+    .cs-device-frame[data-view="mobile"] {
+      max-width: 340px; border-radius: 0; border-width: 0;
+      background: transparent; box-shadow: none;
+    }
+    .cs-device-frame[data-view="mobile"] .cs-device-chrome,
+    .cs-device-frame[data-view="mobile"] .cs-device-notch,
+    .cs-device-frame[data-view="mobile"] .cs-device-home { display: none; }
+    .cs-device-frame[data-view="mobile"] .cs-device-screen { background: transparent; }
   </style>
 </head>
 <body>
@@ -276,6 +377,35 @@
     </div>
     <div class="page-hero-image">
       <img src="shreeshyamliving-hero.webp" alt="Shree Shyam Living Platform Showcase" class="hero-showcase-img">
+    </div>
+  </section>
+
+  <section class="cs-section" style="padding-top:0">
+    <div class="cs-device-head">
+      <div>
+        <div style="font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#FF8533;margin-bottom:4px">Responsive Showcase</div>
+        <h2 style="font-family:var(--font-display);font-size:1.65rem;color:#FFFFFF;margin:0">Preview Across Screens</h2>
+      </div>
+      <div class="cs-device-tabs" id="csDeviceTabs" role="tablist" aria-label="Device preview">
+        <button type="button" class="cs-device-btn active" data-view="desktop">Desktop</button>
+        <button type="button" class="cs-device-btn" data-view="tablet">Tablet</button>
+        <button type="button" class="cs-device-btn" data-view="mobile">Mobile</button>
+      </div>
+    </div>
+    <div class="cs-device-stage">
+      <div class="cs-device-frame" id="csDeviceFrame" data-view="desktop">
+        <div class="cs-device-chrome">
+          <span class="cs-chrome-dot" style="background:#f43f5e"></span>
+          <span class="cs-chrome-dot" style="background:#f59e0b"></span>
+          <span class="cs-chrome-dot" style="background:#10b981"></span>
+          <span class="cs-chrome-url">https://shreeshyamliving.com</span>
+        </div>
+        <div class="cs-device-notch"></div>
+        <div class="cs-device-screen">
+          <img src="shreeshyamliving-hero.webp" alt="Shree Shyam Living Responsive Preview" class="cs-device-img">
+        </div>
+        <div class="cs-device-home"></div>
+      </div>
     </div>
   </section>
 
@@ -342,5 +472,49 @@
     </div>
   </section>
 
+  <div class="cs-lightbox" id="csLightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+    <button type="button" class="cs-lightbox-close" id="csLightboxClose" aria-label="Close preview">✕</button>
+    <img src="" alt="Case study preview" id="csLightboxImg">
+  </div>
+  <script>
+    (function () {
+      const lb = document.getElementById('csLightbox');
+      const lbImg = document.getElementById('csLightboxImg');
+      const closeBtn = document.getElementById('csLightboxClose');
+      if (!lb || !lbImg) return;
+      document.querySelectorAll('.hero-showcase-img, .cs-device-img, .cs-brand-card img').forEach(img => {
+        img.addEventListener('click', () => {
+          lbImg.src = img.src;
+          lbImg.alt = img.alt;
+          lb.classList.add('open');
+        });
+      });
+      const closeLb = () => lb.classList.remove('open');
+      closeBtn?.addEventListener('click', closeLb);
+      lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
+
+      const deviceBtns = document.querySelectorAll('#csDeviceTabs .cs-device-btn');
+      const deviceFrame = document.getElementById('csDeviceFrame');
+      const deviceImg = document.querySelector('.cs-device-img');
+      const deviceSources = {
+        desktop: { src: 'shreeshyamliving-hero.webp', alt: 'Shree Shyam Living Desktop Preview' },
+        tablet: { src: 'shreeshyamliving-tablet.png', alt: 'Shree Shyam Living Tablet Preview' },
+        mobile: { src: 'shreeshyamliving-mobile.png', alt: 'Shree Shyam Living Mobile Preview' }
+      };
+      deviceBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const view = btn.dataset.view;
+          deviceBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          if (deviceFrame) deviceFrame.dataset.view = view;
+          if (deviceImg && deviceSources[view]) {
+            deviceImg.src = deviceSources[view].src;
+            deviceImg.alt = deviceSources[view].alt;
+          }
+        });
+      });
+    })();
+  </script>
 </body>
 </html>

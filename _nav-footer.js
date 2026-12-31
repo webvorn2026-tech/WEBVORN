@@ -210,28 +210,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Inject Live Device-Switch Previewer on Case Study pages (.cs-hero .page-hero-image)
-  const csImgWrap = document.querySelector('.cs-hero .page-hero-image');
-  const csImg = csImgWrap?.querySelector('.hero-showcase-img');
-  if (csImgWrap && csImg) {
-    csImgWrap.classList.add('cs-device-wrap');
-    csImgWrap.insertAdjacentHTML(
-      'afterbegin',
-      `<div class="cs-device-bar" role="group" aria-label="Device preview size">
-        <button type="button" class="cs-device-btn active" data-width="480px">Desktop</button>
-        <button type="button" class="cs-device-btn" data-width="340px">Tablet</button>
-        <button type="button" class="cs-device-btn" data-width="230px">Mobile</button>
-      </div>`
-    );
-    csImgWrap.querySelectorAll('.cs-device-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        csImgWrap.querySelectorAll('.cs-device-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        csImg.style.maxWidth = btn.dataset.width || '480px';
-      });
-    });
-  }
-
   // Scroll progress bar
   const scrollBar = document.getElementById('scrollProgress');
   if (scrollBar) {
