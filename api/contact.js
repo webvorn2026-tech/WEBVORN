@@ -69,7 +69,7 @@ export default async function handler(req, res) {
           },
           body: JSON.stringify({
             from: 'Webvorn Leads <onboarding@resend.dev>',
-            to: [process.env.LEAD_TO_EMAIL || 'hello@webvorn.com'],
+            to: [process.env.LEAD_TO_EMAIL || 'webvorn2026@gmail.com'],
             subject: isNewsletter
               ? `New Webvorn Newsletter Subscriber: ${leadData.email}`
               : `New Webvorn Project Brief: ${leadData.name} (${leadData.service})`,

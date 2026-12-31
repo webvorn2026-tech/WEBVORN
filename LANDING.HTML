@@ -53,7 +53,7 @@
       "image": "https://webvorn.vercel.app/screenshot.png",
       "description": "MSME-registered digital agency (UDYAM-BR-08-0047488) building high-speed websites, mobile apps, AI solutions, custom logos, branding, and digital marketing.",
       "telephone": "+91-8409898626",
-      "email": "hello@webvorn.com",
+      "email": "webvorn2026@gmail.com",
       "priceRange": "$$",
       "address": {
         "@type": "PostalAddress",
@@ -4331,6 +4331,98 @@
             box-shadow: 0 8px 20px rgba(248, 103, 7, 0.35);
         }
 
+        /* ── GLOBAL VISUAL POLISH SUITE ── */
+        ::selection {
+            background: rgba(248, 103, 7, 0.38);
+            color: #FFFFFF;
+        }
+        ::-webkit-scrollbar { width: 9px; height: 9px; }
+        ::-webkit-scrollbar-track { background: #0D1016; }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #F86707, #C24B00);
+            border-radius: 999px;
+            border: 2px solid #0D1016;
+        }
+        ::-webkit-scrollbar-thumb:hover { background: #FF8533; }
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 9985;
+            opacity: 0.028;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        }
+        section.sec { position: relative; }
+        section.sec::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(820px, 84%);
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(248, 103, 7, 0.48), transparent);
+            pointer-events: none;
+        }
+        @property --wv-angle {
+            syntax: '<angle>';
+            initial-value: 0deg;
+            inherits: false;
+        }
+        @keyframes wvBorderSpin {
+            to { --wv-angle: 360deg; }
+        }
+        .proj-card.proj-featured, .pkg-card.featured {
+            border: 1.5px solid transparent !important;
+            background-image:
+                linear-gradient(#141821, #141821),
+                conic-gradient(from var(--wv-angle), rgba(248, 103, 7, 0.16), #F86707, #FFB347, rgba(248, 103, 7, 0.16)) !important;
+            background-origin: border-box !important;
+            background-clip: padding-box, border-box !important;
+            animation: wvBorderSpin 6s linear infinite;
+        }
+        .proj-card .proj-cover-img, .svc-card .svc-img-pic {
+            transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .proj-card:hover .proj-cover-img, .svc-card:hover .svc-img-pic {
+            transform: scale(1.06);
+        }
+        .wv-scroll-top {
+            position: fixed;
+            bottom: 94px;
+            right: 24px;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(13, 16, 22, 0.9);
+            border: none;
+            color: #FFFFFF;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9988;
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            transform: translateY(12px) scale(0.92);
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+        .wv-scroll-top.show {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            pointer-events: auto;
+        }
+        .wv-scroll-top svg {
+            position: absolute;
+            inset: 0;
+            transform: rotate(-90deg);
+        }
+        @media (max-width: 640px) {
+            .wv-scroll-top { bottom: 82px; right: 16px; width: 40px; height: 40px; }
+        }
+
         /* ── FOOTER ── */
         footer {
             position: relative;
@@ -5853,6 +5945,7 @@
                 <img src="webvorn-wordmark.png" alt="Webvorn — Building Digital Impact" class="nav-wordmark-img">
             </a>
             <ul class="nav-links">
+                <li><a href="index.html" class="nav-active">Home</a></li>
                 <li><a href="#about">About</a></li>
                 <li><a href="#services">Services</a></li>
                 <li><a href="#projects">Projects</a></li>
@@ -7186,14 +7279,14 @@
                             solutions
                             that help your business grow from idea to launch.</p>
                         <div class="footer-contact-chips">
-                            <a href="mailto:hello@webvorn.com" class="footer-contact-chip">
+                            <a href="mailto:webvorn2026@gmail.com" class="footer-contact-chip">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14"
                                     height="14">
                                     <path
                                         d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
                                     <polyline points="22,6 12,13 2,6" />
                                 </svg>
-                                <span>hello@webvorn.com</span>
+                                <span>webvorn2026@gmail.com</span>
                             </a>
                             <a href="tel:+918409898626" class="footer-contact-chip">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14"
@@ -8395,12 +8488,12 @@
                 toast.classList.add('show');
                 setTimeout(() => toast.classList.remove('show'), 2600);
             };
-            document.querySelectorAll('a[href^="mailto:hello@webvorn.com"]').forEach(a => {
+            document.querySelectorAll('a[href^="mailto:webvorn2026@gmail.com"]').forEach(a => {
                 a.addEventListener('click', () => {
                     if (navigator.clipboard) {
-                        navigator.clipboard.writeText('hello@webvorn.com').catch(() => { });
+                        navigator.clipboard.writeText('webvorn2026@gmail.com').catch(() => { });
                     }
-                    showWvToast('Email copied: hello@webvorn.com ✓');
+                    showWvToast('Email copied: webvorn2026@gmail.com ✓');
                 });
             });
 
@@ -8808,6 +8901,30 @@
                 requestAnimationFrame(tick);
             };
             tick();
+        })();
+    </script>
+    <button type="button" class="wv-scroll-top" id="wvScrollTop" aria-label="Scroll back to top" title="Back to top">
+        <svg viewBox="0 0 44 44" width="100%" height="100%" aria-hidden="true">
+            <circle cx="22" cy="22" r="19" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="2.5"></circle>
+            <circle id="wvScrollRing" cx="22" cy="22" r="19" fill="none" stroke="#F86707" stroke-width="2.5" stroke-dasharray="119.38" stroke-dashoffset="119.38" stroke-linecap="round"></circle>
+        </svg>
+        <span style="position:relative;font-size:15px;font-weight:800;line-height:1">↑</span>
+    </button>
+    <script>
+        (function () {
+            const btn = document.getElementById('wvScrollTop');
+            const ring = document.getElementById('wvScrollRing');
+            if (!btn || !ring) return;
+            const C = 119.38;
+            const update = () => {
+                const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+                const p = Math.min(1, Math.max(0, window.scrollY / max));
+                ring.style.strokeDashoffset = (C * (1 - p)).toFixed(2);
+                btn.classList.toggle('show', window.scrollY > 420);
+            };
+            window.addEventListener('scroll', update, { passive: true });
+            update();
+            btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
         })();
     </script>
 </body>
