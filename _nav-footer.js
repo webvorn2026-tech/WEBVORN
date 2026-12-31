@@ -4,8 +4,8 @@ const NAV_HTML = `
 <nav>
   <div class="nav-pill">
     <a href="LANDING.HTML" class="nav-logo">
-      <img src="webvorn-circle.png" alt="Webvorn" class="nav-logo-icon">
-      <img src="webvorn-wordmark.png" alt="Webvorn — Building Digital Impact" class="nav-wordmark-img">
+      <img src="assets/img/webvorn-circle.png" alt="Webvorn" class="nav-logo-icon">
+      <img src="assets/img/webvorn-wordmark.png" alt="Webvorn — Building Digital Impact" class="nav-wordmark-img">
     </a>
     <ul class="nav-links">
       <li><a href="index.html" data-nav="home">Home</a></li>
@@ -43,8 +43,8 @@ const FOOTER_HTML = `
       <div class="footer-brand-card">
         <div>
           <a href="index.html" class="footer-logo-row" aria-label="Webvorn Home">
-            <img src="webvorn-circle.png" alt="Webvorn" class="footer-logo-icon">
-            <img src="webvorn-wordmark.png" alt="Webvorn — Building Digital Impact" class="footer-wordmark-img">
+            <img src="assets/img/webvorn-circle.png" alt="Webvorn" class="footer-logo-icon">
+            <img src="assets/img/webvorn-wordmark.png" alt="Webvorn — Building Digital Impact" class="footer-wordmark-img">
           </a>
           <p class="footer-desc">We build premium digital products — websites, mobile apps and AI solutions that help your business grow from idea to launch.</p>
           <div class="footer-contact-chips">
@@ -129,7 +129,7 @@ const FOOTER_HTML = `
       </div>
     </div>
     <div class="footer-watermark" aria-hidden="true">
-      <img src="webvorn-wordmark.png" alt="" class="footer-watermark-img" loading="lazy">
+      <img src="assets/img/webvorn-wordmark.png" alt="" class="footer-watermark-img" loading="lazy">
     </div>
     <div class="footer-bottom">
       <span>© 2026 Webvorn Digital Solutions. All rights reserved. · <a href="founder.html" style="color:#FF8533;text-decoration:none;font-weight:600">Meet the Founder</a></span>

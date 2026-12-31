@@ -31,11 +31,11 @@
     },
     {
       "source": "/webvorn-wordmark.png",
-      "destination": "/assets/logo/webvorn-wordmark.png"
+      "destination": "/assets/img/webvorn-wordmark.png"
     },
     {
       "source": "/webvorn-circle.png",
-      "destination": "/assets/logo/webvorn-circle.png"
+      "destination": "/assets/img/webvorn-circle.png"
     },
     {
       "source": "/screenshot.png",
