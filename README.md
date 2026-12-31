@@ -6,8 +6,8 @@
 
 **MSME-Registered Digital Agency** crafting high-speed websites, custom software, AI solutions, logos, brand identities, and digital marketing.
 
-[![Live Website](https://img.shields.io/badge/Live%20Site-webvorn.vercel.app-F86707?style=for-the-badge&logo=vercel&logoColor=white)](https://webvorn.vercel.app)
-[![MSME Registered](https://img.shields.io/badge/MSME%20Registered-UDYAM--BR--08--0047488-10B981?style=for-the-badge)](https://webvorn.vercel.app/about.html)
+[![Live Website](https://img.shields.io/badge/Live%20Site-webvorn-digital-solution.vercel.app-F86707?style=for-the-badge&logo=vercel&logoColor=white)](https://webvorn-digital-solution.vercel.app)
+[![MSME Registered](https://img.shields.io/badge/MSME%20Registered-UDYAM--BR--08--0047488-10B981?style=for-the-badge)](https://webvorn-digital-solution.vercel.app/about.html)
 [![Instagram](https://img.shields.io/badge/Instagram-@webvorn__solutions-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/webvorn_solutions/)
 [![Email](https://img.shields.io/badge/Email-webvorn2026%40gmail.com-0D1016?style=for-the-badge&logo=gmail&logoColor=white)](mailto:webvorn2026@gmail.com)
 
@@ -113,7 +113,7 @@ npx vercel --prod
 
 ## 📬 Connect With Webvorn
 
-- **Website:** [https://webvorn.vercel.app](https://webvorn.vercel.app)
+- **Website:** [https://webvorn-digital-solution.vercel.app](https://webvorn-digital-solution.vercel.app)
 - **Email:** [webvorn2026@gmail.com](mailto:webvorn2026@gmail.com)
 - **Phone / WhatsApp:** [+91 84098 98626](https://wa.me/918409898626)
 - **Instagram:** [@webvorn_solutions](https://www.instagram.com/webvorn_solutions/)

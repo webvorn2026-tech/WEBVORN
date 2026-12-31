@@ -312,7 +312,7 @@ document.addEventListener('DOMContentLoaded', () => {
       btn.disabled = true;
       btn.textContent = 'Joining...';
       const apiUrl = (location.protocol === 'file:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')
-        ? 'https://webvorn.vercel.app/api/contact'
+        ? 'https://webvorn-digital-solution.vercel.app/api/contact'
         : '/api/contact';
       try {
         const res = await fetch(apiUrl, {
