@@ -8,82 +8,126 @@
     <link rel="icon" type="image/svg+xml" href="assets/img/logo-icon.svg">
     <link rel="stylesheet" href="_shared.css">
     <style>
-        .ad-wrap { max-width: 1280px; margin: 0 auto; padding: 2.25rem 1.5rem 4rem; }
+        body { position: relative; overflow-x: hidden; background: #0D1016; }
+        .ad-bg-grid {
+            position: fixed; inset: 0; pointer-events: none; z-index: 0;
+            background-image:
+                linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 44px 44px;
+            mask-image: radial-gradient(ellipse at 50% 15%, #000 35%, transparent 80%);
+            -webkit-mask-image: radial-gradient(ellipse at 50% 15%, #000 35%, transparent 80%);
+        }
+        .ad-orb {
+            position: fixed; width: 480px; height: 480px; border-radius: 50%;
+            filter: blur(120px); opacity: 0.16; pointer-events: none; z-index: 0;
+        }
+        .ad-orb-1 { top: -160px; right: -120px; background: #F86707; }
+        .ad-orb-2 { bottom: -180px; left: -140px; background: #FFB347; }
+
+        .ad-wrap { position: relative; z-index: 1; max-width: 1320px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
         .ad-top {
             display: flex; align-items: center; justify-content: space-between;
-            flex-wrap: wrap; gap: 1rem; padding-bottom: 1.5rem;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08); margin-bottom: 2rem;
+            flex-wrap: wrap; gap: 1rem; padding: 1rem 1.35rem; margin-bottom: 1.75rem;
+            border-radius: 20px; background: rgba(20,24,33,0.78);
+            border: 1px solid rgba(255,255,255,0.09); backdrop-filter: blur(18px);
+            box-shadow: 0 18px 46px rgba(0,0,0,0.42);
         }
         .ad-brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
-        .ad-brand img.circle { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; }
-        .ad-brand img.word { height: 28px; width: auto; }
-        .ad-badge {
-            display: inline-flex; align-items: center; gap: 6px;
+        .ad-brand img.circle { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 16px rgba(248,103,7,0.35); }
+        .ad-brand img.word { height: 26px; width: auto; }
+        .ad-status-pill {
+            display: inline-flex; align-items: center; gap: 7px;
             padding: 5px 12px; border-radius: 999px;
-            background: rgba(248, 103, 7, 0.14); border: 1px solid rgba(248, 103, 7, 0.4);
-            color: #FF9D5C; font-size: 11px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
+            background: rgba(16,185,129,0.12); border: 1px solid rgba(16,185,129,0.36);
+            color: #34D399; font-size: 11px; font-weight: 700; letter-spacing: 0.06em;
         }
-        .ad-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+        .ad-status-dot { width: 7px; height: 7px; border-radius: 50%; background: #10B981; box-shadow: 0 0 8px #10B981; }
+        .ad-clock { font-family: monospace; font-size: 12px; color: rgba(255,255,255,0.7); padding: 6px 12px; border-radius: 999px; background: rgba(13,16,22,0.8); border: 1px solid rgba(255,255,255,0.08); }
+        .ad-actions { display: flex; flex-wrap: wrap; gap: 0.55rem; align-items: center; }
         .ad-btn {
-            padding: 9px 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.14);
-            background: rgba(20,24,33,0.85); color: #FFFFFF; font-family: var(--font-sans);
+            padding: 9px 15px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.14);
+            background: rgba(13,16,22,0.85); color: #FFFFFF; font-family: var(--font-sans);
             font-size: 12.5px; font-weight: 600; cursor: pointer; text-decoration: none;
             transition: all 0.2s ease; display: inline-flex; align-items: center; gap: 6px;
         }
-        .ad-btn:hover { border-color: #F86707; background: rgba(248,103,7,0.14); }
+        .ad-btn:hover { border-color: #F86707; background: rgba(248,103,7,0.14); transform: translateY(-1px); }
         .ad-btn.primary {
             background: linear-gradient(135deg, #F86707, #FF8533); border-color: #F86707;
-            box-shadow: 0 8px 20px rgba(248,103,7,0.3);
+            box-shadow: 0 8px 22px rgba(248,103,7,0.34);
         }
-        .ad-kpis {
-            display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 1.75rem;
-        }
+        .ad-btn.danger:hover { border-color: #f43f5e; background: rgba(244,63,94,0.16); color: #fda4af; }
+
+        .ad-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 1.75rem; }
         @media (max-width: 900px) { .ad-kpis { grid-template-columns: repeat(2, 1fr); } }
         @media (max-width: 520px) { .ad-kpis { grid-template-columns: 1fr; } }
         .ad-kpi {
-            padding: 1.35rem 1.5rem; border-radius: 18px;
-            background: rgba(20, 24, 33, 0.82); border: 1px solid rgba(255,255,255,0.08);
+            position: relative; overflow: hidden; padding: 1.4rem 1.5rem; border-radius: 20px;
+            background: linear-gradient(145deg, rgba(20,24,33,0.9), rgba(13,16,22,0.94));
+            border: 1px solid rgba(255,255,255,0.08);
+            transition: transform 0.25s ease, border-color 0.25s ease;
         }
-        .ad-kpi-val { font-family: var(--font-display); font-size: 2rem; font-weight: 900; color: #F86707; line-height: 1.1; }
-        .ad-kpi-lbl { font-size: 12px; color: var(--gray-light); margin-top: 4px; }
-        .ad-grid { display: grid; grid-template-columns: 1.4fr 0.6fr; gap: 1.5rem; align-items: start; }
+        .ad-kpi::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2.5px;
+            background: linear-gradient(90deg, #F86707, #FFB347, transparent);
+        }
+        .ad-kpi:hover { transform: translateY(-3px); border-color: rgba(248,103,7,0.42); }
+        .ad-kpi-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.45rem; }
+        .ad-kpi-lbl { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gray-light); }
+        .ad-kpi-ico { font-size: 1.15rem; }
+        .ad-kpi-val { font-family: var(--font-display); font-size: 2.25rem; font-weight: 900; color: #FFFFFF; line-height: 1.05; }
+        .ad-kpi-val.accent { color: #F86707; }
+
+        .ad-grid { display: grid; grid-template-columns: 1.42fr 0.58fr; gap: 1.4rem; align-items: start; }
         @media (max-width: 1024px) { .ad-grid { grid-template-columns: 1fr; } }
         .ad-panel {
-            padding: 1.65rem; border-radius: 22px;
-            background: rgba(20, 24, 33, 0.84); border: 1px solid rgba(255,255,255,0.08);
+            padding: 1.7rem; border-radius: 24px;
+            background: rgba(20,24,33,0.82); border: 1px solid rgba(255,255,255,0.09);
+            backdrop-filter: blur(14px);
+            box-shadow: 0 22px 60px rgba(0,0,0,0.45);
         }
-        .ad-panel h2 { font-family: var(--font-display); font-size: 1.45rem; color: #FFFFFF; margin-bottom: 0.35rem; }
+        .ad-panel h2 { font-family: var(--font-display); font-size: 1.5rem; color: #FFFFFF; margin-bottom: 0.3rem; }
         .ad-panel-sub { font-size: 12.5px; color: var(--gray-light); margin-bottom: 1.2rem; }
-        .ad-toolbar { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-bottom: 1.15rem; }
+        .ad-toolbar { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1.2rem; }
         .ad-search {
-            flex: 1; min-width: 200px; padding: 10px 15px; border-radius: 999px;
-            border: 1px solid rgba(255,255,255,0.14); background: rgba(13,16,22,0.85);
+            flex: 1; min-width: 210px; padding: 10px 16px; border-radius: 999px;
+            border: 1px solid rgba(255,255,255,0.14); background: rgba(13,16,22,0.88);
             color: #FFFFFF; font-family: var(--font-sans); font-size: 13px; outline: none;
         }
-        .ad-search:focus { border-color: #F86707; }
+        .ad-search:focus { border-color: #F86707; box-shadow: 0 0 0 3px rgba(248,103,7,0.14); }
         .ad-filter {
             padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.12);
             background: rgba(255,255,255,0.03); color: var(--gray-light);
-            font-size: 12px; font-weight: 600; cursor: pointer;
+            font-size: 12px; font-weight: 700; cursor: pointer; transition: all 0.2s ease;
         }
-        .ad-filter.active { background: #F86707; border-color: #F86707; color: #FFFFFF; }
-        .ad-lead-list { display: flex; flex-direction: column; gap: 0.9rem; }
+        .ad-filter.active { background: #F86707; border-color: #F86707; color: #FFFFFF; box-shadow: 0 4px 14px rgba(248,103,7,0.3); }
+
+        .ad-lead-list { display: flex; flex-direction: column; gap: 0.95rem; }
         .ad-lead {
-            padding: 1.15rem 1.25rem; border-radius: 16px;
-            background: rgba(13, 16, 22, 0.85); border: 1px solid rgba(255,255,255,0.08);
-            display: flex; flex-direction: column; gap: 0.55rem;
+            padding: 1.25rem 1.35rem; border-radius: 18px;
+            background: linear-gradient(150deg, rgba(13,16,22,0.92), rgba(20,24,33,0.72));
+            border: 1px solid rgba(255,255,255,0.08);
+            display: flex; flex-direction: column; gap: 0.6rem;
+            transition: border-color 0.2s ease, transform 0.2s ease;
         }
+        .ad-lead:hover { border-color: rgba(248,103,7,0.42); transform: translateY(-2px); }
         .ad-lead-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
-        .ad-lead-name { font-weight: 700; font-size: 14.5px; color: #FFFFFF; }
+        .ad-lead-name { font-weight: 700; font-size: 15px; color: #FFFFFF; }
+        .ad-lead-badges { display: flex; gap: 0.45rem; flex-wrap: wrap; align-items: center; }
         .ad-lead-type {
-            font-size: 10.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+            font-size: 10px; font-weight: 800; padding: 4px 10px; border-radius: 999px;
             text-transform: uppercase; letter-spacing: 0.08em;
             background: rgba(248,103,7,0.16); color: #FF9D5C; border: 1px solid rgba(248,103,7,0.35);
         }
         .ad-lead-type.news { background: rgba(16,185,129,0.14); color: #34D399; border-color: rgba(16,185,129,0.35); }
-        .ad-lead-meta { font-size: 12.5px; color: var(--gray-light); display: flex; flex-wrap: wrap; gap: 0.5rem 1.1rem; }
-        .ad-lead-msg { font-size: 13px; color: rgba(255,255,255,0.86); line-height: 1.55; padding: 0.65rem 0.85rem; border-radius: 10px; background: rgba(255,255,255,0.03); }
-        .ad-lead-foot { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; padding-top: 0.35rem; }
+        .ad-status-sel {
+            padding: 3px 9px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.18);
+            background: #141821; color: #FFFFFF; font-size: 11px; font-weight: 600; cursor: pointer; outline: none;
+        }
+        .ad-lead-meta { font-size: 12.5px; color: var(--gray-light); display: flex; flex-wrap: wrap; gap: 0.45rem 1.1rem; }
+        .ad-lead-msg { font-size: 13px; color: rgba(255,255,255,0.88); line-height: 1.6; padding: 0.7rem 0.9rem; border-radius: 12px; background: rgba(255,255,255,0.03); border-left: 2px solid #F86707; }
+        .ad-lead-foot { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; padding-top: 0.3rem; }
+
         .ad-company-row {
             padding: 0.8rem 0; border-bottom: 1px solid rgba(255,255,255,0.07);
             display: flex; justify-content: space-between; align-items: flex-start; gap: 0.75rem; font-size: 13px;
@@ -92,34 +136,67 @@
         .ad-company-lbl { color: var(--gray-light); font-size: 11.5px; }
         .ad-company-val { color: #FFFFFF; font-weight: 600; text-align: right; word-break: break-word; }
         .ad-company-val a { color: #FF9D5C; text-decoration: none; }
+
         .ad-gate {
-            max-width: 440px; margin: 12vh auto; padding: 2.2rem 1.8rem; border-radius: 24px;
-            background: rgba(20,24,33,0.92); border: 1px solid rgba(248,103,7,0.35);
-            box-shadow: 0 28px 70px rgba(0,0,0,0.65); text-align: center;
+            position: relative; z-index: 2; max-width: 450px; margin: 11vh auto;
+            padding: 2.5rem 2rem; border-radius: 28px;
+            background: rgba(20,24,33,0.9); border: 1px solid rgba(248,103,7,0.38);
+            backdrop-filter: blur(22px);
+            box-shadow: 0 32px 90px rgba(0,0,0,0.7), 0 0 60px rgba(248,103,7,0.16);
+            text-align: center;
         }
         .ad-gate input {
-            width: 100%; padding: 12px 16px; border-radius: 12px; margin: 1rem 0 0.85rem;
-            border: 1px solid rgba(255,255,255,0.16); background: rgba(13,16,22,0.9);
+            width: 100%; padding: 13px 16px; border-radius: 14px; margin: 1.1rem 0 0.85rem;
+            border: 1px solid rgba(255,255,255,0.16); background: rgba(13,16,22,0.92);
             color: #FFFFFF; font-size: 14px; outline: none;
         }
-        .ad-note {
-            margin-top: 1rem; padding: 0.8rem 1rem; border-radius: 12px;
-            background: rgba(248,103,7,0.09); border: 1px solid rgba(248,103,7,0.25);
-            font-size: 12px; line-height: 1.55; color: rgba(255,255,255,0.78);
+        .ad-gate input:focus { border-color: #F86707; box-shadow: 0 0 0 3px rgba(248,103,7,0.16); }
+
+        .ad-modal-bg {
+            position: fixed; inset: 0; z-index: 9999; display: none; align-items: center; justify-content: center;
+            padding: 1rem; background: rgba(13,16,22,0.85); backdrop-filter: blur(10px);
         }
-        .ad-empty { text-align: center; padding: 2.5rem 1rem; color: var(--gray-light); font-size: 13.5px; }
+        .ad-modal-bg.open { display: flex; }
+        .ad-modal {
+            width: 100%; max-width: 480px; padding: 1.85rem; border-radius: 24px;
+            background: #141821; border: 1px solid rgba(248,103,7,0.38);
+            box-shadow: 0 28px 80px rgba(0,0,0,0.75);
+        }
+        .ad-modal h3 { font-family: var(--font-display); font-size: 1.45rem; color: #FFFFFF; margin-bottom: 1rem; }
+        .ad-modal input, .ad-modal select, .ad-modal textarea {
+            width: 100%; padding: 10px 14px; border-radius: 12px; margin-bottom: 0.75rem;
+            border: 1px solid rgba(255,255,255,0.14); background: #0D1016;
+            color: #FFFFFF; font-family: var(--font-sans); font-size: 13px; outline: none;
+        }
+        .ad-note {
+            margin-top: 1.15rem; padding: 0.9rem 1.05rem; border-radius: 14px;
+            background: rgba(248,103,7,0.09); border: 1px solid rgba(248,103,7,0.25);
+            font-size: 12px; line-height: 1.6; color: rgba(255,255,255,0.8);
+        }
+        .ad-empty { text-align: center; padding: 2.8rem 1rem; color: var(--gray-light); font-size: 13.5px; }
+        .ad-toast {
+            position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(16px);
+            padding: 10px 18px; border-radius: 999px; background: #141821;
+            border: 1px solid rgba(16,185,129,0.5); color: #34D399; font-size: 12.5px; font-weight: 700;
+            opacity: 0; pointer-events: none; transition: all 0.25s ease; z-index: 10000;
+        }
+        .ad-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
     </style>
 </head>
 <body>
+<div class="ad-bg-grid" aria-hidden="true"></div>
+<div class="ad-orb ad-orb-1" aria-hidden="true"></div>
+<div class="ad-orb ad-orb-2" aria-hidden="true"></div>
 
 <div class="ad-gate" id="adGate">
-    <img src="assets/img/webvorn-circle.png" alt="Webvorn" style="width:60px;height:60px;border-radius:50%;margin-bottom:0.85rem">
-    <h1 style="font-family:var(--font-display);font-size:1.75rem;color:#FFFFFF;margin-bottom:0.35rem">Admin Console</h1>
-    <p style="font-size:13px;color:var(--gray-light)">Enter your <code>ADMIN_PASSWORD</code> from Vercel to sync live server leads, or open local records.</p>
-    <input type="password" id="adminKeyInput" placeholder="Admin Password (optional for local view)">
+    <img src="assets/img/webvorn-circle.png" alt="Webvorn" style="width:68px;height:68px;border-radius:50%;margin-bottom:0.9rem;box-shadow:0 0 32px rgba(248,103,7,0.42)">
+    <div style="font-size:10.5px;font-weight:800;letter-spacing:0.18em;text-transform:uppercase;color:#FF9D5C;margin-bottom:0.4rem">Webvorn Command Center</div>
+    <h1 style="font-family:var(--font-display);font-size:1.9rem;color:#FFFFFF;margin-bottom:0.45rem">Admin Console</h1>
+    <p style="font-size:13px;color:var(--gray-light);line-height:1.6">Sign in with your <code>ADMIN_PASSWORD</code> to view live server leads, or open browser-saved submissions.</p>
+    <input type="password" id="adminKeyInput" placeholder="Enter Admin Password">
     <div id="gateMsg" style="font-size:12px;color:#FF8533;margin-bottom:0.75rem;min-height:16px"></div>
-    <button type="button" class="ad-btn primary" id="unlockLiveBtn" style="width:100%;justify-content:center;margin-bottom:0.55rem">Unlock Live Leads →</button>
-    <button type="button" class="ad-btn" id="openLocalBtn" style="width:100%;justify-content:center">View Browser-Saved Leads</button>
+    <button type="button" class="ad-btn primary" id="unlockLiveBtn" style="width:100%;justify-content:center;margin-bottom:0.6rem;padding:12px">Unlock Live Leads →</button>
+    <button type="button" class="ad-btn" id="openLocalBtn" style="width:100%;justify-content:center;padding:11px">View Browser-Saved Leads</button>
 </div>
 
 <main class="ad-wrap" id="adMain" style="display:none">
@@ -127,30 +204,32 @@
         <a href="index.html" class="ad-brand">
             <img src="assets/img/webvorn-circle.png" alt="Webvorn" class="circle">
             <img src="assets/img/webvorn-wordmark.png" alt="Webvorn Digital Solutions" class="word">
-            <span class="ad-badge">Admin Panel</span>
+            <span class="ad-status-pill"><span class="ad-status-dot"></span> Online</span>
         </a>
         <div class="ad-actions">
+            <span class="ad-clock" id="adClock">IST --:--:--</span>
+            <button type="button" class="ad-btn primary" id="openAddModalBtn">+ Add Lead</button>
             <button type="button" class="ad-btn" id="refreshBtn">↻ Refresh</button>
-            <button type="button" class="ad-btn" id="exportCsvBtn">↓ Export CSV</button>
-            <a href="index.html" class="ad-btn">← Main Site</a>
-            <button type="button" class="ad-btn" id="lockBtn">Lock</button>
+            <button type="button" class="ad-btn" id="exportCsvBtn">↓ CSV</button>
+            <a href="index.html" class="ad-btn">← Site</a>
+            <button type="button" class="ad-btn danger" id="lockBtn">Lock</button>
         </div>
     </header>
 
     <div class="ad-kpis">
-        <div class="ad-kpi"><div class="ad-kpi-val" id="kpiTotal">0</div><div class="ad-kpi-lbl">Total Submissions</div></div>
-        <div class="ad-kpi"><div class="ad-kpi-val" id="kpiBriefs">0</div><div class="ad-kpi-lbl">Project Briefs</div></div>
-        <div class="ad-kpi"><div class="ad-kpi-val" id="kpiNews">0</div><div class="ad-kpi-lbl">Newsletter Subscribers</div></div>
-        <div class="ad-kpi"><div class="ad-kpi-val" id="kpiToday">0</div><div class="ad-kpi-lbl">Received Today</div></div>
+        <div class="ad-kpi"><div class="ad-kpi-top"><span class="ad-kpi-lbl">Total Leads</span><span class="ad-kpi-ico">📥</span></div><div class="ad-kpi-val accent" id="kpiTotal">0</div></div>
+        <div class="ad-kpi"><div class="ad-kpi-top"><span class="ad-kpi-lbl">Project Briefs</span><span class="ad-kpi-ico">🚀</span></div><div class="ad-kpi-val" id="kpiBriefs">0</div></div>
+        <div class="ad-kpi"><div class="ad-kpi-top"><span class="ad-kpi-lbl">Newsletter</span><span class="ad-kpi-ico">📬</span></div><div class="ad-kpi-val" id="kpiNews">0</div></div>
+        <div class="ad-kpi"><div class="ad-kpi-top"><span class="ad-kpi-lbl">Today</span><span class="ad-kpi-ico">⚡</span></div><div class="ad-kpi-val" id="kpiToday">0</div></div>
     </div>
 
     <div class="ad-grid">
         <section class="ad-panel">
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.6rem;margin-bottom:0.25rem">
                 <h2>Filled Forms &amp; Leads</h2>
-                <span id="dataSourceBadge" class="ad-badge" style="background:rgba(16,185,129,0.12);border-color:rgba(16,185,129,0.35);color:#34D399">Local Storage</span>
+                <span id="dataSourceBadge" class="ad-status-pill">Browser Storage</span>
             </div>
-            <p class="ad-panel-sub">All project briefs and newsletter signups collected from your website.</p>
+            <p class="ad-panel-sub">Track, filter, update pipeline status, and reply to inquiries in one click.</p>
 
             <div class="ad-toolbar">
                 <input type="search" class="ad-search" id="leadSearch" placeholder="Search name, email, phone, service…">
@@ -162,25 +241,28 @@
             <div class="ad-lead-list" id="leadList"></div>
 
             <div class="ad-note">
-                <strong>Tip for Permanent Cross-Device Sync:</strong> In Vercel → Project Settings → Environment Variables, set <code>ADMIN_PASSWORD</code> plus <code>UPSTASH_REDIS_REST_URL</code> &amp; <code>UPSTASH_REDIS_REST_TOKEN</code> (free tier) so every visitor submission from any device stays stored permanently here. Form submissions are also emailed directly to <strong>webvorn2026@gmail.com</strong>.
+                <strong>Permanent Cloud Sync:</strong> Add <code>ADMIN_PASSWORD</code>, <code>UPSTASH_REDIS_REST_URL</code>, and <code>UPSTASH_REDIS_REST_TOKEN</code> in Vercel Environment Variables to store submissions permanently across all devices. Every form also emails <strong>webvorn2026@gmail.com</strong> directly.
             </div>
         </section>
 
         <aside class="ad-panel">
-            <h2>Company Details</h2>
-            <p class="ad-panel-sub">Official Webvorn Digital Solutions records.</p>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.25rem">
+                <h2>Company Details</h2>
+                <button type="button" class="ad-btn" id="copyAllCompanyBtn" style="padding:6px 12px;font-size:11px">Copy All</button>
+            </div>
+            <p class="ad-panel-sub">Verified Webvorn Digital Solutions profile.</p>
             <div class="ad-company-row"><span class="ad-company-lbl">Legal Name</span><span class="ad-company-val">Webvorn Digital Solutions</span></div>
             <div class="ad-company-row"><span class="ad-company-lbl">MSME Udyam ID</span><span class="ad-company-val" style="color:#34D399;cursor:pointer" id="copyUdyam" title="Click to copy">UDYAM-BR-08-0047488</span></div>
             <div class="ad-company-row"><span class="ad-company-lbl">Category</span><span class="ad-company-val">Micro Enterprise · Services</span></div>
             <div class="ad-company-row"><span class="ad-company-lbl">Founder &amp; CEO</span><span class="ad-company-val">Abhishek Kumar</span></div>
-            <div class="ad-company-row"><span class="ad-company-lbl">Location</span><span class="ad-company-val">Ara, Bhojpur, Bihar — 802155, India</span></div>
-            <div class="ad-company-row"><span class="ad-company-lbl">Official Email</span><span class="ad-company-val"><a href="mailto:webvorn2026@gmail.com">webvorn2026@gmail.com</a></span></div>
-            <div class="ad-company-row"><span class="ad-company-lbl">Phone / WhatsApp</span><span class="ad-company-val"><a href="https://wa.me/918409898626" target="_blank" rel="noopener">+91 84098 98626</a></span></div>
-            <div class="ad-company-row"><span class="ad-company-lbl">Live Website</span><span class="ad-company-val"><a href="https://webvorn-digital-solution.vercel.app/" target="_blank" rel="noopener">webvorn-digital-solution.vercel.app</a></span></div>
-            <div class="ad-company-row"><span class="ad-company-lbl">GitHub Repo</span><span class="ad-company-val"><a href="https://github.com/webvorn2026-tech/WEBVORN" target="_blank" rel="noopener">webvorn2026-tech/WEBVORN</a></span></div>
+            <div class="ad-company-row"><span class="ad-company-lbl">Location</span><span class="ad-company-val">Ara, Bhojpur, Bihar — 802155</span></div>
+            <div class="ad-company-row"><span class="ad-company-lbl">Email</span><span class="ad-company-val"><a href="mailto:webvorn2026@gmail.com">webvorn2026@gmail.com</a></span></div>
+            <div class="ad-company-row"><span class="ad-company-lbl">WhatsApp</span><span class="ad-company-val"><a href="https://wa.me/918409898626" target="_blank" rel="noopener">+91 84098 98626</a></span></div>
+            <div class="ad-company-row"><span class="ad-company-lbl">Website</span><span class="ad-company-val"><a href="https://webvorn-digital-solution.vercel.app/" target="_blank" rel="noopener">webvorn-digital-solution.vercel.app</a></span></div>
+            <div class="ad-company-row"><span class="ad-company-lbl">GitHub</span><span class="ad-company-val"><a href="https://github.com/webvorn2026-tech/WEBVORN" target="_blank" rel="noopener">webvorn2026-tech/WEBVORN</a></span></div>
             <div class="ad-company-row"><span class="ad-company-lbl">Instagram</span><span class="ad-company-val"><a href="https://www.instagram.com/webvorn_solutions/" target="_blank" rel="noopener">@webvorn_solutions</a></span></div>
 
-            <div class="ad-actions" style="margin-top:1.25rem;flex-direction:column">
+            <div class="ad-actions" style="margin-top:1.3rem;flex-direction:column;align-items:stretch">
                 <a href="https://vercel.com/abhishek-45d3/webvorn/logs" target="_blank" rel="noopener" class="ad-btn primary" style="justify-content:center">Open Vercel Function Logs ↗</a>
                 <a href="https://mail.google.com/" target="_blank" rel="noopener" class="ad-btn" style="justify-content:center">Open Gmail Inbox ↗</a>
                 <a href="about.html" class="ad-btn" style="justify-content:center">Public About Page ↗</a>
@@ -189,6 +271,34 @@
     </div>
 </main>
 
+<!-- Manual Lead Modal -->
+<div class="ad-modal-bg" id="addModal">
+    <div class="ad-modal">
+        <h3>+ Log Manual Lead</h3>
+        <form id="addLeadForm">
+            <input type="text" id="mName" placeholder="Client Name *" required>
+            <input type="email" id="mEmail" placeholder="Email Address *" required>
+            <input type="tel" id="mPhone" placeholder="Phone / WhatsApp">
+            <input type="text" id="mCompany" placeholder="Company / Brand">
+            <select id="mService">
+                <option value="Website Development">Website Development</option>
+                <option value="Logo & Branding">Logo &amp; Branding</option>
+                <option value="Digital Marketing">Digital Marketing</option>
+                <option value="Custom Software / AI">Custom Software / AI</option>
+                <option value="E-Commerce">E-Commerce</option>
+            </select>
+            <input type="text" id="mBudget" placeholder="Budget (e.g. ₹25k–₹50k)">
+            <textarea id="mDetails" rows="3" placeholder="Project notes…"></textarea>
+            <div style="display:flex;gap:0.6rem;justify-content:flex-end">
+                <button type="button" class="ad-btn" id="closeAddModalBtn">Cancel</button>
+                <button type="submit" class="ad-btn primary">Save Lead</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="ad-toast" id="adToast">Copied ✓</div>
+
 <script>
 (function () {
     const gate = document.getElementById('adGate');
@@ -196,13 +306,29 @@
     const keyInput = document.getElementById('adminKeyInput');
     const gateMsg = document.getElementById('gateMsg');
     const sourceBadge = document.getElementById('dataSourceBadge');
+    const toast = document.getElementById('adToast');
     let allLeads = [];
     let activeType = 'all';
     let savedKey = sessionStorage.getItem('wv_admin_key') || '';
 
-    const loadLocal = () => {
-        try { return JSON.parse(localStorage.getItem('wv_admin_leads') || '[]'); } catch (_) { return []; }
+    const showToast = (msg) => {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2200);
     };
+
+    const updateClock = () => {
+        const el = document.getElementById('adClock');
+        if (!el) return;
+        el.textContent = 'IST ' + new Date().toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata', hour12: false });
+    };
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    const loadLocal = () => { try { return JSON.parse(localStorage.getItem('wv_admin_leads') || '[]'); } catch (_) { return []; } };
+    const saveLocal = (arr) => { try { localStorage.setItem('wv_admin_leads', JSON.stringify(arr.slice(0, 200))); } catch (_) {} };
+    const getStatuses = () => { try { return JSON.parse(localStorage.getItem('wv_lead_status') || '{}'); } catch (_) { return {}; } };
+    const setLeadStatus = (id, st) => { const m = getStatuses(); m[id] = st; try { localStorage.setItem('wv_lead_status', JSON.stringify(m)); } catch (_) {} showToast('Status updated: ' + st); };
 
     const mergeLeads = (serverLeads, localLeads) => {
         const map = new Map();
@@ -219,6 +345,7 @@
     const render = () => {
         const q = (document.getElementById('leadSearch')?.value || '').toLowerCase().trim();
         const today = new Date().toISOString().slice(0, 10);
+        const statuses = getStatuses();
         document.getElementById('kpiTotal').textContent = allLeads.length;
         document.getElementById('kpiBriefs').textContent = allLeads.filter(l => l.type !== 'newsletter').length;
         document.getElementById('kpiNews').textContent = allLeads.filter(l => l.type === 'newsletter').length;
@@ -232,19 +359,29 @@
 
         const list = document.getElementById('leadList');
         if (!filtered.length) {
-            list.innerHTML = `<div class="ad-empty">No submissions found yet.<br>Test the <a href="contact.html" style="color:#F86707">Start Your Project</a> form to see entries appear here.</div>`;
+            list.innerHTML = `<div class="ad-empty">No submissions found yet.<br>Click <strong>+ Add Lead</strong> or submit a test on <a href="contact.html" style="color:#F86707">Start Your Project</a>.</div>`;
             return;
         }
         list.innerHTML = filtered.map(l => {
             const isNews = l.type === 'newsletter';
-            const dt = l.submittedAt ? new Date(l.submittedAt).toLocaleString() : '—';
+            const dt = l.submittedAt ? new Date(l.submittedAt).toLocaleString('en-IN') : '—';
             const cleanPhone = String(l.phone || '').replace(/\D/g, '');
             const waLink = cleanPhone.length >= 10 ? `https://wa.me/${cleanPhone}` : '';
+            const id = l.id || `${l.email}_${l.submittedAt}`;
+            const curSt = statuses[id] || 'New';
+            const isLocal = String(id).startsWith('local_');
             return `
                 <article class="ad-lead">
                     <div class="ad-lead-head">
                         <span class="ad-lead-name">${esc(l.name || 'Subscriber')}</span>
-                        <span class="ad-lead-type ${isNews ? 'news' : ''}">${isNews ? 'Newsletter' : esc(l.service || 'Project Brief')}</span>
+                        <div class="ad-lead-badges">
+                            <span class="ad-lead-type ${isNews ? 'news' : ''}">${isNews ? 'Newsletter' : esc(l.service || 'Brief')}</span>
+                            <select class="ad-status-sel" data-id="${esc(id)}" aria-label="Lead status">
+                                <option value="New" ${curSt === 'New' ? 'selected' : ''}>New</option>
+                                <option value="Contacted" ${curSt === 'Contacted' ? 'selected' : ''}>Contacted</option>
+                                <option value="Closed" ${curSt === 'Closed' ? 'selected' : ''}>Closed</option>
+                            </select>
+                        </div>
                     </div>
                     <div class="ad-lead-meta">
                         <span>📧 <a href="mailto:${esc(l.email)}" style="color:#FF9D5C;text-decoration:none">${esc(l.email)}</a></span>
@@ -252,20 +389,34 @@
                     </div>
                     ${l.details ? `<div class="ad-lead-msg">${esc(l.details)}</div>` : ''}
                     <div class="ad-lead-foot">
-                        <span style="font-size:11.5px;color:rgba(255,255,255,0.45)">${esc(dt)}</span>
+                        <span style="font-size:11.5px;color:rgba(255,255,255,0.48)">${esc(dt)}</span>
                         <div style="display:flex;gap:0.45rem;flex-wrap:wrap">
                             ${waLink ? `<a href="${waLink}" target="_blank" rel="noopener" class="ad-btn" style="padding:5px 11px;font-size:11px">WhatsApp ↗</a>` : ''}
                             <a href="mailto:${esc(l.email)}" class="ad-btn" style="padding:5px 11px;font-size:11px">Email ↗</a>
+                            ${isLocal ? `<button type="button" class="ad-btn danger ad-del-btn" data-id="${esc(id)}" style="padding:5px 11px;font-size:11px">Delete</button>` : ''}
                         </div>
                     </div>
                 </article>`;
         }).join('');
+
+        list.querySelectorAll('.ad-status-sel').forEach(sel => {
+            sel.addEventListener('change', () => setLeadStatus(sel.dataset.id, sel.value));
+        });
+        list.querySelectorAll('.ad-del-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const updated = loadLocal().filter(x => x.id !== btn.dataset.id);
+                saveLocal(updated);
+                allLeads = allLeads.filter(x => x.id !== btn.dataset.id);
+                render();
+                showToast('Lead removed');
+            });
+        });
     };
 
-    const showDashboard = (sourceLabel) => {
+    const showDashboard = (label) => {
         gate.style.display = 'none';
         main.style.display = 'block';
-        if (sourceBadge) sourceBadge.textContent = sourceLabel;
+        if (sourceBadge) sourceBadge.innerHTML = `<span class="ad-status-dot"></span> ${label}`;
         render();
     };
 
@@ -278,14 +429,14 @@
 
     document.getElementById('unlockLiveBtn').addEventListener('click', async () => {
         const key = keyInput.value.trim();
-        if (!key) { gateMsg.textContent = 'Enter ADMIN_PASSWORD or use View Browser-Saved Leads.'; return; }
-        gateMsg.textContent = 'Checking…';
+        if (!key) { gateMsg.textContent = 'Enter ADMIN_PASSWORD or click View Browser-Saved Leads.'; return; }
+        gateMsg.textContent = 'Verifying…';
         try {
             const data = await fetchLive(key);
             savedKey = key;
             sessionStorage.setItem('wv_admin_key', key);
             allLeads = mergeLeads(data.leads || [], loadLocal());
-            showDashboard(data.source === 'redis' ? 'Live · Redis + Local' : 'Live · Memory + Local');
+            showDashboard(data.source === 'redis' ? 'Live · Redis' : 'Live · Memory');
         } catch (err) {
             gateMsg.textContent = err.message;
         }
@@ -301,14 +452,11 @@
             try {
                 const data = await fetchLive(savedKey);
                 allLeads = mergeLeads(data.leads || [], loadLocal());
-                if (sourceBadge) sourceBadge.textContent = data.source === 'redis' ? 'Live · Redis + Local' : 'Live · Memory + Local';
-            } catch (_) {
-                allLeads = loadLocal();
-            }
-        } else {
-            allLeads = loadLocal();
-        }
+                if (sourceBadge) sourceBadge.innerHTML = `<span class="ad-status-dot"></span> ${data.source === 'redis' ? 'Live · Redis' : 'Live · Memory'}`;
+            } catch (_) { allLeads = loadLocal(); }
+        } else { allLeads = loadLocal(); }
         render();
+        showToast('Leads refreshed ✓');
     });
 
     document.getElementById('exportCsvBtn').addEventListener('click', () => {
@@ -320,6 +468,7 @@
         const a = document.createElement('a');
         a.href = url; a.download = 'webvorn-leads.csv'; a.click();
         URL.revokeObjectURL(url);
+        showToast('CSV exported ✓');
     });
 
     document.getElementById('lockBtn').addEventListener('click', () => {
@@ -327,6 +476,33 @@
         savedKey = '';
         main.style.display = 'none';
         gate.style.display = 'block';
+    });
+
+    const addModal = document.getElementById('addModal');
+    document.getElementById('openAddModalBtn').addEventListener('click', () => addModal.classList.add('open'));
+    document.getElementById('closeAddModalBtn').addEventListener('click', () => addModal.classList.remove('open'));
+    addModal.addEventListener('click', e => { if (e.target === addModal) addModal.classList.remove('open'); });
+    document.getElementById('addLeadForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const item = {
+            id: 'local_' + Date.now(),
+            type: 'project_inquiry',
+            name: document.getElementById('mName').value.trim(),
+            email: document.getElementById('mEmail').value.trim(),
+            phone: document.getElementById('mPhone').value.trim() || 'Not provided',
+            company: document.getElementById('mCompany').value.trim() || 'Not provided',
+            service: document.getElementById('mService').value,
+            budget: document.getElementById('mBudget').value.trim() || 'Flexible',
+            details: document.getElementById('mDetails').value.trim(),
+            submittedAt: new Date().toISOString()
+        };
+        const updated = [item, ...loadLocal()];
+        saveLocal(updated);
+        allLeads = mergeLeads(allLeads, [item]);
+        addModal.classList.remove('open');
+        e.target.reset();
+        render();
+        showToast('Manual lead saved ✓');
     });
 
     document.getElementById('leadSearch').addEventListener('input', render);
@@ -339,10 +515,15 @@
         });
     });
 
-    document.getElementById('copyUdyam')?.addEventListener('click', function () {
+    document.getElementById('copyUdyam')?.addEventListener('click', () => {
         navigator.clipboard?.writeText('UDYAM-BR-08-0047488').catch(() => {});
-        this.textContent = 'Copied ✓';
-        setTimeout(() => { this.textContent = 'UDYAM-BR-08-0047488'; }, 2000);
+        showToast('Copied: UDYAM-BR-08-0047488 ✓');
+    });
+
+    document.getElementById('copyAllCompanyBtn')?.addEventListener('click', () => {
+        const txt = `Webvorn Digital Solutions\nMSME Udyam: UDYAM-BR-08-0047488\nFounder: Abhishek Kumar\nLocation: Ara, Bhojpur, Bihar - 802155, India\nEmail: webvorn2026@gmail.com\nWhatsApp: +91 84098 98626\nWebsite: https://webvorn-digital-solution.vercel.app/\nInstagram: https://www.instagram.com/webvorn_solutions/`;
+        navigator.clipboard?.writeText(txt).catch(() => {});
+        showToast('Company details copied ✓');
     });
 })();
 </script>
