@@ -1024,55 +1024,27 @@
             }
         }
 
-        /* ── NEON BORDER ANIMATION ── */
-        @property --border-angle {
-            syntax: '<angle>';
-            initial-value: 0deg;
-            inherits: false;
-        }
-
+        /* ── ARCHITECTURAL BORDER (NO NEON RAINBOW) ── */
         .neon-border {
-            --border-angle: 0deg;
-            animation: neonRotate 4s linear infinite;
-        }
-
-        .neon-border::after {
-            content: '';
-            position: absolute;
-            inset: -1px;
-            border-radius: inherit;
-            padding: 1.5px;
-            background: conic-gradient(from var(--border-angle), transparent 25%, var(--gold) 37%, var(--teal) 50%, var(--blue) 62%, transparent 75%);
-            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-            -webkit-mask-composite: xor;
-            mask-composite: exclude;
-            pointer-events: none;
-            z-index: -1;
-        }
-
-        @keyframes neonRotate {
-            to {
-                --border-angle: 360deg;
-            }
+            border-color: rgba(255, 255, 255, 0.12);
         }
 
         :root {
-            --navy: #0D1016;
-            --navy-light: #141821;
+            --navy: #0B0D11;
+            --navy-light: #13161D;
             --gold: #F86707;
-            --gold2: #FF8533;
-            --gold3: #FFB380;
-            --teal: #00c9a7;
-            --blue: #3b82f6;
-            --purple: #8b5cf6;
+            --gold2: #FF7B29;
+            --gold3: #FFA366;
+            --teal: #F86707;
+            --blue: #F86707;
+            --purple: #F86707;
             --red: #f43f5e;
             --green: #10b981;
             --white: #ffffff;
-            --gray-light: #A8B0BE;
-            --gray-dark: #1e293b;
+            --gray-light: #9CA3AF;
+            --gray-dark: #1A1F29;
             --border-glass: rgba(255, 255, 255, 0.08);
-            --bg-glass: rgba(20, 24, 33, 0.7);
+            --bg-glass: rgba(19, 22, 29, 0.86);
             --bg-glass-heavy: rgba(13, 16, 22, 0.85);
             --font-display: 'Playfair Display', serif;
             --font-sans: 'Space Grotesk', sans-serif;
@@ -4362,24 +4334,16 @@
             background: linear-gradient(90deg, transparent, rgba(248, 103, 7, 0.48), transparent);
             pointer-events: none;
         }
-        @property --wv-angle {
-            syntax: '<angle>';
-            initial-value: 0deg;
-            inherits: false;
-        }
-        @keyframes wvBorderSpin {
-            to { --wv-angle: 360deg; }
+        .gb {
+            opacity: 0.045 !important;
+            filter: blur(120px) !important;
         }
         .proj-card.proj-featured, .pkg-card.featured {
             opacity: 1 !important;
             visibility: visible !important;
-            border: 1.5px solid transparent !important;
-            background-image:
-                linear-gradient(#141821, #141821),
-                conic-gradient(from var(--wv-angle), rgba(248, 103, 7, 0.16), #F86707, #FFB347, rgba(248, 103, 7, 0.16)) !important;
-            background-origin: border-box !important;
-            background-clip: padding-box, border-box !important;
-            animation: wvBorderSpin 6s linear infinite;
+            background: #13161D !important;
+            border: 1px solid rgba(248, 103, 7, 0.45) !important;
+            box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45) !important;
         }
         .proj-card .proj-cover-img, .svc-card .svc-img-pic {
             transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
