@@ -618,6 +618,24 @@ contactForm.addEventListener('submit', async function(e) {
         waBtn.href = `https://wa.me/918409898626?text=${encodeURIComponent(msg)}`;
     }
 
+    // Save locally as backup for Admin Console
+    try {
+        const localLeads = JSON.parse(localStorage.getItem('wv_admin_leads') || '[]');
+        localLeads.unshift({
+            id: 'local_' + Date.now(),
+            type: 'project_inquiry',
+            name: payload.name || '',
+            email: payload.email || '',
+            phone: payload.phone || 'Not provided',
+            company: payload.company || 'Not provided',
+            service: payload.service || 'General Consultation',
+            budget: payload.budget || 'Flexible',
+            details: payload.details || '',
+            submittedAt: new Date().toISOString()
+        });
+        localStorage.setItem('wv_admin_leads', JSON.stringify(localLeads.slice(0, 200)));
+    } catch (_) {}
+
     try {
         await Promise.allSettled([
             fetch('/api/contact', {
