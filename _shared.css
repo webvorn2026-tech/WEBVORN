@@ -4,21 +4,21 @@
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
 :root {
-    --navy: #0B0D11;
-    --navy-light: #13161D;
+    --navy: #0D1016;
+    --navy-light: #141821;
     --gold: #F86707;
-    --gold2: #FF7B29;
-    --gold3: #FFA366;
-    --teal: #F86707;
-    --blue: #F86707;
-    --purple: #F86707;
+    --gold2: #FF8533;
+    --gold3: #FFB380;
+    --teal: #00c9a7;
+    --blue: #3b82f6;
+    --purple: #8b5cf6;
     --red: #f43f5e;
     --green: #10b981;
     --white: #ffffff;
-    --gray-light: #9CA3AF;
-    --gray-dark: #1A1F29;
+    --gray-light: #A8B0BE;
+    --gray-dark: #1e293b;
     --border-glass: rgba(255,255,255,0.08);
-    --bg-glass: rgba(19, 22, 29, 0.86);
+    --bg-glass: rgba(20, 24, 33,0.7);
     --font-display: 'Playfair Display', serif;
     --font-sans: 'Space Grotesk', sans-serif;
     --font-body: 'Inter', sans-serif;
@@ -1222,14 +1222,21 @@ body::after {
 .sd-media:hover img, .pj-card:hover .pj-media img.cover {
     transform: scale(1.06);
 }
-.gb { opacity: 0.045 !important; filter: blur(120px) !important; }
-.pr-card.featured {
-    background: #13161D;
-    border: 1px solid rgba(248, 103, 7, 0.45);
-    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
+@keyframes wvBorderSpin {
+    to { --wv-angle: 360deg; }
 }
-.ab-info-card.verified {
-    background: #13161D;
-    border: 1px solid rgba(16, 185, 129, 0.42);
+@property --wv-angle {
+    syntax: '<angle>';
+    initial-value: 0deg;
+    inherits: false;
+}
+.pr-card.featured, .ab-info-card.verified {
+    border: 1.5px solid transparent;
+    background-image:
+        linear-gradient(#141821, #141821),
+        conic-gradient(from var(--wv-angle), rgba(248, 103, 7, 0.18), #F86707, #FFB347, rgba(248, 103, 7, 0.18));
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+    animation: wvBorderSpin 6s linear infinite;
 }
 
