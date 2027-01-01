@@ -343,6 +343,7 @@
             transition: opacity 0.3s ease;
             z-index: 2;
             -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
             -webkit-mask-composite: xor;
             mask-composite: exclude;
             padding: 1px;
@@ -1043,6 +1044,7 @@
             padding: 1.5px;
             background: conic-gradient(from var(--border-angle), transparent 25%, var(--gold) 37%, var(--teal) 50%, var(--blue) 62%, transparent 75%);
             -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
             -webkit-mask-composite: xor;
             mask-composite: exclude;
             pointer-events: none;
@@ -1370,10 +1372,6 @@
             transition-duration: 0.1s;
         }
 
-        /* Stagger children: each child gets increasing delay via JS */
-        [data-stagger]>[data-motion] {
-            /* delay set via JS */
-        }
 
         /* Eyebrow elastic entrance */
         .eyebrow[data-motion].in-view {
@@ -1551,6 +1549,7 @@
             text-wrap: balance;
             background: linear-gradient(135deg, #ffffff 65%, var(--gold2) 100%);
             -webkit-background-clip: text;
+            background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
         }
@@ -1799,6 +1798,7 @@
             background: linear-gradient(110deg, #FFFFFF 0%, #FFFFFF 40%, #CBD5E1 50%, #FFFFFF 60%, #FFFFFF 100%);
             background-size: 220% 100%;
             -webkit-background-clip: text;
+            background-clip: text;
             -webkit-text-fill-color: transparent;
             animation: wvTextShimmer 4.5s linear infinite;
         }
@@ -1813,6 +1813,7 @@
             background: linear-gradient(110deg, #F86707 0%, #FF8533 38%, #FFD6AD 50%, #FF8533 62%, #F86707 100%);
             background-size: 220% 100%;
             -webkit-background-clip: text;
+            background-clip: text;
             -webkit-text-fill-color: transparent;
             filter: drop-shadow(0 0 12px rgba(248, 103, 7, 0.4));
             animation: wvTextShimmer 4.5s linear infinite;
@@ -2398,6 +2399,7 @@
             letter-spacing: -.03em;
             background: linear-gradient(90deg, var(--gold) 0%, var(--gold3) 25%, var(--teal) 55%, var(--blue) 100%);
             -webkit-background-clip: text;
+            background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
             padding: 0 3rem;
@@ -4000,6 +4002,7 @@
             padding: 2px;
             background: linear-gradient(135deg, var(--gold), var(--teal), var(--blue));
             -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
             -webkit-mask-composite: destination-out;
             mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
             mask-composite: exclude;
@@ -4368,6 +4371,8 @@
             to { --wv-angle: 360deg; }
         }
         .proj-card.proj-featured, .pkg-card.featured {
+            opacity: 1 !important;
+            visibility: visible !important;
             border: 1.5px solid transparent !important;
             background-image:
                 linear-gradient(#141821, #141821),
@@ -4638,6 +4643,7 @@
             background: linear-gradient(110deg, #FFFFFF 0%, #FFFFFF 40%, #CBD5E1 50%, #FFFFFF 60%, #FFFFFF 100%);
             background-size: 220% 100%;
             -webkit-background-clip: text;
+            background-clip: text;
             -webkit-text-fill-color: transparent;
             animation: wvTextShimmer 4.5s linear infinite;
         }
@@ -4646,6 +4652,7 @@
             background: linear-gradient(110deg, #F86707 0%, #FF8533 38%, #FFD6AD 50%, #FF8533 62%, #F86707 100%);
             background-size: 220% 100%;
             -webkit-background-clip: text;
+            background-clip: text;
             -webkit-text-fill-color: transparent;
             filter: drop-shadow(0 0 14px rgba(248, 103, 7, 0.42));
             animation: wvTextShimmer 4.5s linear infinite;
@@ -7812,7 +7819,7 @@
                 // Projects section
                 { sel: '.projects .eyebrow', motion: 'scale', delay: 0 },
                 { sel: '.projects .sh', motion: 'up', delay: 100 },
-                { sel: '.proj-card', motion: 'zoom-rotate', delay: 0, staggerEach: true },
+                { sel: '.proj-card:not(.proj-featured)', motion: 'zoom-rotate', delay: 0, staggerEach: true },
                 // Testimonials section
                 { sel: '.testimonials .eyebrow', motion: 'scale', delay: 0 },
                 { sel: '.testimonials .sh', motion: 'up', delay: 100 },
@@ -8573,6 +8580,7 @@
             font-weight: 800;
             background: linear-gradient(90deg, #FFFFFF, #FFD166, #F86707);
             -webkit-background-clip: text;
+            background-clip: text;
             -webkit-text-fill-color: transparent;
             line-height: 1.25;
         }
@@ -8676,6 +8684,7 @@
             font-weight: 900;
             background: linear-gradient(120deg, #FFFFFF 10%, #FFD166 50%, #F86707 90%);
             -webkit-background-clip: text;
+            background-clip: text;
             -webkit-text-fill-color: transparent;
             margin-bottom: 0.85rem;
         }
